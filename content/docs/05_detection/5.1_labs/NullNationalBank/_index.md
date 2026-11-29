@@ -10,7 +10,7 @@ description: Null Chennai, Splunk Threat Hunting Labs
 {{< tab name="Exercise Overview" >}}
 
 > [!NOTE] New to the platform ?
-> Start with the [5-minute Dinesh warm-up](warm-up/). It lets you practice navigating challenge tabs, submitting flags, and using a completion password before the main investigation. In the actual challenges, the initial password is provided; completing all 10 flags reveals the next password. Progress is saved in your browser.
+> Start with the [5-minute warm-up](warm-up/). It lets you practice navigating challenge tabs, submitting flags, and using a completion password before the main investigation. In the actual challenges, the initial password is provided; completing all 10 flags reveals the next password. Progress is saved in your browser.
 
 ---
 
