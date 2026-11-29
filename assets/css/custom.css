@@ -97,6 +97,10 @@ body {
   line-height: 1.78;
 }
 
+.content > :is(p, ul, ol, blockquote) {
+  max-width: 76ch;
+}
+
 .content li {
   line-height: 1.72;
 }
@@ -299,6 +303,153 @@ body {
   border-color: var(--rtfm-border);
 }
 
+.content .home-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.5rem 0 2.5rem;
+  padding: 0.85rem;
+  border: 1px solid var(--rtfm-border);
+  border-radius: 0.9rem;
+  background: var(--rtfm-surface-soft);
+}
+
+.content .home-section-nav a {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--rtfm-border);
+  border-radius: 999px;
+  background: var(--rtfm-surface);
+  color: var(--rtfm-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.content .home-section-nav a:hover {
+  border-color: var(--rtfm-accent);
+  color: var(--rtfm-accent-strong);
+}
+
+.content :is(.home-card-grid, .recognition-grid, .project-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.content :is(.home-card-grid, .recognition-grid, .project-grid) > .card {
+  margin: 0;
+}
+
+.content .cert-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.85rem;
+  text-align: left;
+}
+
+.content .cert-item {
+  display: flex;
+  min-height: 9.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--rtfm-border);
+  border-radius: 0.9rem;
+  background: var(--rtfm-surface);
+  color: var(--rtfm-text);
+  text-align: center;
+  text-decoration: none;
+}
+
+.content a.cert-item {
+  box-shadow: var(--rtfm-shadow);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.content a.cert-item:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--rtfm-accent) 48%, var(--rtfm-border));
+  box-shadow: var(--rtfm-shadow);
+}
+
+.content .cert-item--in-progress {
+  border-style: dashed;
+}
+
+.content .cert-item img {
+  width: 64px;
+  height: 64px;
+  margin: 0 0 0.35rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.content .cert-item .cert-name {
+  color: var(--rtfm-text);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.content .cert-status {
+  margin-top: 0.35rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--rtfm-surface-soft);
+  color: var(--rtfm-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.content .home-video {
+  max-width: 46rem;
+  margin: 1.5rem 0;
+}
+
+.content .home-video-thumbnail {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--rtfm-border);
+  border-radius: 0.9rem;
+  background: #0f172a;
+}
+
+.content .home-video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.content .home-video-thumbnail:hover img {
+  transform: scale(1.025);
+}
+
+.content .home-video-thumbnail span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgb(220 38 38 / 92%);
+  color: #ffffff;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 28%);
+}
+
+.content .home-video figcaption {
+  color: var(--rtfm-muted);
+  font-size: 0.9rem;
+}
+
 @media (max-width: 48rem) {
   .content h1 {
     font-size: clamp(1.8rem, 8vw, 2.35rem);
@@ -311,6 +462,16 @@ body {
   .hextra-card:hover {
     transform: none;
   }
+
+  .content .home-section-nav {
+    gap: 0.4rem;
+    padding: 0.65rem;
+  }
+
+  .content .home-section-nav a {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.82rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -321,7 +482,8 @@ body {
   .content a,
   .hextra-card,
   .hextra-code-copy-btn,
-  .hextra-toc a {
+  .hextra-toc a,
+  .content .home-video-thumbnail img {
     transition: none !important;
   }
 }
