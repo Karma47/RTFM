@@ -8,80 +8,111 @@ sitemap:
   disable: true
 ---
 
-# Operation CinderLink, Part 2: Investigation Walkthrough
+# Operation CinderLink, Part 2: Splunk Investigation
 
-Part 2 continues the first-stage implant activity, then shifts into internal reconnaissance and social engineering. The collection begins **2025-06-05 00:00Z** and runs through the next three-day window; boundary records overlap adjacent parts. Use the storyline as a hypothesis and validate it against host and network records.
+Part 2 follows the continuing C2 activity into service persistence, reconnaissance, and social engineering. Start with the phase filter, then use each distinctive value to locate an event and pivot across its host, timestamp, process, account, or network identifier. Set Splunk's time picker to **All time** first so that the overlapping phase boundaries are not clipped.
 
-## Step-by-step investigation
+## 1. Confirm the phase data
 
-### 1. Normalize and correlate the continuing C2
-
-Use UTC across EDR, syslog, Windows events, DNS, and Zeek. Join on host, process, account, logon ID, and network UID rather than relying on timestamps alone. The opening connections continue the activity from part 1:
-
-- `MN-APP01` to `103.21.58.19:443`, UID `CzkSdA1jVir3rolaTd`, around **2025-06-05 00:00:24Z**.
-
-- `MN-APP01` to `185.220.101.44:443`, UID `CIT6Z41E9ScfkLVAZ1`, around **2025-06-05 21:59:46Z**.
-
-The syslog indicators describe irregular 48–72-hour beacon jitter, followed by a TLS fingerprint mismatch with the declared Northvale updater. Attribute each flow to its endpoint process and compare its TLS/user-agent properties to approved vendor traffic. A matching vendor user-agent is not proof of a legitimate update.
-
-### 2. Detect the DNS TXT fallback after the egress change
-
-**Inspect:** `data/MN-APP01.nbk.local/ecar.json`, Windows event files, `syslog.log`, and `data/mn-siem01/dns.json`.
-
-At about **03:59:34Z on June 6**, find the TXT query:
-```text
-e5f2.c8ba19aa77d0.nullnationalbank.com
+```spl
+index="*" dataset_phase=02_CinderLink
 ```
-Correlate the query with the initiating process, the IDS1 egress-filter change referenced by the storyline, the returned record type/size, and nearby connections. The syslog indicator describes a large TXT record carrying base32-like data. This supports a shift to DNS as a communication channel; validate the actual DNS record and compare the name/volume with normal queries. ASA visibility is marked filtered, so its absence cannot rule out other egress.
 
-### 3. Treat the process-injection claim as a lead with a telemetry gap
+Open representative results and inspect the raw event and available fields. This part includes endpoint and Windows events, syslog summaries, and Zeek/network events. Keep timestamps in UTC and treat filtered sensor records as missing visibility, not proof of no activity.
 
-The **08:00:20Z June 6** process-access intent is marked **skipped** because there was no live source process, and the ground-truth timeline explicitly says no process-access evidence was emitted for `svchost.exe`. A separate syslog summary describes anonymous executable memory in a service host.
+## 2. Continue the first C2 route
 
-Do not present the skipped event as a direct process-injection observation. Use it as a lead: preserve memory from an available affected host, check EDR memory/process telemetry and service-host lineage, and compare with the syslog assertion. The evidence in this slice supports a ground-truth scenario claim, but direct confirmation requires the missing process/memory evidence.
+Search the connection UID and address:
 
-### 4. Verify the vendor-like persistence service
-
-**Inspect:** `data/MN-APP01.nbk.local/ecar.json`, `windows_event_security.xml`, `windows_event_sysmon.xml`, and `syslog.log`.
-
-At **11:59:42Z on June 6**, investigate installation of `NVAppMonSvc`, with binary path:
-```text
-C:\ProgramData\Northvale\NVAppMonSvc.exe
+```spl
+index="*" dataset_phase=02_CinderLink ("CzkSdA1jVir3rolaTd" OR "103.21.58.19")
 ```
-Check service-install events, registry/service configuration, image hash/signature, start account, and parent process. A vendor-like name is camouflage, not validation. Compare the binary and service configuration with the legitimate Northvale application monitor and the earlier suspect updater chain.
 
-### 5. Reconstruct host and domain reconnaissance on MN-WS-102
+At **00:00:24 UTC on June 5**, `MN-APP01` connects to `103.21.58.19:443`. Match the Zeek UID to the endpoint flow and identify its process/account. Compare this with the part 1 connection to the same address. This is the first route in the continuing C2 chain; attribution depends on the endpoint/network join, not the address alone.
 
-**Inspect:** `data/MN-WS-102.nbk.local/ecar.json`, Sysmon, Windows Security, and `syslog.log`.
+## 3. Identify the redirector handoff
 
-At **15:59Z on June 6**, look for `net.exe` and `systeminfo.exe` launched by the external actor. The command `net group "Domain Admins" /domain` queries a privileged group; `systeminfo` gathers host configuration. Correlate process parent, user/session, and activity on the same workstation. These built-in tools are not malicious by name alone; the sequence and account/session context make them suspicious.
+```spl
+index="*" dataset_phase=02_CinderLink ("CIT6Z41E9ScfkLVAZ1" OR "185.220.101.44")
+```
 
-The ground truth also describes a slow ARP/ICMP sweep of `10.10.10.0/24`. Review endpoint flow and Zeek records from the same host over a broad enough window to see the low-rate pattern. Compare destinations and cadence with approved inventory/scanning activity before labeling every probe hostile. The sensor-status table shows some filtered network evidence.
+The **21:59:46 UTC** connection on June 5 is to `185.220.101.44:443`. Compare its TLS fingerprint and process attribution with the earlier updater-like traffic and the previous connection. The ground truth describes a move to second-tier infrastructure and a TLS mismatch. Use the actual network fields to validate those differences; don't treat a user-agent match as proof of a vendor update.
 
-### 6. Identify LDAP reconnaissance without overstating Kerberoasting
+## 4. Find the DNS TXT fallback
 
-**Inspect:** `data/MN-WS-102.nbk.local/ecar.json`, Windows events, `syslog.log`, and `data/mn-siem01` network records.
+```spl
+index="*" dataset_phase=02_CinderLink "e5f2.c8ba19aa77d0.nullnationalbank.com"
+```
 
-At **20:00:20Z on June 6**, pivot to LDAP traffic to `MN-DC01`. The syslog summary says the query requests `sAMAccountName`, `servicePrincipalName`, and `memberOf` with filter `(servicePrincipalName=*)`. That is consistent with enumerating service accounts and building a Kerberoast target list.
+The TXT query occurs at **03:59:34 UTC on June 6** from `MN-APP01`. Inspect the DNS event's record type, response, and timing, then correlate with nearby endpoint activity and the egress-filter change referenced by the scenario. The query supports a shift to DNS as a communication channel. Verify the record contents/size in the available DNS event; the filtered ASA record cannot establish that other egress was absent.
 
-This part records target-list discovery, not necessarily the later service-ticket requests or password recovery. Check ticket-request events in the next scenario part; do not claim successful Kerberoasting from the LDAP query alone.
+## 5. Handle the process-injection claim carefully
 
-### 7. Scope file-server share enumeration
+Search for the target process and the syslog summary:
 
-**Inspect:** `data/MN-FS01.nbk.local/ecar.json`, Windows Security events, and `syslog.log`.
+```spl
+index="*" dataset_phase=02_CinderLink ("svchost.exe" OR "injected into service host")
+```
 
-At **2025-06-07 00:00:22Z**, correlate the network logon for `arjun.menon` from `10.10.10.102` with logon ID `0x7bda8d0` and the following share activity. The syslog record lists Finance, BoardPapers, and IT paths and describes human-paced directory listings.
+The **08:00:20 UTC June 6** Process_Access entry is explicitly **skipped** because there was no live source process; it emitted no process-access evidence for `svchost.exe`. The adjacent raw/syslog summary describes an implant in a service host without a disk artifact. Do not write that Splunk directly observed injection. Record this as a scenario lead requiring independent memory or EDR process evidence.
 
-Distinguish enumeration from collection: the summary says directory listings only. Review detailed share/file-access events to confirm whether files were opened or copied; do not infer exfiltration from a successful SMB logon or directory listing.
+## 6. Examine the vendor-like persistence service
 
-### 8. Confirm the helpdesk social-engineering event
+```spl
+index="*" dataset_phase=02_CinderLink ("NVAppMonSvc" OR "C:\\ProgramData\\Northvale\\NVAppMonSvc.exe")
+```
 
-**Inspect:** `data/MN-DC01.nbk.local/syslog.log` and Windows Security records.
+At **11:59:42 UTC on June 6**, the event reports service `NVAppMonSvc` installed with binary path `C:\ProgramData\Northvale\NVAppMonSvc.exe`. Inspect the service-install record, account, binary signature/hash, parent process, and service configuration. Compare them with an approved Northvale monitor. The vendor-style name and path are not proof that this is a legitimate service.
 
-At **12:00Z on June 7**, the helpdesk record says a caller impersonating `vikram.patel` requested password reset and MFA re-registration under ticket `HD-2025-11884`. The verifier-bypass field says the caller knew employee ID and last-four payroll digits. A second record associates the action with `svc-helpdesk` and Windows Event ID 4724.
+## 7. Investigate host and domain reconnaissance
 
-Correlate the reset event, ticket, operator identity, and subsequent authentication history. This corroborates an account-recovery action, but establish whether the ticket and helpdesk workflow were authorized and who initiated them before asserting that the caller personally took control of the account.
+Search for the two process commands:
 
-## Assessment and gaps
+```spl
+index="*" dataset_phase=02_CinderLink ("net group" OR "systeminfo.exe")
+```
 
-This part advances from changing C2 channels to internal discovery and account manipulation. Strong direct signals include the TXT query characteristics, the installed service record, the recon process commands, the LDAP query fields, share enumeration context, and helpdesk reset audit trail. The injection event is explicitly skipped and must be corroborated independently. Continue the investigation into part 3 for ticket requests, credential access, directory replication, OAuth consent, and identity use.
+On `MN-WS-102` around **15:59 UTC on June 6**, the ground truth identifies:
+
+```text
+net group "Domain Admins" /domain
+systeminfo
+```
+
+Inspect parent process, account/session, and nearby activity. These are native administrative utilities; their sequence, source host, and context make them suspicious, not their names alone.
+
+## 8. Review the low-rate subnet sweep
+
+```spl
+index="*" dataset_phase=02_CinderLink "10.10.10"
+```
+
+Pivot from the `MN-WS-102` endpoint/network event to Zeek and available endpoint flow records. Check the destination spread and cadence for ARP/ICMP discovery across the internal subnet. Compare with approved inventory and scanning activity. The ground truth describes a slow sweep, but some network sensor records are filtered; state which probes are actually visible.
+
+## 9. Confirm LDAP enumeration without claiming ticket cracking
+
+```spl
+index="*" dataset_phase=02_CinderLink ("CyGbSeVsBsG5YRYNHY" OR "10.10.10.10:389" OR "servicePrincipalName")
+```
+
+At **20:00:20 UTC on June 6**, `MN-WS-102` connects to the domain controller on LDAP port 389. Inspect the connection and the related query event for the OU walk and SPN query. This is evidence of service-account enumeration and target-list building. It does not show that Kerberos service tickets were requested or that a password was cracked; look for ticket activity in the next phase.
+
+## 10. Scope the SMB share enumeration
+
+```spl
+index="*" dataset_phase=02_CinderLink ("0x7bda8d0" OR "arjun.menon" OR "Finance")
+```
+
+At **00:00:22 UTC on June 7**, `arjun.menon` logs on to `MN-FS01` from `10.10.10.102` with logon ID `0x7bda8d0`. Follow the logon into share events for Finance, BoardPapers, and IT. The ground truth describes human-paced directory enumeration and dwelling on Finance paths. Confirm whether file-read or copy events exist before calling this collection or exfiltration.
+
+## 11. Investigate the helpdesk impersonation
+
+```spl
+index="*" dataset_phase=02_CinderLink ("vikram.patel" OR "lost phone" OR "password and MFA reset")
+```
+
+The `MN-DC01` syslog records at **12:00:17 and 12:00:37 UTC on June 7** describe a caller posing as `vikram.patel` and obtaining a password and MFA reset. Compare both records and look for the subsequent authentication/session events for the account. The records support a social-engineering reset event; establish the reset's authorization and link later account use before concluding who controlled the resulting session.
+
+## Conclusion
+
+The sequence in this phase is C2 rerouting and DNS fallback, service persistence, workstation/domain discovery, share enumeration, and a helpdesk reset. The injection story has no direct Process_Access evidence in this data. Distinguish the confirmed queries, process/service events, and logon from scenario-level assertions or inferences; don't overstate what the skipped or filtered records show.

@@ -1,41 +1,178 @@
-<h1>Operation CinderLink, Part 3: Investigation Walkthrough</h1><p>Part 3 follows identity compromise into credential access, directory abuse, cloud application consent, VPN access, and remote execution. The collection covers <strong>2025-06-07 00:00Z through 2025-06-10 00:00Z</strong> with intentional overlap at the boundaries. Treat each storyline as a hypothesis and distinguish successful actions from attempts and summary-only evidence.</p>
-<h2>Step-by-step investigation<span class="hx:absolute hx:-mt-20" id="step-by-step-investigation"></span>
-    <a href="#step-by-step-investigation" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3>1. Normalize timestamps and establish account context<span class="hx:absolute hx:-mt-20" id="1-normalize-timestamps-and-establish-account-context"></span>
-    <a href="#1-normalize-timestamps-and-establish-account-context" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Convert EDR epoch values, Windows event times, syslog, and Zeek timestamps to UTC. Preserve host, account, source IP, logon ID, process ID/GUID, and event type. Some records overlap part 2; correlate them rather than counting a boundary event as a new intrusion. Filtered or out-of-window records are visibility gaps, not benign findings.</p>
-<h3>2. Revisit the Finance share access<span class="hx:absolute hx:-mt-20" id="2-revisit-the-finance-share-access"></span>
-    <a href="#2-revisit-the-finance-share-access" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Inspect:</strong> <code>data/MN-FS01.nbk.local/ecar.json</code>, Windows Security events, and <code>syslog.log</code>.</p>
-<p>At <strong>2025-06-06 23:59:44Z</strong>, <code>arjun.menon</code> logs on to MN-FS01 from <code>10.10.10.102</code> (logon ID <code>0x655975d</code>). The next syslog record describes human-paced directory listings of Finance, BoardPapers, and IT shares. Use share-access and file audit events to determine whether the activity stayed at directory enumeration or progressed to file reads. The ground-truth source status marks the underlying share-mapping events out of window in this part, so use the overlap with part 2 rather than treating that status as a clean bill of health.</p>
-<h3>3. Verify the account-reset trail, then inspect MFA approval activity<span class="hx:absolute hx:-mt-20" id="3-verify-the-account-reset-trail-then-inspect-mfa-approval-activity"></span>
-    <a href="#3-verify-the-account-reset-trail-then-inspect-mfa-approval-activity" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Inspect:</strong> <code>data/MN-DC01.nbk.local/syslog.log</code> and Windows Security authentication records.</p>
-<p>The helpdesk records continue the part 2 reset/MFA re-registration event for <code>vikram.patel</code> under ticket <code>HD-2025-11884</code>. Correlate Event ID 4724, <code>svc-helpdesk</code>, ticket audit, and the account&rsquo;s next sign-ins.</p>
-<p>At <strong>2025-06-07 20:43:49Z</strong>, a separate syslog record for <code>rajesh.kumar</code> reports 31 denied pushes followed by approval on attempt 32 at <strong>02:14 IST</strong>. Normalize IST (UTC+05:30) before comparing the approval with sign-in logs. Confirm the source IP, device, authentication method, and whether the approval led to a new session. A push approval is a strong compromise lead but should be tied to the resulting token/session.</p>
-<h3>4. Investigate credential access on MN-WS-101<span class="hx:absolute hx:-mt-20" id="4-investigate-credential-access-on-mn-ws-101"></span>
-    <a href="#4-investigate-credential-access-on-mn-ws-101" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Inspect:</strong> <code>data/MN-WS-101.nbk.local/ecar.json</code>, <code>windows_event_sysmon.xml</code>, <code>windows_event_security.xml</code>, and <code>syslog.log</code>.</p>
-<p>At <strong>22:00:22Z on June 7</strong>, find <code>winsdkdiag.exe -ma</code> under <code>C:\Users\rajesh.kumar\AppData\Local\Temp</code> (PID <code>6664</code>). Correlate its parent, signature/hash, interactive or remote session, and adjacent EDR process-access events. The syslog summary says the binary is unsigned; source-status counts show multiple EDR/Sysmon records and Windows Security events for the <code>lsass-dump</code> storyline.</p>
-<p>The executable name is not decisive: a renamed dual-use binary can look legitimate. The combination of an unusual temp-path process, dump-style argument, unsigned status, remote-session context, and access to LSASS is what raises the finding. Preserve process/memory evidence and follow credential-exposure response procedures; do not treat the name alone as proof of a successful credential dump.</p>
-<h3>5. Validate Kerberos service-ticket requests<span class="hx:absolute hx:-mt-20" id="5-validate-kerberos-service-ticket-requests"></span>
-    <a href="#5-validate-kerberos-service-ticket-requests" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Inspect:</strong> <code>data/MN-WS-102.nbk.local/syslog.log</code>, EDR, Windows Security, and Zeek records.</p>
-<p>At <strong>01:59:52Z on June 8</strong>, the syslog record reports RC4 (<code>0x17</code>) service-ticket requests for <code>erp-svc</code>, <code>sqlsvc</code>, and <code>backup-svc</code>, sourced from <code>10.10.10.102</code>, with ticket-size outliers. Correlate the account, host, request times, encryption type, SPNs, and ticket volume with normal Kerberos use.</p>
-<p>This supports suspected Kerberoasting activity and follows the LDAP SPN enumeration in part 2. It establishes requests, not that any service-account password was cracked or used. The next steps are to review the affected service accounts and subsequent authentication, not to infer compromise solely from the ticket requests.</p>
-<h3>6. Prioritize the directory-replication activity<span class="hx:absolute hx:-mt-20" id="6-prioritize-the-directory-replication-activity"></span>
-    <a href="#6-prioritize-the-directory-replication-activity" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Inspect:</strong> <code>data/MN-WS-102.nbk.local/syslog.log</code>, domain-controller events, endpoint telemetry, and network records.</p>
-<p>At <strong>05:59:48Z on June 8</strong>, the DCSync summary reports <code>GetChanges</code> and <code>GetChangesAll</code> operations against <code>MN-DC01</code>, source <code>10.10.10.102</code>, with <code>krbtgt</code> among the replicated accounts. This is the strongest single hunt lead in the part.</p>
-<p>Correlate the caller identity and privileges with domain-controller directory-service auditing and endpoint session records. Confirm whether the account was authorized for replication. Treat the source summary as a high-confidence lead, then verify the exact DC events and scope before stating which secrets were exposed.</p>
-<h3>7. Examine the OAuth application and consent<span class="hx:absolute hx:-mt-20" id="7-examine-the-oauth-application-and-consent"></span>
-    <a href="#7-examine-the-oauth-application-and-consent" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Inspect:</strong> <code>data/MN-DC01.nbk.local/syslog.log</code> and available identity/audit records.</p>
-<p>At <strong>10:00:27Z on June 8</strong>, the record identifies a multi-tenant app named <code>NVSync Tools</code>, consented to by admin <code>rajesh.kumar</code> from <code>198.51.100.76</code>, with <code>Mail.Read</code> and <code>Files.Read.All</code> permissions. Verify app/client ID, publisher, tenant setting, consent actor/session, grant time, and subsequent token use. The name is not enough to classify it; the unapproved registration and broad delegated/application permissions are the important pivots.</p>
-<p>If corroborated, preserve the app and audit evidence, identify affected users/resources, and revoke consent/tokens using the organization&rsquo;s incident procedure. Do not assume revocation alone removes persistence from other mechanisms.</p>
-<h3>8. Correlate the token-replay sign-in<span class="hx:absolute hx:-mt-20" id="8-correlate-the-token-replay-sign-in"></span>
-    <a href="#8-correlate-the-token-replay-sign-in" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Inspect:</strong> <code>data/MN-DC01.nbk.local/windows_event_security.xml</code>, EDR, and identity sign-in records.</p>
-<p>At <strong>10:39:40Z on June 8</strong>, the ground truth records a <code>vikram.patel</code> network logon from <code>86.54.12.9</code> (logon ID <code>0xa35f4f5</code>). The following summary describes token authentication, a Rotterdam location 40 minutes after a Chennai session, and no matching interactive logon.</p>
-<p>Compare session/token identifiers, authentication method, device, IP/geo context, and the actual preceding session. Geography is an indicator, not proof on its own; impossible-travel logic is strongest when tied to token/session evidence and no plausible VPN or travel explanation.</p>
-<h3>9. Measure the slow VPN spray and its success<span class="hx:absolute hx:-mt-20" id="9-measure-the-slow-vpn-spray-and-its-success"></span>
-    <a href="#9-measure-the-slow-vpn-spray-and-its-success" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Inspect:</strong> <code>data/VPN01.nbk.local/ecar.json</code>, <code>syslog.log</code>, <code>data/mn-siem01/conn.json</code>, and available ASA records.</p>
-<p>Review the multi-day sequence rather than looking for a single burst. The scenario summarizes <strong>42 attempts against 9 accounts</strong>, with <code>kavitha.reddy</code> succeeding on attempt 42 after 41 failures. The source-status table shows 124 visible EDR rows, 123 syslog rows, 41 Zeek rows, and filtered ASA rows; differences in counts may reflect collection and event types.</p>
-<p>Group attempts by source, account, time, outcome, and session. Verify the successful VPN session and correlate it with subsequent internal activity. Do not mark every targeted account compromised merely because it was sprayed; distinguish targets, failed attempts, and the confirmed success.</p>
-<h3>10. Follow WMI/WinRM from the workstation to servers<span class="hx:absolute hx:-mt-20" id="10-follow-wmiwinrm-from-the-workstation-to-servers"></span>
-    <a href="#10-follow-wmiwinrm-from-the-workstation-to-servers" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p><strong>Inspect:</strong> <code>data/MN-APP01.nbk.local/ecar.json</code>, Sysmon, Windows Security, and <code>syslog.log</code>; compare other peer hosts.</p>
-<p>At <strong>2025-06-09 20:00:21Z</strong>, inspect the <code>cmd.exe</code>/WMIC process chain on <code>MN-APP01</code>. The command summary indicates remote process creation; the syslog record identifies <code>WsmProvHost.exe</code> as the parent-process context. Correlate source workstation <code>10.10.10.102</code>, account <code>arjun.menon</code>, the network logon ID <code>0x7f26a38</code>, and each remote host reached.</p>
-<p>WMI and WinRM are legitimate administration mechanisms. The combination of an unusual initiating account/source, process creation through the remote-management host, and spread to peers makes this chain suspicious. Determine exactly which commands ran and on which systems; a single APP01 record does not establish execution on every peer.</p>
-<h2>Assessment and gaps<span class="hx:absolute hx:-mt-20" id="assessment-and-gaps"></span>
-    <a href="#assessment-and-gaps" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The sequence suggests identity compromise and lateral movement: helpdesk reset and MFA approval → credential access → service-ticket and directory-replication activity → suspicious OAuth consent and token use → VPN success → remote execution. Highest-priority validation is the DCSync/DC audit trail, LSASS access and credential exposure, OAuth grant/token records, and successful VPN session. Label each account as targeted, authenticated, or confirmed compromised only when the corresponding evidence supports that status.</p>
+<h1>Operation CinderLink, Part 3: Splunk Investigation</h1><p>Part 3 tracks identity compromise, credential access, directory abuse, cloud consent, VPN access, and remote execution. The phase begins with overlap from the June 6 file-server activity. Set the Splunk time picker to <strong>All time</strong>, start with the phase filter, and correlate events by UTC timestamp, host, account, process/PID, logon ID, and session/network identifiers where present.</p>
+<h2>1. Confirm the data and inspect event fields<span class="hx:absolute hx:-mt-20" id="1-confirm-the-data-and-inspect-event-fields"></span>
+    <a href="#1-confirm-the-data-and-inspect-event-fields" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=03_CinderLink</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Open representative Windows, endpoint, syslog, VPN, and Zeek events. Use raw event content to confirm field names before relying on extracted fields; the search examples below use distinctive event values so they work across different source formats.</p>
+<h2>2. Revisit the file-server activity at the boundary<span class="hx:absolute hx:-mt-20" id="2-revisit-the-file-server-activity-at-the-boundary"></span>
+    <a href="#2-revisit-the-file-server-activity-at-the-boundary" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=03_CinderLink (&#34;0x655975d&#34; OR &#34;arjun.menon&#34; OR &#34;Finance&#34;)</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>At <strong>23:59:44 UTC on June 6</strong>, <code>arjun.menon</code> logs on to <code>MN-FS01</code> from <code>10.10.10.102</code>. Compare the related share-enumeration summary with part 2. The ground truth marks the underlying share-mapping events as out of window in this part, so use the overlap and available source evidence; absence here is not evidence that the earlier activity was benign.</p>
+<h2>3. Verify the password/MFA reset and subsequent push approval<span class="hx:absolute hx:-mt-20" id="3-verify-the-passwordmfa-reset-and-subsequent-push-approval"></span>
+    <a href="#3-verify-the-passwordmfa-reset-and-subsequent-push-approval" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=03_CinderLink (&#34;vikram.patel&#34; OR &#34;password and MFA reset&#34; OR &#34;rajesh.kumar&#34;)</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>First review the repeated <code>vikram.patel</code> helpdesk-reset records. Then isolate the separate <code>rajesh.kumar</code> MFA event at <strong>20:43:49 UTC on June 7</strong>. The report says 31 denied pushes followed by approval on attempt 32 at <strong>02:14 IST</strong>. Convert IST (UTC+05:30) to UTC before comparing with sign-ins. Correlate source/device and authentication method with any resulting session; a push approval is not, by itself, proof that the attacker obtained a usable session.</p>
+<h2>4. Investigate the credential-dump process<span class="hx:absolute hx:-mt-20" id="4-investigate-the-credential-dump-process"></span>
+    <a href="#4-investigate-the-credential-dump-process" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=03_CinderLink (&#34;winsdkdiag.exe&#34; OR &#34;lsass.exe&#34; OR &#34;Process_Access&#34;)</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>On <code>MN-WS-101</code> at <strong>22:00:22 UTC on June 7</strong>, find <code>C:\Users\rajesh.kumar\AppData\Local\Temp\winsdkdiag.exe -ma</code> (PID <code>6664</code>). Inspect the process parent, account, session, signature/hash, and adjacent process-access events. The source-status table shows visible endpoint, Sysmon, and Windows Security evidence for this storyline. Establish whether the LSASS access and dump behavior are directly recorded. The unusual path and <code>-ma</code> argument are strong leads; the filename alone does not prove a successful credential dump.</p>
+<h2>5. Identify the Kerberos service-ticket requests<span class="hx:absolute hx:-mt-20" id="5-identify-the-kerberos-service-ticket-requests"></span>
+    <a href="#5-identify-the-kerberos-service-ticket-requests" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=03_CinderLink (&#34;erp-svc&#34; OR &#34;sqlsvc&#34; OR &#34;backup-svc&#34; OR &#34;0x17&#34;)</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>At <strong>01:59:52 UTC on June 8</strong>, the <code>MN-WS-102</code> syslog summary reports RC4 (<code>0x17</code>) service-ticket requests for <code>erp-svc</code>, <code>sqlsvc</code>, and <code>backup-svc</code>, with ticket-size outliers. Compare the request times, encryption types, SPNs, account, and volume with normal Kerberos use. This supports suspected Kerberoasting; it does not show that a password was cracked or any account was subsequently used.</p>
+<h2>6. Prioritize the directory-replication activity<span class="hx:absolute hx:-mt-20" id="6-prioritize-the-directory-replication-activity"></span>
+    <a href="#6-prioritize-the-directory-replication-activity" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=03_CinderLink (&#34;GetChanges&#34; OR &#34;GetChangesAll&#34; OR &#34;krbtgt&#34;)</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>At <strong>05:59:48 UTC on June 8</strong>, the summary describes <code>GetChanges</code> and <code>GetChangesAll</code> against <code>MN-DC01</code>, sourced from <code>10.10.10.102</code>, with <code>krbtgt</code> among the accounts. This is the strongest lead in this phase. Find the caller and session in the source event, check whether the account was authorized for replication, and validate against domain-controller audit records. State what was directly observed separately from which secrets may have been exposed.</p>
+<h2>7. Review the OAuth app and admin consent<span class="hx:absolute hx:-mt-20" id="7-review-the-oauth-app-and-admin-consent"></span>
+    <a href="#7-review-the-oauth-app-and-admin-consent" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=03_CinderLink (&#34;NVSync Tools&#34; OR &#34;multi-tenant&#34; OR &#34;admin-consented&#34;)</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>At <strong>10:00:27 UTC on June 8</strong>, the <code>MN-DC01</code> record says a rogue multi-tenant OAuth app named <code>NVSync Tools</code> was registered and admin-consented using a hijacked session. Inspect the app/client identifier, publisher, tenant setting, consent actor/session, granted permissions, and later token use in the event data. Do not infer the permission scope from the app name; report only permissions confirmed in the records.</p>
+<h2>8. Correlate the token-replay sign-in<span class="hx:absolute hx:-mt-20" id="8-correlate-the-token-replay-sign-in"></span>
+    <a href="#8-correlate-the-token-replay-sign-in" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=03_CinderLink (&#34;0xa35f4f5&#34; OR &#34;86.54.12.9&#34; OR &#34;vikram.patel&#34;)</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>At <strong>10:39:40 UTC on June 8</strong>, <code>vikram.patel</code> has a network logon on <code>MN-DC01</code> from <code>86.54.12.9</code>, logon ID <code>0xa35f4f5</code>. Compare the token/authentication details with the preceding Chennai session and the report of a Rotterdam sign-in about 40 minutes later. Validate session identifiers, device, authentication method, and whether an interactive sign-in exists. Geography alone is not proof of token replay.</p>
+<h2>9. Measure the slow VPN spray and its successful account<span class="hx:absolute hx:-mt-20" id="9-measure-the-slow-vpn-spray-and-its-successful-account"></span>
+    <a href="#9-measure-the-slow-vpn-spray-and-its-successful-account" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=03_CinderLink (&#34;Credential_Spray&#34; OR &#34;kavitha.reddy&#34; OR &#34;VPN01&#34;)</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Review the multi-day sequence as a group rather than searching for a single burst. The ground truth reports <strong>42 attempts against 9 accounts</strong>, with <code>kavitha.reddy</code> succeeding on attempt 42 after 41 failures. Separate failed targets from the successful session and follow that session into later activity. The source status lists 41 Zeek rows and filtered ASA rows; use the visible endpoint/syslog data while noting that collection gap.</p>
+<h2>10. Follow the WMI/WinRM execution chain<span class="hx:absolute hx:-mt-20" id="10-follow-the-wmiwinrm-execution-chain"></span>
+    <a href="#10-follow-the-wmiwinrm-execution-chain" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=03_CinderLink (&#34;0x7f26a38&#34; OR &#34;wmic&#34; OR &#34;nvdial.dll&#34; OR &#34;WsmProvHost.exe&#34;)</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>At <strong>20:00:21 UTC on June 9</strong>, inspect the <code>cmd.exe</code> process on <code>MN-APP01</code> and the network logon from <code>10.10.10.102</code> under <code>arjun.menon</code> (logon ID <code>0x7f26a38</code>). The command IOC is:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">cmd.exe /c wmic /node:MN-APP01 process call create &#34;\\MN-FS01\share\nvdial.dll&#34;</span></span></code></pre></div></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Use the full process event rather than a truncated summary. Follow remote-management parent/child events and destination hosts to determine where process creation is actually recorded. WMI/WinRM are legitimate admin tools; the unusual source/account and linked command chain make this activity suspicious. Do not claim execution on every peer without a corresponding event.</p>
+<h2>Conclusion<span class="hx:absolute hx:-mt-20" id="conclusion"></span>
+    <a href="#conclusion" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The evidence chain includes helpdesk/MFA manipulation, suspicious credential access, RC4 service-ticket requests, directory replication activity, OAuth consent, a token-anomalous sign-in, a successful VPN spray attempt, and remote execution. Distinguish targeted accounts, successful authentications, and confirmed credential exposure. Prioritize the DC audit trail and process/session evidence when stating impact.</p>

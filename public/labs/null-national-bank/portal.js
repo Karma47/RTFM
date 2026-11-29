@@ -174,117 +174,117 @@ function drawPassword(canvas, password) {
 
 const challenges = [
     {
-        title: "Initial Access",
+        title: "Supply Chain Compromise",
         situation:
-            "The SOC is investigating suspicious authentication activity across the bank.",
+            "The SOC has found a suspicious Northvale ERP plug-in release and is tracing it from the vendor build pipeline to bank endpoints.",
         objective:
-            "Determine which employee account was compromised during the initial access.",
+            "Correlate the build, installer, endpoint execution, DNS, and network evidence to establish how the CinderLink intrusion began.",
         evidence:
-            "Review authentication events in the instructor-provided Splunk environment.",
+            "In Splunk, search index=\"*\" dataset_phase=01_CinderLink and pivot across build history, process events, DNS, and Zeek connections.",
         walkthrough: "/labs/null-national-bank/content/walkthroughs/phase-01.html",
         tasks: [
-            { prompt: "Identify the compromised employee account." },
-            { prompt: "Identify the source IP address for the suspicious login." },
-            { prompt: "Identify the workstation targeted during initial access." },
-            { prompt: "What Windows event ID records a successful logon?" },
-            { prompt: "What Windows event ID records a failed logon?" },
-            { prompt: "Identify the logon type associated with a remote interactive session." },
-            { prompt: "Identify the remote access protocol used in the initial access." },
-            { prompt: "What authentication technique is indicated by many failed attempts followed by a success?" },
-            { prompt: "Identify the executable commonly associated with an RDP client." },
-            { prompt: "What was the outcome of the attacker's final authentication attempt?" }
+            { prompt: "Which vendor-side host ran the compromised ERP plug-in build pipeline?" },
+            { prompt: "Which file is named in the build command's injected update hook?" },
+            { prompt: "What exact msiexec command installed NorthvaleERPSync on MN-APP01?" },
+            { prompt: "What is the first lookalike DNS domain queried by the implant?" },
+            { prompt: "Which destination IP received the first HTTPS connection on June 4?" },
+            { prompt: "Which off-target workstation recorded the MSI self-uninstall?" },
+            { prompt: "Which script-host executable starts the suspicious execution chain on MN-APP01?" },
+            { prompt: "Which unsigned DLL was side-loaded on MN-WS-102?" },
+            { prompt: "Which cmdlet appears in the statically decoded inert PowerShell training payload?" },
+            { prompt: "What IP address is used by the later, second-tier redirector connection?" }
         ],
     },
     {
-        title: "Execution & Persistence",
+        title: "Command and Control, Reconnaissance",
         situation:
-            "The initial access investigation is complete. Investigators are now examining endpoint activity.",
+            "CinderLink continues communicating while the actor establishes persistence and begins discovering the bank's hosts, directory, shares, and helpdesk process.",
         objective:
-            "Find the process associated with the attacker's execution and persistence activity.",
+            "Trace the C2 changes and identify the evidence of internal reconnaissance and account manipulation.",
         evidence:
-            "Review Windows and Sysmon telemetry in the instructor-provided Splunk environment.",
+            "In Splunk, search index=\"*\" dataset_phase=02_CinderLink, then pivot among endpoint, Windows, syslog, DNS, and Zeek events.",
         image: "/labs/null-national-bank/images/01_phase.svg",
         walkthrough: "/labs/null-national-bank/content/walkthroughs/phase-02.html",
         tasks: [
-            { prompt: "Identify the process associated with the attacker's execution." },
-            { prompt: "Which PowerShell option is commonly used to execute a Base64-encoded command?" },
-            { prompt: "Identify the Windows script host used to execute a VBScript file." },
-            { prompt: "Identify the command-line utility used to create a scheduled task." },
-            { prompt: "Which registry key is commonly used for per-user startup persistence?" },
-            { prompt: "What Windows event ID records process creation?" },
-            { prompt: "What Windows event ID records a new service installation?" },
-            { prompt: "Identify the encoding format often used to obscure PowerShell commands." },
-            { prompt: "Which Sysmon event ID records process creation?" },
-            { prompt: "What persistence mechanism is created by a task configured to run on a schedule?" }
+            { prompt: "Which IP address receives the June 5 first-tier C2 connection?" },
+            { prompt: "Which IP address is used for the later second-tier redirector connection?" },
+            { prompt: "What full domain is queried for the DNS TXT fallback?" },
+            { prompt: "Which Windows process is named as the claimed injection target, despite the skipped Process_Access event?" },
+            { prompt: "What vendor-like service name is installed on MN-APP01?" },
+            { prompt: "Which privileged AD group is queried by the reconnaissance command?" },
+            { prompt: "Which subnet is covered by the slow ARP/ICMP discovery sweep?" },
+            { prompt: "Which LDAP attribute is queried to enumerate service principal names?" },
+            { prompt: "Which account is associated with SMB share enumeration on MN-FS01?" },
+            { prompt: "Which employee does the caller impersonate during the helpdesk password and MFA reset?" }
         ],
     },
     {
-        title: "Privilege Escalation",
+        title: "Identity and Credential Compromise",
         situation:
-            "Endpoint activity has been identified, and the investigation is tracing suspicious privilege use.",
+            "The investigation has identified account-recovery manipulation and suspicious authentication, and is now tracing credential access and identity abuse.",
         objective:
-            "Determine which privileged account was compromised.",
+            "Correlate the endpoint, Kerberos, directory, OAuth, token, and VPN evidence to determine which identity events are confirmed.",
         evidence:
-            "Review authentication and Windows security events in the instructor-provided Splunk environment.",
+            "In Splunk, search index=\"*\" dataset_phase=03_CinderLink and compare endpoint, Windows Security, syslog, VPN, and network events.",
         walkthrough: "/labs/null-national-bank/content/walkthroughs/phase-03.html",
         image: "/labs/null-national-bank/images/02_phase.svg",
         tasks: [
-            { prompt: "Identify the compromised privileged account." },
-            { prompt: "What Windows event ID records special privileges assigned to a new logon?" },
-            { prompt: "Identify the privileged Active Directory group targeted in the escalation." },
-            { prompt: "Which privilege allows a process to debug and adjust the memory of other processes?" },
-            { prompt: "Identify the built-in Windows utility that can run a program as another user." },
-            { prompt: "Which local group grants administrative rights on a Windows computer?" },
-            { prompt: "What Windows event ID records a successful logon?" },
-            { prompt: "What Windows event ID records a user account being added to a security-enabled group?" },
-            { prompt: "What access-control technique abuses elevated rights to gain higher privileges?" },
-            { prompt: "What is the status of an account after it has obtained elevated permissions?" }
+            { prompt: "Which account is associated with the MN-FS01 share-enumeration logon?" },
+            { prompt: "Which employee's password and MFA are reset through helpdesk impersonation?" },
+            { prompt: "Which account is targeted by the MFA push storm?" },
+            { prompt: "How many MFA pushes are denied before the approval?" },
+            { prompt: "What executable is used for the dump-style process on MN-WS-101?" },
+            { prompt: "Name one service account listed in the RC4 service-ticket requests." },
+            { prompt: "Which directory-replication right is reported in the DCSync activity?" },
+            { prompt: "What is the name of the rogue multi-tenant OAuth application?" },
+            { prompt: "Which source IP is associated with the anomalous vikram.patel network logon?" },
+            { prompt: "Which account succeeds on attempt 42 of the VPN password spray?" }
         ],
     },
     {
-        title: "Lateral Movement",
+        title: "Lateral Movement and Persistence",
         situation:
-            "The investigation is following activity from the compromised privileged account to other systems.",
+            "The actor is using remote management, a checked-out credential, administrative shares, and Kerberos ticket reuse to move through the environment.",
         objective:
-            "Identify the destination host involved in the lateral movement.",
+            "Identify the systems and artifacts in the lateral-movement chain, then distinguish persistence and staging from confirmed exfiltration.",
         evidence:
-            "Correlate endpoint and authentication events in the instructor-provided Splunk environment.",
+            "In Splunk, search index=\"*\" dataset_phase=04_CinderLink and pivot on process commands, logon IDs, service/task names, and file paths.",
         walkthrough: "/labs/null-national-bank/content/walkthroughs/phase-04.html",
-        image: "/labs/null-national-bank/images/03_phase.svg",    
+        image: "/labs/null-national-bank/images/03_phase.svg",
         tasks: [
-            { prompt: "Identify the destination host involved in lateral movement." },
-            { prompt: "Which TCP port is commonly used by SMB for file sharing?" },
-            { prompt: "Identify the Windows utility commonly associated with remote service execution." },
-            { prompt: "What Windows event ID records a successful logon?" },
-            { prompt: "What logon type is commonly associated with network logons?" },
-            { prompt: "Which hidden administrative share exposes the Windows directory over SMB?" },
-            { prompt: "Identify the source workstation from which lateral movement began." },
-            { prompt: "Which Windows management technology can be used to execute commands remotely?" },
-            { prompt: "Which protocol is commonly used by PsExec to communicate with a remote Windows host?" },
-            { prompt: "Identify the authentication protocol commonly seen with Windows network logons." }
+            { prompt: "Which command-line utility is used in the WMI remote process-creation chain?" },
+            { prompt: "What source IP is associated with the WMI/WinRM network logon?" },
+            { prompt: "Instead of gaining access through the PAM vault, what type of credential does the actor harvest?" },
+            { prompt: "Which Windows administrative share is used to stage nvdutil.exe?" },
+            { prompt: "What executable is run with the --mode stealth --persist arguments?" },
+            { prompt: "Which service account appears in the pass-the-ticket hop chain?" },
+            { prompt: "Which server is the destination of the later pass-the-ticket hop?" },
+            { prompt: "What scheduled-task name is used for persistence?" },
+            { prompt: "What executable is run as the cryptominer on CI-RUNNER?" },
+            { prompt: "What is the filename of the split archive prepared from Finance and BoardPapers?" }
         ],
     },
     {
-        title: "Domain Compromise",
+        title: "Data Staging, Egress, and Residual Access",
         situation:
-            "The SOC is assessing the final impact of the Threat across the bank's domain.",
+            "The final phase includes archive preparation, a separate web foothold, outbound traffic, a staging-only payment script change, and signs of residual persistence.",
         objective:
-            "Identify the indicator that confirms the domain compromise.",
+            "Correlate the endpoint and network evidence while separating observed activity, ground-truth conclusions, and unresolved impact.",
         evidence:
-            "Review the related Windows and domain activity in the instructor-provided Splunk environment.",
+            "In Splunk, search index=\"*\" dataset_phase=05_CinderLink, then pivot across endpoint, Windows, syslog, and Zeek events.",
         walkthrough: "/labs/null-national-bank/content/walkthroughs/phase-05.html",
         image: "/labs/null-national-bank/images/04_phase.svg",
         tasks: [
-            { prompt: "Identify the account privilege that confirms domain compromise." },
-            { prompt: "Which Active Directory database file contains domain account data?" },
-            { prompt: "What replication technique can be abused to retrieve password hashes from a domain controller?" },
-            { prompt: "Which Windows process commonly holds credentials in memory?" },
-            { prompt: "Identify the credential-dumping tool commonly associated with LSASS access." },
-            { prompt: "Which built-in domain account is used by Kerberos to encrypt ticket-granting tickets?" },
-            { prompt: "Which Active Directory group has the highest level of domain-wide administrative privileges?" },
-            { prompt: "What Windows event ID records a new user account being created?" },
-            { prompt: "What Kerberos ticket type is commonly requested during Kerberoasting?" },
-            { prompt: "What forged Kerberos ticket can grant an attacker broad domain access?" }
+            { prompt: "Which actor account is associated with the cryptominer on CI-RUNNER?" },
+            { prompt: "What is the reported outcome of the Sysmon configuration change attempt?" },
+            { prompt: "What archive filename is used for the Finance and BoardPapers data?" },
+            { prompt: "Which host is reported to have the portal upload web-shell foothold?" },
+            { prompt: "Which workstation makes the connection associated with the archive egress?" },
+            { prompt: "What Zeek UID identifies that outbound connection?" },
+            { prompt: "For approximately how long does the ground-truth scenario describe the low-and-slow transfer?" },
+            { prompt: "In which environment is the payment-page script change recorded?" },
+            { prompt: "What scheduled-task name appears in the persistence events?" },
+            { prompt: "Which source IP is associated with the late sqlsvc network logon to MN-DB01?" }
         ],
     }
 ];
@@ -322,7 +322,12 @@ async function initializePortal(root, challengeNumber) {
         localStorage.removeItem(legacyProgressKey);
     }
 
-    const progressKey = "nn_task_completion_v3";
+    const previousProgressKey = "nn_task_completion_v3";
+    if (localStorage.getItem(previousProgressKey) !== null) {
+        localStorage.removeItem(previousProgressKey);
+    }
+
+    const progressKey = "nn_task_completion_v4";
     const progress = JSON.parse(localStorage.getItem(progressKey) || "{}");
 
     if (!progress || typeof progress !== "object" || Array.isArray(progress)) {

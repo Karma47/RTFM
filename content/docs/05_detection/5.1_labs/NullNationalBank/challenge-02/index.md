@@ -1,5 +1,5 @@
 ---
-title: "Challenge 02 - Execution and Persistence"
+title: "C02 Execution and Persistence"
 ---
 
 <div id="nn-bank-portal" data-challenge="2"></div>

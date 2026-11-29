@@ -210,7 +210,9 @@
     --nn-accent-soft: #eff6ff;
     --nn-success: #15803d;
     --nn-success-soft: #f0fdf4;
-    max-width: 1040px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1600px;
     margin: clamp(24px, 5vw, 56px) auto;
     padding: 0 clamp(12px, 3vw, 24px);
     color: var(--nn-ink);
@@ -751,6 +753,12 @@
         white-space: normal;
         word-break: keep-all;
         overflow-wrap: normal;
+    }
+}
+
+@media (min-width: 1500px) {
+    .nn-task-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 

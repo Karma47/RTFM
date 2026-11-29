@@ -9,6 +9,7 @@
 }
 
 :root {
+  --hextra-max-content-width: 90rem;
   --rtfm-accent: #1769aa;
   --rtfm-accent-strong: #12558f;
   --rtfm-border: #dce4ee;

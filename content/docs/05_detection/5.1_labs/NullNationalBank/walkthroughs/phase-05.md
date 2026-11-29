@@ -8,171 +8,96 @@ sitemap:
   disable: true
 ---
 
-# Operation CinderLink, Part 5: Investigation Walkthrough
+# Operation CinderLink, Part 5: Splunk Investigation
 
-The final part examines late-stage data staging, web activity, persistence, and possible cleanup. The collection covers **2025-06-10 18:00:00Z through 2025-06-13 18:00:00Z**, with overlap at the boundaries between parts. Treat the ground-truth storyline as a hypothesis, and confirm each claim against the underlying records before taking action.
+The final phase includes continued archive staging, an independent web foothold, low-and-slow egress, a staging-only payment script change, persistence, and apparent cleanup. Begin with the phase tag and use each event clue to pivot across the relevant source records. Set Splunk's time picker to **All time**; this phase begins on June 10 and overlaps the prior phase.
 
-## Step-by-step investigation
+## 1. Confirm the data and establish your timeline
 
-### 1. Establish scope and build a common timeline
+```spl
+index="*" dataset_phase=05_CinderLink
+```
 
-The ground truth includes 15 canonical event rows representing 10 storyline steps. The source files contain more records than that summary.
+Inspect raw events and the available fields. Note the source, UTC timestamp, host, account, process/PID, logon ID, and Zeek UID for each finding. Search around each hit for corroborating events. Treat filtered sensors as evidence gaps, not proof of no activity.
 
-1. Keep timestamps in UTC and convert epoch-based records before comparing them with XML event timestamps or syslog.
+## 2. Identify the separate CI cryptominer
 
-2. Record the source file, timestamp, host, user/principal, process ID, logon ID, and network/session identifier for every candidate event.
+```spl
+index="*" dataset_phase=05_CinderLink ("xmr-stak" OR "randomx-asia" OR "CI-RUNNER")
+```
 
-3. Search a small interval before and after each event. This part intentionally overlaps adjacent scenario parts at the boundaries.
+At **18:00:20 UTC on June 10**, find `/opt/runner/xmr-stak` on `CI-RUNNER`, running as `unknown-internet-actor` (PID `3348995`) with command `xmr-stak --pool randomx-asia`. Compare the process event with shell history and nearby EDR records. This is unauthorized mining on a neglected runner, but the ground truth treats it as conspicuous concurrent activity, not automatically part of the primary intrusion chain.
 
-4. Treat `visible`, `filtered`, and other collection statuses carefully. An event that was filtered or absent from one sensor is not evidence that the activity did not happen.
+## 3. Verify the defense-evasion records
 
-This prevents clock-format differences from splitting related events and helps distinguish a source fact from a later inference.
+```spl
+index="*" dataset_phase=05_CinderLink ("Sysmon config" OR "DNS log retention" OR "log-tampering-attempts")
+```
 
-### 2. Triage the conspicuous cryptominer without letting it dominate
+The `MN-DC01` records at **23:59:41 and 23:59:51 UTC on June 10** describe a blocked Sysmon configuration change on two workstations and reduced DNS debug-log retention. Read the outcome and target in each raw event. Conclude that one configuration attempt was blocked and retention was shortened; do not claim Sysmon was disabled or all DNS evidence was deleted.
 
-**Start with:** `data/CI-RUNNER.nbk.local/ecar.json` and `data/CI-RUNNER.nbk.local/bash_history/unknown-internet-actor.bash_history`.
+## 4. Confirm the file-server archive command
 
-1. Find the process-create record at **2025-06-10 18:00:20Z** on `CI-RUNNER`.
+```spl
+index="*" dataset_phase=05_CinderLink ("q3close.7z" OR "QuarterClose")
+```
 
-2. Note the image `/opt/runner/xmr-stak`, command line `xmr-stak --pool randomx-asia`, principal `unknown-internet-actor`, and its parent process.
+At **03:59:57 UTC on June 11**, `MN-FS01` records PowerShell PID `8684`, principal `external-threat-actor`, and the command:
 
-3. Compare it with the shell history, which contains the same command; check nearby EDR file and terminate records as well.
-
-4. Assess it as likely unauthorized or unapproved cryptomining on the runner.
-
-The miner is conspicuous, but its host and purpose are distinct from the finance-file staging and workstation network activity below. Keep it as a separate concurrent incident or decoy unless shared credentials, infrastructure, or process lineage tie it to the primary intrusion. Do not let the obvious miner distract from quieter activity on other hosts.
-
-### 3. Identify attempted telemetry weakening
-
-**Start with:** `data/MN-DC01.nbk.local/syslog.log`.
-
-Read both records tagged `log-tampering-attempts` and verify their timestamps and outcomes:
-
-- At **23:59:41Z on June 10**, tamper protection blocked a Sysmon configuration change targeting `MN-WS-109` and `MN-WS-111`.
-
-- At **23:59:51Z**, a separate record says DNS debug-log retention on `MN-DC01` changed from **14 days to 4 days**.
-
-The first record is an attempted configuration change that was blocked; the second reports a reduction in log-retention time. Together they are consistent with an effort to limit visibility. They do **not** establish that Sysmon was disabled or that all DNS evidence was erased. Verify the current setting, configuration-change audit trail, and any remaining DNS records, and preserve the available logs.
-
-### 4. Recognize sensitive-data staging on MN-FS01
-
-**Start with:**
-
-- `data/MN-FS01.nbk.local/windows_event_sysmon.xml`
-
-- `data/MN-FS01.nbk.local/windows_event_security.xml`
-
-- `data/MN-FS01.nbk.local/ecar.json`
-
-At **2025-06-11 03:59:57Z**, compare Sysmon Event ID 1 with Windows Security Event ID 4688. Correlate the command line, PID, user, parent image, and logon ID. Both process records associate the following command line with PID `8684`, principal `external-threat-actor`, and logon ID `0x6a09ea1`:
 ```text
 7z.exe a -v512m -p 'C:\Windows\Temp\q3close.7z' '\\MN-FS01\Finance\*' '\\MN-FS01\BoardPapers\*'
 ```
-The command requests 512 MB archive volumes (`-v512m`) and password protection (`-p`), with Finance and BoardPapers shares as inputs. EDR records a subsequent temporary-file creation. The agreement between endpoint sources and the sensitive input paths makes this strong evidence of attempted data staging.
 
-Do not overstate what it proves: the temporary file is not proof that every source file was read or that the final archive completed. Check file-access auditing, archive artifacts and volume sizes, and the same logon session before estimating the amount of data prepared.
+Compare Sysmon and Windows Security process records, then pivot on the PID/logon ID to file reads and archive writes. The command requests split, password-protected archives of sensitive shares; ground truth describes archive creation. Check artifact volumes and file-access results before estimating quantity or claiming transfer.
 
-### 5. Investigate the independent web foothold
+## 5. Investigate the web upload foothold
 
-**Start with:** `data/MN-WEB01.nbk.local/syslog.log`; pivot to IIS and endpoint records if available.
+```spl
+index="*" dataset_phase=05_CinderLink ("web shell" OR "upload" OR "MN-WEB01")
+```
 
-The **2025-06-11 08:00:01Z** record identifies `/portal/uploads/resource_util.aspx` as a webshell and describes POST-heavy URIs with a low-and-slow cadence.
+At **08:00:01 UTC on June 11**, the `MN-WEB01` event reports a web shell deployed to the portal file-upload endpoint. Pivot from the summary to web access, file-integrity, and endpoint process records. Identify the actual URI, request source/status/timing, file creation, and any web-worker child process from those events. The summary establishes the foothold as a ground-truth lead; claim command execution only if the underlying request/process evidence confirms it. Treat this as a second foothold, not automatically as a consequence of the file-server chain.
 
-1. Search IIS access logs for this path and identify the request source, methods, status codes, and timing.
+## 6. Correlate archive egress with the endpoint
 
-2. Check upload and file-integrity records to confirm whether the file existed and when it appeared.
+```spl
+index="*" dataset_phase=05_CinderLink ("CkIF9KbHIHQCX5I0hB" OR "198.51.100.140" OR "cdn.nullnationalbank.com")
+```
 
-3. Correlate suspicious requests with web-worker process creation and child processes.
+At **18:00:02 UTC on June 11**, `MN-WS-102` connects to `198.51.100.140:443`; use Zeek UID `CkIF9KbHIHQCX5I0hB` to match the network and endpoint flow. Inspect the process/account, duration, byte counts, and related DNS/HTTP events. The ground truth describes archive chunks sent as vendor telemetry over roughly 12 hours, just below DLP thresholds. Verify the cadence and volume across the available event window; one connection by itself does not prove 12 hours of transfer or reveal the file contents. ASA visibility is filtered.
 
-4. Inspect the file safely through your established incident-response process; do not infer its contents from the summary record.
+## 7. Keep the payment-script change in staging
 
-An executable-looking file under an upload path combined with unusual POST behavior is a meaningful foothold lead, separate from the file-server activity. The syslog entry is an indicator summary, not the underlying request or payload. Confirm file presence and execution before claiming what commands were run.
+```spl
+index="*" dataset_phase=05_CinderLink ("portal-skimmer-test" OR "STAGING" OR "payment-page")
+```
 
-### 6. Correlate workstation egress with the staged data
+At **00:00:01 UTC on June 12**, the event reports a payment-page script path change in **STAGING** and a new third-party domain reference. Inspect the file path/hash, change record, and deployment environment. Search for corresponding production deployment or customer-facing requests before claiming a live payment skimmer or customer impact. The staging change alone does not establish either.
 
-**Start with:**
+## 8. Check the scheduled-task persistence evidence
 
-- `data/MN-WS-102.nbk.local/ecar.json`
+```spl
+index="*" dataset_phase=05_CinderLink ("NV-HealthCheck" OR "Scheduled_Task_Created")
+```
 
-- `data/MN-WS-102.nbk.local/windows_event_sysmon.xml`
+The timeline records task creation on `MN-APP01` at **08:00:11 UTC on June 12** and on `MN-FS01` at **00:00:17 UTC on June 13**. Open both task records and compare their author, action, trigger, enabled state, and execution history. Ground truth describes four independent persistence channels and says remediation removes only one, leaving three. The two task rows are important evidence, but do not assume they enumerate all four channels; search the phase and prior records for the remaining persistence evidence before assessing eradication.
 
-- `data/mn-siem01/conn.json`
+## 9. Challenge the apparent cleanup on WEB01 and FS01
 
-- `data/mn-siem01/dns.json`
+```spl
+index="*" dataset_phase=05_CinderLink ("restores files" OR "rotates visible C2" OR "residual artifacts")
+```
 
-- `data/mn-siem01/http.json`
+The WEB01 record at **23:59:42 UTC on June 12** and FS01 record shortly after midnight on June 13 describe restored files, rotated visible C2, and two residual artifacts left as insurance. Compare these summary records with file-integrity, task, process, and network telemetry before and after the claimed cleanup. Treat the records as evidence of cosmetic cleanup and residual persistence, not proof that the environment was clean or that every artifact is identified.
 
-On `MN-WS-102`, find the browser process create at about **2025-06-11 17:56:55Z** (PID `9796`). Its command line opens `https://198.51.100.140/` under `external-threat-actor`. Follow that PID and account into EDR `FLOW` records. One record shows outbound TCP from `10.10.10.102:50151` to `198.51.100.140:443`.
+## 10. Validate the late service-account logon
 
-Join the endpoint flow to the Zeek connection using UID `CkIF9KbHIHQCX5I0hB`. That Zeek record reports approximately **48.6 MB originating bytes**, **2.1 MB responding bytes**, and a **20-second duration**. This links a process and user on the workstation to substantial outbound traffic. Combined with the earlier archive preparation, it supports suspected exfiltration more strongly than an IP-only alert.
+```spl
+index="*" dataset_phase=05_CinderLink ("0x9090b4b" OR "sqlsvc" OR "139.162.174.124")
+```
 
-Keep the limitations explicit:
+At **23:59:56 UTC on June 12**, `MN-DB01` records a type 3 network logon for `sqlsvc` from `139.162.174.124`, with logon ID `0x9090b4b`. Correlate the Windows Security, endpoint, and DC validation events. Compare source, authentication type, account baseline, and nearby cleanup records. The successful logon is directly observable; establish whether it represents unauthorized use by correlating it with the account's normal service behavior and surrounding evidence.
 
-- One Zeek UID does not establish a 12-hour cadence or identify the transferred file contents. Review repeated flows, proxy/TLS telemetry, file-access records, and the broader time interval.
+## Conclusion
 
-- The storyline names `cdn.nullnationalbank.com`, but this connection row establishes an IP destination, not a DNS resolution. Verify the domain separately in DNS or proxy records before calling it independently confirmed.
-
-- Some source rows are marked `filtered`. Those rows are unavailable evidence, not proof of no traffic.
-
-### 7. Keep the payment-script change in its recorded environment
-
-**Start with:** `data/MN-WEB01.nbk.local/syslog.log`.
-
-At **2025-06-12 00:00:01Z**, the `portal-skimmer-test` record reports an integrity-hash change to `/var/www/staging/portal/pay/js/vendor-checkout.js` and references `metricssvc.nullnationalbank-cdn.net`.
-
-Review the file diff, deployment history, and environment inventory. Because the recorded path is in **staging**, this record alone does not establish that a payment skimmer reached production or affected customers. Confirm deployment and production telemetry before making either claim.
-
-### 8. Check persistence on every affected host
-
-**Start with:**
-
-- `data/MN-APP01.nbk.local/windows_event_security.xml`
-
-- `data/MN-FS01.nbk.local/windows_event_security.xml`
-
-- `data/MN-APP01.nbk.local/ecar.json`
-
-Compare Windows Security Event ID 4698 task-creation records:
-
-- `MN-APP01`: **2025-06-12 08:00:11Z**
-
-- `MN-FS01`: **2025-06-13 00:00:17Z**
-
-Both register a task named `NV-HealthCheck` under `external-threat-actor`, but their action content differs. The APP01 action mentions a “quarterly re-arm of dormant plug-in config”; the FS01 action contains `disabled-but-not-deleted`.
-
-Compare each task’s author, trigger, action XML, enabled state, and execution history. Search all hosts for the task name and for other persistence mechanisms; do not assume matching task names mean identical tasks. This slice directly shows task evidence on APP01 and FS01, but does not itself enumerate four independent persistence channels. Check adjacent scenario parts and other autorun locations before concluding eradication is complete.
-
-### 9. Validate the late service-account logon and apparent cleanup
-
-**Start with:**
-
-- `data/MN-DB01.nbk.local/windows_event_security.xml`
-
-- `data/MN-DB01.nbk.local/ecar.json`
-
-- `data/MN-DC01.nbk.local/windows_event_security.xml`
-
-- nearby `cosmetic-exit` records in the host syslog files
-
-At **2025-06-12 23:59:56Z**, MN-DB01 Security Event ID 4624 records a successful type 3 network logon for `sqlsvc` from `139.162.174.124`, using NTLM. Correlate logon ID `0x9090b4b` with the EDR record; the DC credential-validation record also reports success.
-
-This cross-source join makes the logon suspicious in context, but a service-account name and source address alone do not prove compromise. Compare the source and authentication pattern with normal service-account use. The nearby “cosmetic exit” entries are summary markers; independently verify file restoration and C2 changes. The FS01 task registered seconds after midnight is specific evidence that apparent cleanup does not establish eradication.
-
-### 10. Separate evidence, inference, and unresolved questions
-
-| Assessment | Evidence basis | What remains to verify |
-|---|---|---|
-| Cryptomining on CI-RUNNER | EDR process and matching shell-history command | Whether it is related to the primary intrusion |
-| Attempted telemetry weakening | Blocked Sysmon change and reported DNS-retention reduction | Full configuration and audit history |
-| Sensitive-data staging | Correlated process records, archive command, and subsequent temporary-file event | File reads, archive completion, and total data |
-| Web foothold | Syslog indicator naming upload path and request pattern | Actual file, requests, execution, and commands |
-| Suspected exfiltration | Browser process, endpoint flow, Zeek UID, and transfer volume | Content, repeated-flow cadence, DNS/domain attribution |
-| Staging payment-script modification | Integrity-change record for a staging file | Production deployment and customer impact |
-| Persistence | Task-creation events and different task action content on two hosts | Other claimed channels and cleanup results |
-| Suspicious service-account login | Successful logon joined across DB endpoint and DC records | Baseline and whether `sqlsvc` credentials were compromised |
-
-## Assessment and gaps
-
-Build the conclusion from joins among timestamps, host, account, process ID, logon ID, and network/session identifiers. Label each statement as **directly observed**, **corroborated**, **inferred**, or **not yet verified**, and state what evidence would close each gap.
-
-`198.51.100.140` is the destination recorded in this synthetic dataset; it is not independently validated live threat intelligence. Review adjacent CinderLink parts before expanding scope or taking external blocking action.
+The final assessment should keep separate the miner, telemetry changes, file staging, web foothold, outbound transfer, staging-only script change, persistence, cleanup claims, and service-account logon. Ground truth identifies a persistent multi-stage intrusion, but each statement in the incident report should be tied to a specific event or clearly labeled as an inference. Confirm the remaining persistence channels, transfer scope, production deployment status, and residual artifacts before claiming containment.

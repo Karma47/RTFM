@@ -7,86 +7,97 @@ build:
 sitemap:
   disable: true
 ---
-# Operation CinderLink, Part 3: Investigation Walkthrough
 
-Part 3 follows identity compromise into credential access, directory abuse, cloud application consent, VPN access, and remote execution. The collection covers **2025-06-07 00:00Z through 2025-06-10 00:00Z** with intentional overlap at the boundaries. Treat each storyline as a hypothesis and distinguish successful actions from attempts and summary-only evidence.
+# Operation CinderLink, Part 3: Splunk Investigation
 
-## Step-by-step investigation
+Part 3 tracks identity compromise, credential access, directory abuse, cloud consent, VPN access, and remote execution. The phase begins with overlap from the June 6 file-server activity. Set the Splunk time picker to **All time**, start with the phase filter, and correlate events by UTC timestamp, host, account, process/PID, logon ID, and session/network identifiers where present.
 
-### 1. Normalize timestamps and establish account context
+## 1. Confirm the data and inspect event fields
 
-Convert EDR epoch values, Windows event times, syslog, and Zeek timestamps to UTC. Preserve host, account, source IP, logon ID, process ID/GUID, and event type. Some records overlap part 2; correlate them rather than counting a boundary event as a new intrusion. Filtered or out-of-window records are visibility gaps, not benign findings.
+```spl
+index="*" dataset_phase=03_CinderLink
+```
 
-### 2. Revisit the Finance share access
+Open representative Windows, endpoint, syslog, VPN, and Zeek events. Use raw event content to confirm field names before relying on extracted fields; the search examples below use distinctive event values so they work across different source formats.
 
-**Inspect:** `data/MN-FS01.nbk.local/ecar.json`, Windows Security events, and `syslog.log`.
+## 2. Revisit the file-server activity at the boundary
 
-At **2025-06-06 23:59:44Z**, `arjun.menon` logs on to MN-FS01 from `10.10.10.102` (logon ID `0x655975d`). The next syslog record describes human-paced directory listings of Finance, BoardPapers, and IT shares. Use share-access and file audit events to determine whether the activity stayed at directory enumeration or progressed to file reads. The ground-truth source status marks the underlying share-mapping events out of window in this part, so use the overlap with part 2 rather than treating that status as a clean bill of health.
+```spl
+index="*" dataset_phase=03_CinderLink ("0x655975d" OR "arjun.menon" OR "Finance")
+```
 
-### 3. Verify the account-reset trail, then inspect MFA approval activity
+At **23:59:44 UTC on June 6**, `arjun.menon` logs on to `MN-FS01` from `10.10.10.102`. Compare the related share-enumeration summary with part 2. The ground truth marks the underlying share-mapping events as out of window in this part, so use the overlap and available source evidence; absence here is not evidence that the earlier activity was benign.
 
-**Inspect:** `data/MN-DC01.nbk.local/syslog.log` and Windows Security authentication records.
+## 3. Verify the password/MFA reset and subsequent push approval
 
-The helpdesk records continue the part 2 reset/MFA re-registration event for `vikram.patel` under ticket `HD-2025-11884`. Correlate Event ID 4724, `svc-helpdesk`, ticket audit, and the account's next sign-ins.
+```spl
+index="*" dataset_phase=03_CinderLink ("vikram.patel" OR "password and MFA reset" OR "rajesh.kumar")
+```
 
-At **2025-06-07 20:43:49Z**, a separate syslog record for `rajesh.kumar` reports 31 denied pushes followed by approval on attempt 32 at **02:14 IST**. Normalize IST (UTC+05:30) before comparing the approval with sign-in logs. Confirm the source IP, device, authentication method, and whether the approval led to a new session. A push approval is a strong compromise lead but should be tied to the resulting token/session.
+First review the repeated `vikram.patel` helpdesk-reset records. Then isolate the separate `rajesh.kumar` MFA event at **20:43:49 UTC on June 7**. The report says 31 denied pushes followed by approval on attempt 32 at **02:14 IST**. Convert IST (UTC+05:30) to UTC before comparing with sign-ins. Correlate source/device and authentication method with any resulting session; a push approval is not, by itself, proof that the attacker obtained a usable session.
 
-### 4. Investigate credential access on MN-WS-101
+## 4. Investigate the credential-dump process
 
-**Inspect:** `data/MN-WS-101.nbk.local/ecar.json`, `windows_event_sysmon.xml`, `windows_event_security.xml`, and `syslog.log`.
+```spl
+index="*" dataset_phase=03_CinderLink ("winsdkdiag.exe" OR "lsass.exe" OR "Process_Access")
+```
 
-At **22:00:22Z on June 7**, find `winsdkdiag.exe -ma` under `C:\Users\rajesh.kumar\AppData\Local\Temp` (PID `6664`). Correlate its parent, signature/hash, interactive or remote session, and adjacent EDR process-access events. The syslog summary says the binary is unsigned; source-status counts show multiple EDR/Sysmon records and Windows Security events for the `lsass-dump` storyline.
+On `MN-WS-101` at **22:00:22 UTC on June 7**, find `C:\Users\rajesh.kumar\AppData\Local\Temp\winsdkdiag.exe -ma` (PID `6664`). Inspect the process parent, account, session, signature/hash, and adjacent process-access events. The source-status table shows visible endpoint, Sysmon, and Windows Security evidence for this storyline. Establish whether the LSASS access and dump behavior are directly recorded. The unusual path and `-ma` argument are strong leads; the filename alone does not prove a successful credential dump.
 
-The executable name is not decisive: a renamed dual-use binary can look legitimate. The combination of an unusual temp-path process, dump-style argument, unsigned status, remote-session context, and access to LSASS is what raises the finding. Preserve process/memory evidence and follow credential-exposure response procedures; do not treat the name alone as proof of a successful credential dump.
+## 5. Identify the Kerberos service-ticket requests
 
-### 5. Validate Kerberos service-ticket requests
+```spl
+index="*" dataset_phase=03_CinderLink ("erp-svc" OR "sqlsvc" OR "backup-svc" OR "0x17")
+```
 
-**Inspect:** `data/MN-WS-102.nbk.local/syslog.log`, EDR, Windows Security, and Zeek records.
+At **01:59:52 UTC on June 8**, the `MN-WS-102` syslog summary reports RC4 (`0x17`) service-ticket requests for `erp-svc`, `sqlsvc`, and `backup-svc`, with ticket-size outliers. Compare the request times, encryption types, SPNs, account, and volume with normal Kerberos use. This supports suspected Kerberoasting; it does not show that a password was cracked or any account was subsequently used.
 
-At **01:59:52Z on June 8**, the syslog record reports RC4 (`0x17`) service-ticket requests for `erp-svc`, `sqlsvc`, and `backup-svc`, sourced from `10.10.10.102`, with ticket-size outliers. Correlate the account, host, request times, encryption type, SPNs, and ticket volume with normal Kerberos use.
+## 6. Prioritize the directory-replication activity
 
-This supports suspected Kerberoasting activity and follows the LDAP SPN enumeration in part 2. It establishes requests, not that any service-account password was cracked or used. The next steps are to review the affected service accounts and subsequent authentication, not to infer compromise solely from the ticket requests.
+```spl
+index="*" dataset_phase=03_CinderLink ("GetChanges" OR "GetChangesAll" OR "krbtgt")
+```
 
-### 6. Prioritize the directory-replication activity
+At **05:59:48 UTC on June 8**, the summary describes `GetChanges` and `GetChangesAll` against `MN-DC01`, sourced from `10.10.10.102`, with `krbtgt` among the accounts. This is the strongest lead in this phase. Find the caller and session in the source event, check whether the account was authorized for replication, and validate against domain-controller audit records. State what was directly observed separately from which secrets may have been exposed.
 
-**Inspect:** `data/MN-WS-102.nbk.local/syslog.log`, domain-controller events, endpoint telemetry, and network records.
+## 7. Review the OAuth app and admin consent
 
-At **05:59:48Z on June 8**, the DCSync summary reports `GetChanges` and `GetChangesAll` operations against `MN-DC01`, source `10.10.10.102`, with `krbtgt` among the replicated accounts. This is the strongest single hunt lead in the part.
+```spl
+index="*" dataset_phase=03_CinderLink ("NVSync Tools" OR "multi-tenant" OR "admin-consented")
+```
 
-Correlate the caller identity and privileges with domain-controller directory-service auditing and endpoint session records. Confirm whether the account was authorized for replication. Treat the source summary as a high-confidence lead, then verify the exact DC events and scope before stating which secrets were exposed.
+At **10:00:27 UTC on June 8**, the `MN-DC01` record says a rogue multi-tenant OAuth app named `NVSync Tools` was registered and admin-consented using a hijacked session. Inspect the app/client identifier, publisher, tenant setting, consent actor/session, granted permissions, and later token use in the event data. Do not infer the permission scope from the app name; report only permissions confirmed in the records.
 
-### 7. Examine the OAuth application and consent
+## 8. Correlate the token-replay sign-in
 
-**Inspect:** `data/MN-DC01.nbk.local/syslog.log` and available identity/audit records.
+```spl
+index="*" dataset_phase=03_CinderLink ("0xa35f4f5" OR "86.54.12.9" OR "vikram.patel")
+```
 
-At **10:00:27Z on June 8**, the record identifies a multi-tenant app named `NVSync Tools`, consented to by admin `rajesh.kumar` from `198.51.100.76`, with `Mail.Read` and `Files.Read.All` permissions. Verify app/client ID, publisher, tenant setting, consent actor/session, grant time, and subsequent token use. The name is not enough to classify it; the unapproved registration and broad delegated/application permissions are the important pivots.
+At **10:39:40 UTC on June 8**, `vikram.patel` has a network logon on `MN-DC01` from `86.54.12.9`, logon ID `0xa35f4f5`. Compare the token/authentication details with the preceding Chennai session and the report of a Rotterdam sign-in about 40 minutes later. Validate session identifiers, device, authentication method, and whether an interactive sign-in exists. Geography alone is not proof of token replay.
 
-If corroborated, preserve the app and audit evidence, identify affected users/resources, and revoke consent/tokens using the organization's incident procedure. Do not assume revocation alone removes persistence from other mechanisms.
+## 9. Measure the slow VPN spray and its successful account
 
-### 8. Correlate the token-replay sign-in
+```spl
+index="*" dataset_phase=03_CinderLink ("Credential_Spray" OR "kavitha.reddy" OR "VPN01")
+```
 
-**Inspect:** `data/MN-DC01.nbk.local/windows_event_security.xml`, EDR, and identity sign-in records.
+Review the multi-day sequence as a group rather than searching for a single burst. The ground truth reports **42 attempts against 9 accounts**, with `kavitha.reddy` succeeding on attempt 42 after 41 failures. Separate failed targets from the successful session and follow that session into later activity. The source status lists 41 Zeek rows and filtered ASA rows; use the visible endpoint/syslog data while noting that collection gap.
 
-At **10:39:40Z on June 8**, the ground truth records a `vikram.patel` network logon from `86.54.12.9` (logon ID `0xa35f4f5`). The following summary describes token authentication, a Rotterdam location 40 minutes after a Chennai session, and no matching interactive logon.
+## 10. Follow the WMI/WinRM execution chain
 
-Compare session/token identifiers, authentication method, device, IP/geo context, and the actual preceding session. Geography is an indicator, not proof on its own; impossible-travel logic is strongest when tied to token/session evidence and no plausible VPN or travel explanation.
+```spl
+index="*" dataset_phase=03_CinderLink ("0x7f26a38" OR "wmic" OR "nvdial.dll" OR "WsmProvHost.exe")
+```
 
-### 9. Measure the slow VPN spray and its success
+At **20:00:21 UTC on June 9**, inspect the `cmd.exe` process on `MN-APP01` and the network logon from `10.10.10.102` under `arjun.menon` (logon ID `0x7f26a38`). The command IOC is:
 
-**Inspect:** `data/VPN01.nbk.local/ecar.json`, `syslog.log`, `data/mn-siem01/conn.json`, and available ASA records.
+```text
+cmd.exe /c wmic /node:MN-APP01 process call create "\\MN-FS01\share\nvdial.dll"
+```
 
-Review the multi-day sequence rather than looking for a single burst. The scenario summarizes **42 attempts against 9 accounts**, with `kavitha.reddy` succeeding on attempt 42 after 41 failures. The source-status table shows 124 visible EDR rows, 123 syslog rows, 41 Zeek rows, and filtered ASA rows; differences in counts may reflect collection and event types.
+Use the full process event rather than a truncated summary. Follow remote-management parent/child events and destination hosts to determine where process creation is actually recorded. WMI/WinRM are legitimate admin tools; the unusual source/account and linked command chain make this activity suspicious. Do not claim execution on every peer without a corresponding event.
 
-Group attempts by source, account, time, outcome, and session. Verify the successful VPN session and correlate it with subsequent internal activity. Do not mark every targeted account compromised merely because it was sprayed; distinguish targets, failed attempts, and the confirmed success.
+## Conclusion
 
-### 10. Follow WMI/WinRM from the workstation to servers
-
-**Inspect:** `data/MN-APP01.nbk.local/ecar.json`, Sysmon, Windows Security, and `syslog.log`; compare other peer hosts.
-
-At **2025-06-09 20:00:21Z**, inspect the `cmd.exe`/WMIC process chain on `MN-APP01`. The command summary indicates remote process creation; the syslog record identifies `WsmProvHost.exe` as the parent-process context. Correlate source workstation `10.10.10.102`, account `arjun.menon`, the network logon ID `0x7f26a38`, and each remote host reached.
-
-WMI and WinRM are legitimate administration mechanisms. The combination of an unusual initiating account/source, process creation through the remote-management host, and spread to peers makes this chain suspicious. Determine exactly which commands ran and on which systems; a single APP01 record does not establish execution on every peer.
-
-## Assessment and gaps
-
-The sequence suggests identity compromise and lateral movement: helpdesk reset and MFA approval → credential access → service-ticket and directory-replication activity → suspicious OAuth consent and token use → VPN success → remote execution. Highest-priority validation is the DCSync/DC audit trail, LSASS access and credential exposure, OAuth grant/token records, and successful VPN session. Label each account as targeted, authenticated, or confirmed compromised only when the corresponding evidence supports that status.
+The evidence chain includes helpdesk/MFA manipulation, suspicious credential access, RC4 service-ticket requests, directory replication activity, OAuth consent, a token-anomalous sign-in, a successful VPN spray attempt, and remote execution. Distinguish targeted accounts, successful authentications, and confirmed credential exposure. Prioritize the DC audit trail and process/session evidence when stating impact.

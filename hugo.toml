@@ -23,3 +23,6 @@ uglyURLs = false              # creates foo/bar/index.html, not foo/bar.html
 [taxonomies]
   author = "authors"
   tag = "tags"
+
+[params.page]
+  width = "full"

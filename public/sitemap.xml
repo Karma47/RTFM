@@ -332,9 +332,9 @@
     <loc>http://localhost:1313/docs/01_methodology/threat-hunting/01-threat-hunting-essentials/</loc>
     <lastmod>2026-03-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/docs/05_detection/5.1_labs/nullnationalbank/warm-up/</loc>
-  </url><url>
     <loc>http://localhost:1313/authors/aswin-balaji/</loc>
+  </url><url>
+    <loc>http://localhost:1313/docs/05_detection/5.1_labs/nullnationalbank/warm-up/</loc>
   </url><url>
     <loc>http://localhost:1313/docs/05_detection/5.1_labs/nullnationalbank/challenge-01/</loc>
   </url><url>

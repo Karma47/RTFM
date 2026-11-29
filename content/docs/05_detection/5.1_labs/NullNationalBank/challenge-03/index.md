@@ -1,5 +1,5 @@
 ---
-title: "Challenge 03 - Privilege Escalation"
+title: "C03 Privilege Escalation"
 ---
 
 <div id="nn-bank-portal" data-challenge="3"></div>

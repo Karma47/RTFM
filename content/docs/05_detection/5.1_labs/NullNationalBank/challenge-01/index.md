@@ -1,5 +1,5 @@
 ---
-title: "Challenge 01 - Initial Access"
+title: "C01 Initial Access"
 ---
 
 

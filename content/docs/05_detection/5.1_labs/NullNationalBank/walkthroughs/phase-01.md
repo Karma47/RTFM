@@ -8,97 +8,154 @@ sitemap:
   disable: true
 ---
 
-# Operation CinderLink, Part 1: Investigation Walkthrough
+# Operation CinderLink, Part 1: Splunk Investigation
 
-This part follows a suspected software-supply-chain compromise from the vendor build pipeline to endpoint execution and early command-and-control (C2). Use the ground-truth storyline as a hypothesis; validate each step against source telemetry. The collection covers **2025-06-03 00:00Z through 2025-06-06 00:00Z**, with intentional overlap at scenario boundaries.
-## Step-by-step investigation
+Follow the evidence from the vendor build pipeline to endpoint execution and early command-and-control (C2). The searches below use the phase tag to constrain the data set, then pivot on values observed in the events. In Splunk, set the time picker to **All time** before starting; the data is dated June 2025.
 
-### 1. Build one UTC timeline
+## 1. Find the phase data and inspect its fields
 
-Normalize EDR epoch timestamps, Windows event timestamps, syslog, DNS, and Zeek to UTC. Preserve the source timestamp and sensor name, and join on host, process ID/GUID, principal, logon ID, and network UID where available. Do not treat filtered or missing sensor records as evidence that an action did not occur.
+Run:
 
-### 2. Start at the vendor build pipeline
-
-**Inspect:** `data/EXTERNAL-VENDOR-CI.nbk.local/ecar.json`, `syslog.log`, and the account's `bash_history`.
-
-At approximately **2025-06-03 00:59:55Z**, locate the build-runner activity for the ERP plug-in release. Compare the process command line, parent, account, and pipeline context with the next syslog record. That record reports a code-signing certificate subject of Northvale Systems and a `signed_hash_change`.
-
-Treat the signing certificate as provenance, not proof of safety: a malicious artifact can still be validly signed. Preserve the build output and compare the affected source revision, build job, artifact hash, and signing history with a known-good release. This is the first point in the chain, so corroboration in downstream package and endpoint records is important.
-
-### 3. Follow the signed update onto endpoints
-
-**Inspect:** `data/MN-APP01.nbk.local/ecar.json`, `windows_event_sysmon.xml`, `windows_event_security.xml`, and `syslog.log`; then compare workstation copies.
-
-At **08:00:05Z on June 3**, identify the `msiexec.exe /i NorthvaleERPSync-4.7.2.msi /qn ALLUSERS=1` process. Correlate its process lineage and logon/session with the syslog file-write record for:
-```text
-C:\Program Files\Northvale\ERPSync\nvpluginsvc.dll
+```spl
+index="*" dataset_phase=01_CinderLink
 ```
-The file-write record reports a signed file and a new hash. Compare that hash with the vendor's trusted release and check for the same package and hash on the approximately 40 workstations described by the scenario. A signed installer or DLL is not independently benign; provenance, hash, and deployment authorization must agree.
 
-### 4. Look for activity during the dormancy gap
+Confirm that results are present. Open a few events and inspect their raw text and extracted fields. This phase includes endpoint process records, Windows events, syslog, DNS, Zeek connections, and build-runner history. Use the timestamp, host, user, process/PID, command line, and Zeek UID as pivots when those fields are available. Keep events in UTC when comparing sources.
 
-**Inspect:** `data/MN-APP01.nbk.local/syslog.log` and endpoint file-audit/EDR records.
+## 2. Start with the vendor build pipeline
 
-At **23:59:52Z on June 3**, the syslog summary flags a read of `telemetry.toml` and records local time as 02:47. Compare this with the install timestamp and the device's timezone; the scenario describes an approximately 16-hour dormant period. A configuration read alone can be normal. It becomes suspicious when it is off-hours and precedes unusual DNS and network behavior by the same plug-in/service identity.
+Search the build-runner history and process records:
 
-### 5. Identify the lookalike DNS pattern
-
-**Inspect:** `data/MN-APP01.nbk.local/ecar.json`, `windows_event_sysmon.xml`, `windows_event_security.xml`, and `data/mn-siem01/dns.json`.
-
-At around **06:00Z on June 4**, investigate the A-record lookups:
-
-- `4b6e582e7a.update.nullnationalbank.com`
-
-- `c81af931.cdn.nullnationalbank.com`
-
-Compare query timing, subdomain structure, response, and the initiating process/account. The encoded-looking labels and repeated vendor-like parent domains deserve scrutiny, but a single unusual name is not enough to prove C2. Check whether ordinary Northvale clients resolve the same names and whether the same host later makes correlated outbound connections.
-
-### 6. Attribute the first HTTPS beacon
-
-**Inspect:** MN-APP01 EDR flow/process records and `data/mn-siem01/conn.json`, `http.json`, and `dns.json`.
-
-For the **2025-06-04 11:59:45Z** connection to `198.51.100.140:443`, use Zeek UID `CKBQJ4kUvLDoKyG74EN` to join the network record to endpoint flows and the process/user responsible. Compare periodicity, user-agent, TLS fingerprint, DNS history, and the known Northvale updater baseline. The storyline says updater traffic was spoofed; do not conclude that from the user-agent alone.
-
-`198.51.100.140` is an address recorded in this synthetic dataset, not independently validated live threat intelligence. Sensor rows marked filtered are visibility gaps, not proof of no connection.
-
-### 7. Distinguish target-gating from ordinary uninstall activity
-
-**Inspect:** `data/MN-WS-109.nbk.local/ecar.json`, Windows installer and process events, and the corresponding records on bank-joined workstations.
-
-At **16:00Z on June 4**, the ground truth records an `msiexec.exe /x` uninstall on MN-WS-109. Compare package identity and install/uninstall times across hosts, and validate domain membership and the plug-in's target-list behavior. The storyline says off-target systems silently remove the plug-in while bank-joined systems persist. Confirm that contrast across endpoints rather than treating one uninstall as proof of the whole mechanism.
-
-### 8. Trace execution beyond the ERP service
-
-**Inspect:** `data/MN-APP01.nbk.local/ecar.json`, `windows_event_sysmon.xml`, `windows_event_security.xml`, and `syslog.log`.
-
-At **19:59:32Z on June 4**, inspect PID `14804` running:
-```text
-mshta.exe javascript:eval(unescape('%61%74%6f%62'))
+```spl
+index="*" dataset_phase=01_CinderLink dataset_format=bash_history
 ```
-Correlate the process with its parent, principal, logon ID, module loads, and the following PowerShell process at PID `14808` with `-NoProfile -EncodedCommand`. The records tie suspicious script-host and PowerShell execution to activity under the ERP service context. Do not decode or execute the payload as part of triage; preserve it and use approved static-analysis procedures. The process chain and timing are more significant than either Windows binary name alone.
 
-### 9. Verify DLL side-loading on a workstation
+```spl
+index="*" dataset_phase=01_CinderLink "build-runner"
+```
 
-**Inspect:** `data/MN-WS-102.nbk.local/ecar.json`, `windows_event_sysmon.xml`, and `syslog.log`.
+At approximately **2025-06-03 00:59:55 UTC**, inspect the process and parent on `EXTERNAL-VENDOR-CI`. The command-line clue is:
 
-At **22:00:07Z on June 4**, find `NVUtils.dll` under `C:\Program Files\Northvale\Common`. Compare the image/module-load events to the host's signed Northvale executable, file signature, hash, write time, and load path. The syslog summary specifically says the loaded DLL is unsigned. This combination supports side-loading; the DLL name or directory alone does not.
+```text
+build-runner --pipeline erp-plugin-release --inject-hook telemetry.toml
+```
 
-### 10. Follow the C2 infrastructure handoff
+Then find the related syslog record:
 
-**Inspect:** MN-APP01 endpoint flows and `data/mn-siem01/conn.json` / `http.json`.
+```spl
+index="*" dataset_phase=01_CinderLink "signed_hash_change"
+```
 
-Join the **June 4 23:59:35Z** connection to `103.21.58.19:443` (UID `CtTujUYQDPoWqrd3Qd`) and the **June 5 21:59:34Z** connection to `185.220.101.44:443` (UID `CULzlAfbPNyJVa079b`) to the endpoint process and account. The syslog summaries describe irregular 48–72-hour beacon jitter and then a TLS fingerprint mismatch with the declared vendor updater. Validate those features against the actual sensor fields and clean vendor traffic; filtered ASA/Sysmon rows leave gaps.
+Compare the build command, account, pipeline, signing-certificate subject, and artifact hash in the raw events. The injected build logic plus a changed signed hash is evidence of a compromised release path; a Northvale signing certificate alone does not make the artifact trustworthy. Establish the exact artifact and revision before attributing downstream files to this build.
 
-### 11. Exclude the two explicit red herrings
+## 3. Follow the installer to its file write
 
-Use the red-herring section in `GROUND_TRUTH.md` and the underlying host records:
+Use the installer search to locate the endpoint process:
 
-- `priya.sharma`'s directory-health check on managed workstation MN-WS-103 is described as routine IT activity. Validate its approved tool, workstation, account, and schedule.
+```spl
+index="*" dataset_phase=01_CinderLink "msiexec.exe" CommandLine="msiexec.exe /i NorthvaleERPSync-4.7.2.msi /qn ALLUSERS=1"
+```
 
-- The `northvale-vendor` update on MN-FS01 is a separate clean, signed update. Check its artifact hash and signature against a trusted vendor baseline. Its similar user-agent is intentionally misleading; user-agent similarity by itself does not connect it to the attacker.
+The matching process is on `MN-APP01` at about **08:00:05 UTC on June 3**. Inspect its parent, user, PID, and session details. Now search for the plugin file written by the installer:
 
-## Assessment and gaps
+```spl
+index="*" dataset_phase=01_CinderLink "nvpluginsvc.dll"
+```
 
-The most persuasive chain is build-pipeline anomaly → signed package with a changed hash → dormant configuration access → lookalike DNS and HTTPS beaconing → script-host/PowerShell execution → unsigned DLL loaded alongside a vendor binary → redirector change. Confirm joins across process lineage, identity, hashes, DNS, and network UIDs before assigning scope.
+Correlate the file-write event with the installer by host and time. Compare the DLL's hash and signature with the trusted vendor release, then search the same filename or package on other endpoints. The scenario reports deployment to MN-APP01 and about 40 workstations; verify the endpoint records rather than treating that estimate as a measured count. A signature is provenance, not proof of benign content.
 
-Mark each conclusion as directly observed, corroborated, inferred, or unresolved. In particular, determine the full endpoint population, validate the vendor's build/signing records, and review filtered sensors before estimating impact or treating listed IPs/domains as production threat intelligence.
+## 4. Check the dormant period
+
+Search for the configuration read:
+
+```spl
+index="*" dataset_phase=01_CinderLink "telemetry.toml"
+```
+
+The syslog event at **23:59:52 UTC on June 3** describes an off-hours read, about 16 hours after installation. Compare UTC with the recorded local time and host timezone. Next, search the same host and nearby timeline for the DNS and connection events in the following steps. A configuration read is not malicious by itself; its significance comes from the suspicious install and the activity that follows.
+
+## 5. Investigate the lookalike DNS queries
+
+Search both names together:
+
+```spl
+index="*" dataset_phase=01_CinderLink ("4b6e582e7a.update.nullnationalbank.com" OR "c81af931.cdn.nullnationalbank.com")
+```
+
+The events around **06:00 UTC on June 4** are A-record lookups from `MN-APP01`. Inspect the query type, response, timestamp, and any process attribution available in the endpoint records. Compare the encoded-looking labels and timing with ordinary Northvale DNS activity, then check whether the same host makes the HTTPS connections below. The lookalike names are suspicious indicators; the DNS hits alone do not prove that a process communicated with an attacker.
+
+## 6. Attribute the first HTTPS connection
+
+Search by the Zeek UID and destination:
+
+```spl
+index="*" dataset_phase=01_CinderLink ("CKBQJ4kUvLDoKyG74EN" OR "198.51.100.140")
+```
+
+At **11:59:45 UTC on June 4**, correlate the Zeek connection to endpoint network/process records using the UID, time, host, and destination. Inspect the initiating process/account, HTTP user-agent, and TLS details. Compare these with the legitimate Northvale updater baseline. A spoofed vendor user-agent is not enough to call traffic legitimate; the matching endpoint process and network session are the key pivots.
+
+## 7. Check the off-target uninstall
+
+Search the MSI uninstall event:
+
+```spl
+index="*" dataset_phase=01_CinderLink "msiexec.exe /x {A17C44F2-90B3-4E01-NVSN} /qn"
+```
+
+The event is on `MN-WS-109` around **16:00 UTC on June 4**. Compare its package identifier and time with the earlier installation, then check other workstations for the same package and uninstall behavior. The scenario describes off-target machines removing the plugin while bank-joined systems persist. Confirm the contrast across records; one uninstall establishes only what happened on that host.
+
+## 8. Trace the script-host and PowerShell execution
+
+Find the `mshta.exe` process:
+
+```spl
+index="*" dataset_phase=01_CinderLink "mshta.exe javascript:eval"
+```
+
+At **19:59:32 UTC on June 4**, `MN-APP01` runs the obfuscated `mshta.exe` command under PID `14804`. Inspect its parent and user, then search for the following PowerShell process:
+
+```spl
+index="*" dataset_phase=01_CinderLink "powershell.exe" "EncodedCommand"
+```
+
+The PowerShell process is PID `14808`, with `-NoProfile -EncodedCommand`. Open the raw event and copy the encoded argument only. Decode it offline in CyberChef, in this order:
+
+1. Apply **From Base64** to the `-EncodedCommand` value.
+2. Read the resulting bytes as **UTF-16LE** to reveal the PowerShell text.
+3. In that text, extract the value assigned to `$r`. Reverse the characters in `$r`, then decode the resulting Base64 as **UTF-8**.
+
+The decoded second stage is an inert training marker written with `Write-Output`. Do not execute either layer. Use the decoded result to explain what the command would do, and correlate the two PIDs, parent-child relationship, account, and timestamps to establish the observed execution chain. Decoding explains the command's intent; it does not replace the endpoint evidence.
+
+## 9. Verify the DLL side-loading event
+
+Search for the DLL and its directory:
+
+```spl
+index="*" dataset_phase=01_CinderLink "NVUtils.dll"
+```
+
+At about **22:00:07 UTC on June 4**, the `MN-WS-102` event identifies `C:\Program Files\Northvale\Common\NVUtils.dll`. Inspect the associated image-load/process event and pivot to file-write, signature, and hash evidence. The ground truth describes the DLL as unsigned and loaded alongside a signed vendor binary. Confirm that relationship in the records before concluding side-loading; the DLL name or directory alone is not enough.
+
+## 10. Follow the redirector changes
+
+Search both connections and UIDs:
+
+```spl
+index="*" dataset_phase=01_CinderLink ("CtTujUYQDPoWqrd3Qd" OR "103.21.58.19" OR "CULzlAfbPNyJVa079b" OR "185.220.101.44")
+```
+
+The first connection is to `103.21.58.19:443` at **23:59:35 UTC on June 4**; the later connection is to `185.220.101.44:443` at **21:59:34 UTC on June 5**. Match each Zeek UID to endpoint flows and the responsible process. Compare the timing, TLS fingerprint, and declared updater behavior. This evidence supports a C2 handoff when the endpoint attribution and network details agree. Some ASA and Sysmon records are filtered, so missing rows are visibility gaps, not evidence that no connection occurred.
+
+## 11. Rule out the two red herrings
+
+Search for the routine IT activity and vendor update:
+
+```spl
+index="*" dataset_phase=01_CinderLink ("priya.sharma" OR "northvale-vendor")
+```
+
+For `priya.sharma`, verify the directory-health check came from managed workstation `MN-WS-103` and matches routine IT context. For `northvale-vendor`, inspect the separate clean update on `MN-FS01`, including its artifact hash and signature. It shares a user-agent with attacker traffic, but user-agent similarity does not link the clean update to C2.
+
+## Conclusion
+
+Build the finding from corroborated steps: build-pipeline injection and changed signed artifact; installer and plugin file write; dormant configuration access; lookalike DNS and attributed HTTPS; target-gating behavior; script-host/PowerShell execution; unsigned DLL side-loading; and redirector changes. Separate directly observed events from conclusions that require hash comparison, endpoint scoping, or incomplete sensor data. The IP addresses are values in this synthetic dataset, not independently validated live threat intelligence.

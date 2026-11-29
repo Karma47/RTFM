@@ -1,5 +1,5 @@
 ---
-title: "Challenge 05 - Domain Compromise"
+title: "C05 Domain Compromise"
 ---
 
 <div id="nn-bank-portal" data-challenge="5"></div>

@@ -16,7 +16,7 @@
     
     
     <item>
-      <title>00 Null Warm-up</title>
+      <title>C00 Null Warm-up</title>
       <link>http://localhost:1313/docs/05_detection/5.1_labs/nullnationalbank/warm-up/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
@@ -33,7 +33,7 @@
     </item>
     
     <item>
-      <title>Challenge 01 - Initial Access</title>
+      <title>C01 Initial Access</title>
       <link>http://localhost:1313/docs/05_detection/5.1_labs/nullnationalbank/challenge-01/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
@@ -50,7 +50,7 @@
     </item>
     
     <item>
-      <title>Challenge 02 - Execution and Persistence</title>
+      <title>C02 Execution and Persistence</title>
       <link>http://localhost:1313/docs/05_detection/5.1_labs/nullnationalbank/challenge-02/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
@@ -67,7 +67,7 @@
     </item>
     
     <item>
-      <title>Challenge 03 - Privilege Escalation</title>
+      <title>C03 Privilege Escalation</title>
       <link>http://localhost:1313/docs/05_detection/5.1_labs/nullnationalbank/challenge-03/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
@@ -84,7 +84,7 @@
     </item>
     
     <item>
-      <title>Challenge 04 - Lateral Movement</title>
+      <title>C04 Lateral Movement</title>
       <link>http://localhost:1313/docs/05_detection/5.1_labs/nullnationalbank/challenge-04/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
@@ -101,7 +101,7 @@
     </item>
     
     <item>
-      <title>Challenge 05 - Domain Compromise</title>
+      <title>C05 Domain Compromise</title>
       <link>http://localhost:1313/docs/05_detection/5.1_labs/nullnationalbank/challenge-05/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       

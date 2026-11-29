@@ -6,6 +6,9 @@ authors:
 description: Null Chennai, Splunk Threat Hunting Labs
 ---
 
+{{< tabs >}}
+{{< tab name="Exercise Overview" >}}
+
 > [!NOTE] New to the platform ?
 > Start with the [5-minute Dinesh warm-up](warm-up/). It lets you practice navigating challenge tabs, submitting flags, and using a completion password before the main investigation. In the actual challenges, the initial password is provided; completing all 10 flags reveals the next password. Progress is saved in your browser.
 
@@ -105,3 +108,37 @@ and reveal the next challenge password. Progress is stored in the participant's
 browser.
 
 [Start Challenge 01: Initial Access](/docs/05_detection/5.1_labs/nullnationalbank/challenge-01/)
+
+{{< /tab >}}
+
+{{< tab name="Lab Setup" >}}
+
+## Set up the lab VM
+
+1. Download the preconfigured Null National Bank VM from the download location supplied by your instructor. The VM image is not stored in this repository; ask your instructor for the link if you do not have it.
+2. Import the VM into VirtualBox or VMware and start it. Make sure its network adapter is enabled.
+3. Sign in at the VM console:
+
+   | Username | Password |
+   | --- | --- |
+   | `hunter` | `hunter` |
+
+4. Confirm the VM has started and note its IP address. Open a terminal in the VM and run:
+
+   ```bash
+   hostname -I
+   ```
+
+5. Verify Splunk is reachable:
+   - In a browser inside the VM, open `http://localhost:8000`.
+   - To connect from your host computer, open `http://<VM-IP>:8000`, replacing `<VM-IP>` with the address from the previous step. The VM network mode must allow your host to reach it.
+6. Sign in to Splunk:
+
+   | Username | Password |
+   | --- | --- |
+   | `hunter` | `hunter123` |
+
+If Splunk Web does not load, check that the VM is running and that its network adapter is connected. These credentials are for this exercise VM only; do not reuse them elsewhere.
+
+{{< /tab >}}
+{{< /tabs >}}

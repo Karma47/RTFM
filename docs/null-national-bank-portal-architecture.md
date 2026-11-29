@@ -127,10 +127,10 @@ commit that file or include real account credentials in it.
    `.local/null-national-bank-secrets.json`.
 
 To clear local challenge progress during testing, remove the
-`nn_task_completion_v3` item from the browser's local storage for the site.
+`nn_task_completion_v4` item from the browser's local storage for the site.
 The portal stores completed task indexes only; it does not store submitted
-passwords or flags. The older `nn_task_progress_v2` key, which stored submitted
-flags, is removed by the portal when it initializes.
+passwords or flags. Older progress keys are removed by the portal when it
+initializes.
 
 ## Runtime behavior
 
@@ -138,7 +138,7 @@ flags, is removed by the portal when it initializes.
 - When a participant submits a password or flag, the browser hashes the trimmed
   input with `crypto.subtle.digest("SHA-256", ...)` and compares it with the
   reconstructed expected digest.
-- A correct flag adds that task's index to `nn_task_completion_v3` in
+- A correct flag adds that task's index to `nn_task_completion_v4` in
   `localStorage`; the flag text itself is not saved.
 - After all ten task indexes are complete, the portal displays the following
   challenge password and enables the next challenge link. That password also

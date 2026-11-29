@@ -1,5 +1,5 @@
 ---
-title: "Challenge 04 - Lateral Movement"
+title: "C04 Lateral Movement"
 ---
 
 <div id="nn-bank-portal" data-challenge="4"></div>
