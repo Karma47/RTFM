@@ -115,13 +115,13 @@ browser.
 
 ## Set up the lab VM
 
-1. Download the preconfigured Null National Bank VM from the download location supplied by your instructor. The VM image is not stored in this repository; ask your instructor for the link if you do not have it.
+1. Download the preconfigured Ubuntu Server VM: [NullTH](https://1drv.ms/f/c/ad49435dc320c95e/IgDcAcSWIGPuSqkwuxfQQlWTAUG_W3Wwnvf37-Qy8TvJ__Y?e=9lDNUh).
 2. Import the VM into VirtualBox or VMware and start it. Make sure its network adapter is enabled.
-3. Sign in at the VM console:
+3. Sign in at the VM console. The Ubuntu Server VM has no graphical desktop, so use the host machine to access Splunk in a browser. The password will be provided during the event.
 
    | Username | Password |
    | --- | --- |
-   | `hunter` | `hunter` |
+   | `hunter` | Provided during the event |
 
 4. Confirm the VM has started and note its IP address. Open a terminal in the VM and run:
 
@@ -130,15 +130,15 @@ browser.
    ```
 
 5. Verify Splunk is reachable:
-   - In a browser inside the VM, open `http://localhost:8000`.
-   - To connect from your host computer, open `http://<VM-IP>:8000`, replacing `<VM-IP>` with the address from the previous step. The VM network mode must allow your host to reach it.
+   - Configure the VM network so the host machine can reach it.
+   - On the host machine, open `http://<VM-IP>:8000` in a browser, replacing `<VM-IP>` with the address from the previous step.
 6. Sign in to Splunk:
 
    | Username | Password |
    | --- | --- |
-   | `hunter` | `hunter123` |
+   | `hunter` | Provided during the event |
 
-If Splunk Web does not load, check that the VM is running and that its network adapter is connected. These credentials are for this exercise VM only; do not reuse them elsewhere.
+If Splunk Web does not load, check that the VM is running and that its network adapter is connected and configured to allow host access.
 
 {{< /tab >}}
 {{< /tabs >}}

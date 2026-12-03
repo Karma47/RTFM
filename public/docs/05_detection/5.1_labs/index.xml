@@ -38,7 +38,7 @@
   &lt;/p&gt;
 
   &lt;div class=&#34;hextra-alert-content&#34;&gt;&lt;p&gt;Start with the &lt;a
-    href=&#34;warm-up/&#34;&gt;5-minute Dinesh warm-up&lt;/a&gt;. It lets you practice navigating challenge tabs, submitting flags, and using a completion password before the main investigation. In the actual challenges, the initial password is provided; completing all 10 flags reveals the next password. Progress is saved in your browser.&lt;/p&gt;&lt;/div&gt;
+    href=&#34;warm-up/&#34;&gt;5-minute warm-up&lt;/a&gt;. It lets you practice navigating challenge tabs, submitting flags, and using a completion password before the main investigation. In the actual challenges, the initial password is provided; completing all 10 flags reveals the next password. Progress is saved in your browser.&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;hr&gt;
 &lt;p&gt;Null National Bank is a regional financial institution headquartered in Chennai, providing retail banking, corporate banking, wealth management, and digital financial services across multiple markets.&lt;/p&gt;
@@ -223,13 +223,14 @@ browser.&lt;/p&gt;
 &lt;/div&gt;&lt;div class=&#34;hextra-tabs-panel hx:rounded-sm hx:pt-6 hx:hidden hx:data-[state=selected]:block&#34; id=&#34;tabs-panel-tabs-00-1&#34; role=&#34;tabpanel&#34; aria-labelledby=&#34;tabs-tab-tabs-00-1&#34; aria-hidden=&#34;true&#34;&gt;&lt;h2&gt;Set up the lab VM&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;set-up-the-lab-vm&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#set-up-the-lab-vm&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;
-&lt;p&gt;Download the preconfigured Null National Bank VM from the download location supplied by your instructor. The VM image is not stored in this repository; ask your instructor for the link if you do not have it.&lt;/p&gt;
+&lt;p&gt;Download the preconfigured Ubuntu Server VM: &lt;a
+    href=&#34;https://1drv.ms/f/c/ad49435dc320c95e/IgDcAcSWIGPuSqkwuxfQQlWTAUG_W3Wwnvf37-Qy8TvJ__Y?e=9lDNUh&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;NullTH&lt;/a&gt;.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Import the VM into VirtualBox or VMware and start it. Make sure its network adapter is enabled.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;Sign in at the VM console:&lt;/p&gt;
+&lt;p&gt;Sign in at the VM console. The Ubuntu Server VM has no graphical desktop, so use the host machine to access Splunk in a browser. The password will be provided during the event.&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
@@ -240,7 +241,7 @@ browser.&lt;/p&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;code&gt;hunter&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;&lt;code&gt;hunter&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Provided during the event&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
@@ -265,8 +266,8 @@ browser.&lt;/p&gt;
 &lt;li&gt;
 &lt;p&gt;Verify Splunk is reachable:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;In a browser inside the VM, open &lt;code&gt;http://localhost:8000&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;To connect from your host computer, open &lt;code&gt;http://&amp;lt;VM-IP&amp;gt;:8000&lt;/code&gt;, replacing &lt;code&gt;&amp;lt;VM-IP&amp;gt;&lt;/code&gt; with the address from the previous step. The VM network mode must allow your host to reach it.&lt;/li&gt;
+&lt;li&gt;Configure the VM network so the host machine can reach it.&lt;/li&gt;
+&lt;li&gt;On the host machine, open &lt;code&gt;http://&amp;lt;VM-IP&amp;gt;:8000&lt;/code&gt; in a browser, replacing &lt;code&gt;&amp;lt;VM-IP&amp;gt;&lt;/code&gt; with the address from the previous step.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;
@@ -281,13 +282,13 @@ browser.&lt;/p&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;code&gt;hunter&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;&lt;code&gt;hunter123&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Provided during the event&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;If Splunk Web does not load, check that the VM is running and that its network adapter is connected. These credentials are for this exercise VM only; do not reuse them elsewhere.&lt;/p&gt;
+&lt;p&gt;If Splunk Web does not load, check that the VM is running and that its network adapter is connected and configured to allow host access.&lt;/p&gt;
 &lt;/div&gt;&lt;/div&gt;
 
 
