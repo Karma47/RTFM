@@ -208,6 +208,7 @@
   </button>
 </div>
 </div>
+<p>The <code>mshta.exe</code> command contains <code>javascript:eval(unescape('%61%74%6f%62'))</code>. Decode the URL-escaped string offline to identify the JavaScript function; do not execute the command.</p>
 <p>The PowerShell process is PID <code>14808</code>, with <code>-NoProfile -EncodedCommand</code>. Open the raw event and copy the encoded argument only. Decode it offline in CyberChef, in this order:</p>
 <ol>
 <li>Apply <strong>From Base64</strong> to the <code>-EncodedCommand</code> value.</li>
@@ -215,6 +216,7 @@
 <li>In that text, extract the value assigned to <code>$r</code>. Reverse the characters in <code>$r</code>, then decode the resulting Base64 as <strong>UTF-8</strong>.</li>
 </ol>
 <p>The decoded second stage is an inert training marker written with <code>Write-Output</code>. Do not execute either layer. Use the decoded result to explain what the command would do, and correlate the two PIDs, parent-child relationship, account, and timestamps to establish the observed execution chain. Decoding explains the command&rsquo;s intent; it does not replace the endpoint evidence.</p>
+<p>At <strong>20:10 UTC on June 4</strong>, inspect the <code>SharpHound.exe</code> process event on <code>MN-WS-102</code>. Its <code>-zipfilename</code> argument identifies the BloodHound collection archive. Correlate it with the Sysmon 3 LDAP traffic to <code>MN-DC01</code>, directory-query records, and SMB/RPC session discovery before drawing conclusions about the collection activity.</p>
 <h2>9. Verify the DLL side-loading event<span class="hx:absolute hx:-mt-20" id="9-verify-the-dll-side-loading-event"></span>
     <a href="#9-verify-the-dll-side-loading-event" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Search for the DLL and its directory:</p>
 <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">

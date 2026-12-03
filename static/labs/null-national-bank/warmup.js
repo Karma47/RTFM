@@ -5,18 +5,19 @@ if (root) {
     const tasks = [
         {
             prompt: "Which employee account was targeted?",
-            answer: "rajesh.kumar"
+            answer: "FLAG{rajesh.kumar}"
         },
         {
             prompt: "What source IP address appears in the failed and successful logons?",
-            answer: "203.0.113.42"
+            answer: "FLAG{203.0.113.42}"
         },
         {
             prompt: "Which threat actor is linked to that address in the intelligence note?",
-            answer: "apt-dinesh"
+            answer: "FLAG{apt-dinesh}"
         }
     ];
-    const progressKey = "nn_warmup_task_completion_v1";
+    const legacyProgressKey = "nn_warmup_task_completion_v1";
+    const progressKey = "nn_warmup_task_completion_v2";
     let activeTab = "threat-intel";
     let walkthroughUnlocked = false;
     let threatIntelLoading = false;
@@ -25,6 +26,9 @@ if (root) {
     let completedTasks;
 
     try {
+        if (localStorage.getItem(legacyProgressKey) !== null) {
+            localStorage.removeItem(legacyProgressKey);
+        }
         const savedTasks = JSON.parse(localStorage.getItem(progressKey) || "[]");
         if (
             !Array.isArray(savedTasks) ||
@@ -79,6 +83,7 @@ if (root) {
             `;
             const challengeContent = `
                 <p><strong>Scenario:</strong> The SOC is reviewing suspicious remote logons to a bank employee account.</p>
+                <p><strong>Required flag format:</strong> Submit each answer as <code>FLAG{answer}</code>, for example <code>FLAG{rajesh.kumar}</code>. Include the wrapper when submitting.</p>
                 <h3>Evidence</h3>
                 <p>Authentication events show repeated failures for <code>rajesh.kumar</code> from <code>203.0.113.42</code>, followed by a successful RDP logon from that address. A threat-intelligence note links the address to Dinesh.</p>
                 <p class="nn-progress" role="status">${completedTasks.size} / ${tasks.length} flags submitted</p>
@@ -189,7 +194,7 @@ if (root) {
                 form.addEventListener("submit", (event) => {
                     event.preventDefault();
                     const taskIndex = Number(form.dataset.taskIndex);
-                    const submitted = form.querySelector("input").value.trim().toLowerCase();
+                    const submitted = form.querySelector("input").value.trim();
                     if (submitted === tasks[taskIndex].answer) {
                         completedTasks.add(taskIndex);
                         localStorage.setItem(progressKey, JSON.stringify([...completedTasks]));

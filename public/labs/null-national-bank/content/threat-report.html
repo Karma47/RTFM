@@ -1,2 +1,452 @@
-<h1>Threat Report</h1><p>Replace this starter with the full report in Markdown. Hugo renders this file
-as a static HTML fragment for the password-gated Threat Report page.</p>
+<h1>Operation CinderLink Campaign Threat Report</h1><blockquote>
+  <p><strong>Report ID:</strong> TIR-2026-1203-CL · <strong>Report date:</strong> 2026-12-03 · <strong>Criticality:</strong> High · <strong>TLP:CLEAR</strong></p>
+<p><strong>Exercise notice:</strong> This report analyzes a fictional, synthetic training scenario. It does not describe a verified real-world incident. The scenario actor labels and indicators are not independently attributed or validated.</p>
+
+</blockquote>
+<p><a class="nn-button" href="/labs/null-national-bank/cinderlink-campaign-report.json" download>Download the CTI Blueprints JSON report</a> <a class="nn-button" href="/labs/null-national-bank/cinderlink-stix-2.1.json" download>Download the STIX 2.1 bundle</a></p>
+<h2>1. Introduction<span class="hx:absolute hx:-mt-20" id="1-introduction"></span>
+    <a href="#1-introduction" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>Operation CinderLink is a five-phase Null National Bank threat-hunting exercise covering activity from <strong>2025-06-03 through 2025-06-13 UTC</strong>. The campaign narrative begins with a compromised third-party ERP plug-in build and continues through command and control (C2), credential and identity abuse, lateral movement, data staging, and residual access. The phase datasets intentionally overlap at their boundaries; this report consolidates repeated events by timestamp and context.</p>
+<p>The primary sources are the five supplied <code>GROUND_TRUTH.md</code> files in <code>01_CinderLink</code> through <code>05_CinderLink</code>. Each source contains analyst-generated scenario conclusions and event-source status information. Additional Windows records explicitly described as synthetic fixtures are treated separately from the primary timeline: they are training indicators, not newly collected host logs, and do not establish that the represented commands or payloads ran.</p>
+<h3>1.1 Objective<span class="hx:absolute hx:-mt-20" id="11-objective"></span>
+    <a href="#11-objective" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>Summarize the scenario’s attack path, affected systems, indicators, evidence quality, and response priorities in a form that can be used to reproduce the hunt. Distinguish scenario ground truth from directly described event records, unconfirmed claims, synthetic fixtures, and analyst inference.</p>
+<h3>1.2 Scope<span class="hx:absolute hx:-mt-20" id="12-scope"></span>
+    <a href="#12-scope" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The hunt covers phase datasets <code>01_CinderLink</code> through <code>05_CinderLink</code>, the associated ground-truth summaries, and the synthetic Windows evidence explicitly called out in those summaries. The separate <code>06_RemoteLogon_Demo</code> dataset is out of scope.</p>
+<h2>2. Executive Summary<span class="hx:absolute hx:-mt-20" id="2-executive-summary"></span>
+    <a href="#2-executive-summary" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3>2.1 Overview<span class="hx:absolute hx:-mt-20" id="21-overview"></span>
+    <a href="#21-overview" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The scenario describes an intrusion with <strong>data theft as the likely objective</strong>, beginning in a third-party ERP plug-in build pipeline. A signed but trojanized update was installed on <code>MN-APP01</code> and an estimated 40 workstations. After a dormant period, the actor used lookalike DNS and HTTPS C2, a service persistence mechanism, endpoint and directory reconnaissance, helpdesk impersonation, and multiple credential-abuse techniques. WMI/WinRM and administrative shares enabled lateral movement. Finance and BoardPapers data were archived, and the ground truth describes a roughly 12-hour low-and-slow outbound transfer. A separate web-upload foothold and residual persistence are also reported.</p>
+<p>The scenario labels the primary actor <code>external-threat-actor</code>; <strong>no real-world group attribution is established</strong>. The cryptominer activity on <code>CI-RUNNER</code> is explicitly described as conspicuous concurrent noise, not as part of the primary intrusion.</p>
+<h3>2.2 High-Level Attack Path<span class="hx:absolute hx:-mt-20" id="22-high-level-attack-path"></span>
+    <a href="#22-high-level-attack-path" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ol>
+<li><strong>Supply-chain entry:</strong> Trojanized update logic was inserted into a third-party ERP plug-in build pipeline. A signed <code>NorthvaleERPSync-4.7.2</code> update was then reported on <code>MN-APP01</code> and approximately 40 workstations; the endpoint count is a scenario estimate.</li>
+<li><strong>Execution and C2:</strong> Following about 16 hours of dormancy, the implant queried lookalike domains, began HTTPS beaconing, and later used DNS TXT fallback and redirector infrastructure. An unsigned <code>NVUtils.dll</code> was reported in a side-loading event.</li>
+<li><strong>Persistence and discovery:</strong> A vendor-like service was installed. The actor enumerated hosts, domain groups, LDAP service accounts, and file shares, while a separate helpdesk impersonation resulted in a reported password and MFA reset.</li>
+<li><strong>Credential and identity abuse:</strong> The scenario describes an MFA push storm, credential-dump activity, RC4 service-ticket requests, directory-replication rights activity, rogue OAuth consent, anomalous token use, and a slow VPN password spray. The spray targeted nine accounts and records one success, <code>kavitha.reddy</code>, on attempt 42; the other targets should not be assumed compromised.</li>
+<li><strong>Lateral movement and staging:</strong> WMI/WinRM, an alternate checked-out credential, and <code>ADMIN$</code> staging were used to move between systems. Synthetic Kerberos fixtures correlate <code>sqlsvc</code> across a pass-the-ticket sequence that includes <code>MN-SIEM01</code>. Finance and BoardPapers data were compressed into split, password-protected archives.</li>
+<li><strong>Egress and residual access:</strong> The ground truth describes archive transfer in small chunks over roughly 12 hours, a separate web-shell foothold on <code>MN-WEB01</code>, and multiple persistence channels. The payment-page modification is recorded in <strong>STAGING</strong>, not production. Later database fixtures show a schema-only command indicator followed by a zero-byte output and blocked zero-byte transfer; no database contents were dumped or downloaded.</li>
+</ol>
+<h3>2.3 Recommendations<span class="hx:absolute hx:-mt-20" id="23-recommendations"></span>
+    <a href="#23-recommendations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ol>
+<li><strong>Contain and scope:</strong> Treat the listed hosts and accounts as exercise leads. In a real incident, isolate confirmed affected endpoints, preserve volatile evidence, and search for the same installer, service, task, and administrative-share artifacts across the estate.</li>
+<li><strong>Validate the software supply chain:</strong> Preserve build logs and package hashes. Compare the plug-in, signing history, release pipeline, and production copies against a trusted vendor baseline before trusting any signature or replacing software.</li>
+<li><strong>Reset identity access safely:</strong> Revoke suspicious sessions and OAuth grants; review MFA registration and helpdesk reset records; rotate affected user and service credentials after confirming dependencies. Investigate directory-replication activity before deciding whether domain-wide secret rotation is warranted; the provided fixtures contain no replicated secret material.</li>
+<li><strong>Eradicate persistence and protect monitoring:</strong> Investigate <code>NVAppMonSvc</code>, <code>NV-HealthCheck</code>, the dormant plug-in configuration, and the reported web foothold. Audit the SIEM and log-retention settings, and verify remediation across all reported persistence channels rather than relying on one cleanup action.</li>
+<li><strong>Determine data impact:</strong> Review file-access records, archive artifacts, DLP/network telemetry, and destination records to establish whether sensitive documents left the environment and in what volume. Keep the separately described database event distinct: it records zero bytes sent.</li>
+<li><strong>Preserve and validate indicators:</strong> Retain UTC-normalized event records and their source-status context. Validate every IP and domain with current authoritative data before blocking; these are synthetic exercise indicators, and <code>198.51.100.140</code> is a documentation-range address.</li>
+</ol>
+<h2>3. Methodology<span class="hx:absolute hx:-mt-20" id="3-methodology"></span>
+    <a href="#3-methodology" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The investigation was organized as a phased Splunk hunt. Set the search timezone to <strong>UTC</strong>, use a time range that covers the complete exercise, and begin with one phase filter at a time:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=&#34;01_CinderLink&#34;
+| sort 0 _time</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<p>Repeat with <code>02_CinderLink</code> through <code>05_CinderLink</code>. Pivot between process, Windows Security, Sysmon, syslog, DNS, VPN, and Zeek evidence using timestamp, host, user, PID, logon ID, process lineage, and Zeek UID. Search representative values from each phase’s timeline, then inspect the raw event and its source-status entry before drawing conclusions.</p>
+<p>The process used for each phase was:</p>
+<ol>
+<li>Establish the phase’s time window and identify the principal host, account, process, and network events.</li>
+<li>Correlate related records by UTC time, process lineage, account, logon ID, and network identifier; avoid treating a shared user-agent or filename as attribution by itself.</li>
+<li>Compare the evidence with the phase’s red-herring and source-status sections. A filtered, dropped, delayed, skipped, or out-of-window source is a visibility limitation, not proof that activity did or did not occur.</li>
+<li>Separate the primary scenario timeline from additional synthetic fixtures. Do not execute record-only commands, decode-and-run placeholders, or treat a synthetic event as newly collected host telemetry.</li>
+<li>Record what the evidence supports, what remains an inference, and what cannot be established from the supplied data.</li>
+</ol>
+<p>Representative pivots include:</p>
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+
+<div><pre><code>index=&#34;*&#34; dataset_phase=&#34;01_CinderLink&#34; (&#34;NorthvaleERPSync-4.7.2&#34; OR &#34;NVUtils.dll&#34; OR &#34;103.21.58.19&#34;)
+index=&#34;*&#34; dataset_phase=&#34;02_CinderLink&#34; (&#34;NVAppMonSvc&#34; OR &#34;Finance&#34; OR &#34;e5f2.c8ba19aa77d0.nullnationalbank.com&#34;)
+index=&#34;*&#34; dataset_phase=&#34;03_CinderLink&#34; (&#34;winsdkdiag.exe&#34; OR &#34;GetChangesAll&#34; OR &#34;Credential_Spray&#34;)
+index=&#34;*&#34; dataset_phase=&#34;04_CinderLink&#34; (&#34;sqlsvc&#34; OR &#34;ADMIN$&#34; OR &#34;q3close.7z&#34;)
+index=&#34;*&#34; dataset_phase=&#34;05_CinderLink&#34; (&#34;CkIF9KbHIHQCX5I0hB&#34; OR &#34;STAGING&#34; OR &#34;139.162.174.124&#34;)</code></pre></div><div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0">
+  <button
+    class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+    title="Copy code"
+    aria-label="Copy code"
+    data-copied-label="Copied!"
+  >
+    <div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"></div>
+<div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"></div>
+  </button>
+</div>
+</div>
+<h2>4. Hunt Narrative<span class="hx:absolute hx:-mt-20" id="4-hunt-narrative"></span>
+    <a href="#4-hunt-narrative" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3>Phase 1 — Supply-Chain Compromise and Initial C2<span class="hx:absolute hx:-mt-20" id="phase-1--supply-chain-compromise-and-initial-c2"></span>
+    <a href="#phase-1--supply-chain-compromise-and-initial-c2" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The phase 1 ground truth describes injected update logic on <code>EXTERNAL-VENDOR-CI</code>, followed by installation of the signed ERP plug-in on <code>MN-APP01</code> and an estimated 40 workstations. The package’s signature alone is not proof of integrity. An off-hours configuration read precedes lookalike DNS queries and HTTPS activity. The process chain later includes <code>mshta.exe</code> and PowerShell, and the scenario reports an unsigned <code>NVUtils.dll</code> side-loading event. C2 then transitions through redirector infrastructure, including <code>103.21.58.19:443</code> and <code>185.220.101.44:443</code>. [01_CinderLink]</p>
+<p>The phase also contains benign routine IT directory activity and a legitimate vendor update. The clean update shares a user-agent with attacker traffic, so hash, host, and process context are needed to distinguish it. The additional <code>SharpHound.exe</code> fixture is explicitly record-only: its archive is zero bytes and contains no collected directory data.</p>
+<h3>Phase 2 — Persistence and Reconnaissance<span class="hx:absolute hx:-mt-20" id="phase-2--persistence-and-reconnaissance"></span>
+    <a href="#phase-2--persistence-and-reconnaissance" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The phase 2 ground truth follows the C2 handoff into DNS TXT fallback, reports a vendor-like persistence service (<code>NVAppMonSvc</code>), and describes workstation, domain, subnet, LDAP, and SMB share reconnaissance. A helpdesk caller impersonating <code>vikram.patel</code> is reported to have obtained a password and MFA reset. [02_CinderLink]</p>
+<p>The synthetic <code>PowerUp.ps1</code> and <code>Meerkat.ps1</code> indicators are tied to a mock request from reserved <code>lab-repo.nbk.example</code>; the fixture says the download and script executions were <strong>not run</strong>. Likewise, the <code>net.exe use</code> share-mapping command is a record-only indicator associated with sanitized training inventory data.</p>
+<p>One syslog summary claims in-memory injection into <code>svchost.exe</code>, but the corresponding <code>Process_Access</code> event is explicitly skipped because there was no live source process. Treat the injection claim as an unverified scenario lead, not direct process-access evidence.</p>
+<h3>Phase 3 — Credential and Identity Abuse<span class="hx:absolute hx:-mt-20" id="phase-3--credential-and-identity-abuse"></span>
+    <a href="#phase-3--credential-and-identity-abuse" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The phase 3 ground truth describes the helpdesk reset’s aftermath, an MFA push storm against <code>rajesh.kumar</code>, credential-dump activity using <code>winsdkdiag.exe</code>, RC4 service-ticket requests, directory-replication rights activity, rogue OAuth consent, anomalous token use, and a slow VPN spray. The spray’s stated total is 42 attempts across nine accounts, with <code>kavitha.reddy</code> succeeding on attempt 42. A WMI/WinRM chain from <code>arjun.menon</code>’s workstation is reported on <code>MN-APP01</code>. [03_CinderLink]</p>
+<p>Additional Security-event fixtures provide context for the RC4 request, replication-rights audit records, and a simulated pass-the-hash indicator. The fixtures omit ticket, hash, and replication contents; they do not establish that those secrets were extracted or that a hash was submitted. Some VPN and network sources are filtered, so assess the spray using the available records and source-status table.</p>
+<h3>Phase 4 — Lateral Movement, Ticket Reuse, and Staging<span class="hx:absolute hx:-mt-20" id="phase-4--lateral-movement-ticket-reuse-and-staging"></span>
+    <a href="#phase-4--lateral-movement-ticket-reuse-and-staging" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The phase 4 ground truth describes the WMI/WinRM chain, a failed direct PAM-vault probe followed by reported use of a checked-out credential, <code>ADMIN$</code> staging of <code>nvdutil.exe</code>, an eight-minute <code>sqlsvc</code> Kerberos hop chain, scheduled-task persistence, a separate CI-runner cryptominer, blocked telemetry-tampering attempts, and archive preparation on <code>MN-FS01</code>. [04_CinderLink]</p>
+<p>Synthetic Windows fixtures correlate TGT and CIFS service-ticket requests, Kerberos network logons, share access, renewal, and a later logon on <code>MN-SIEM01</code>. They support the stated account/source/destination sequence, but ticket contents are omitted. Preserve the SIEM records as part of the exercise’s described chain. The cryptominer is explicitly classified as unrelated concurrent noise.</p>
+<h3>Phase 5 — Egress and Residual Access<span class="hx:absolute hx:-mt-20" id="phase-5--egress-and-residual-access"></span>
+    <a href="#phase-5--egress-and-residual-access" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The phase 5 ground truth describes split, password-protected archive preparation; a separate web-upload foothold on <code>MN-WEB01</code>; a roughly 12-hour low-and-slow transfer associated with <code>MN-WS-102</code>; a payment-page change in STAGING; persistence and cosmetic cleanup; and a late <code>sqlsvc</code> network logon to <code>MN-DB01</code>. It does not establish a production payment-page change. [05_CinderLink]</p>
+<p>The additional synthetic fixtures are deliberately non-operational. They record a timestamp-test file, the <code>CV Upload</code> IIS application-pool command line, file indicators for a redacted non-operational decryption stage, process-tampering and detection indicators without launching a simulated child, and a schema-only database command followed by zero-byte output and a blocked transfer of zero bytes. No payload, process injection, security-control change, database dump, or transfer was executed by those fixtures.</p>
+<h2>5. Findings<span class="hx:absolute hx:-mt-20" id="5-findings"></span>
+    <a href="#5-findings" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3>5.1 Key Timeline (UTC)<span class="hx:absolute hx:-mt-20" id="51-key-timeline-utc"></span>
+    <a href="#51-key-timeline-utc" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Timestamp</th>
+					<th>System / account</th>
+					<th>Finding</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2025-06-03 00:59:55</td>
+					<td><code>EXTERNAL-VENDOR-CI</code></td>
+					<td>Build-runner command associated with the ERP plug-in pipeline and injected update hook.</td>
+			</tr>
+			<tr>
+					<td>2025-06-03 08:00:05</td>
+					<td><code>MN-APP01</code></td>
+					<td><code>NorthvaleERPSync-4.7.2.msi</code> installation; ground truth reports deployment to <code>MN-APP01</code> and approximately 40 workstations.</td>
+			</tr>
+			<tr>
+					<td>2025-06-03 23:59:52</td>
+					<td><code>MN-APP01</code></td>
+					<td>Off-hours configuration read during the described dormant period.</td>
+			</tr>
+			<tr>
+					<td>2025-06-04 06:00:04–06:00:07</td>
+					<td><code>MN-APP01</code></td>
+					<td>Lookalike DNS queries to <code>4b6e582e7a.update.nullnationalbank.com</code> and <code>c81af931.cdn.nullnationalbank.com</code>.</td>
+			</tr>
+			<tr>
+					<td>2025-06-04 11:59:45</td>
+					<td><code>MN-APP01</code></td>
+					<td>HTTPS connection to <code>198.51.100.140:443</code> (Zeek UID <code>CKBQJ4kUvLDoKyG74EN</code>). This is a documentation-range address in the exercise.</td>
+			</tr>
+			<tr>
+					<td>2025-06-04 19:59–20:00</td>
+					<td><code>MN-APP01</code></td>
+					<td><code>mshta.exe</code>/PowerShell execution chain reported by the ground truth.</td>
+			</tr>
+			<tr>
+					<td>2025-06-04 20:10</td>
+					<td><code>MN-WS-102</code></td>
+					<td>Synthetic, record-only directory-collection indicator; output archive is zero bytes, with no collected directory data.</td>
+			</tr>
+			<tr>
+					<td>2025-06-04 22:00:07</td>
+					<td><code>MN-WS-102</code></td>
+					<td>Unsigned <code>NVUtils.dll</code> reported in a side-loading event.</td>
+			</tr>
+			<tr>
+					<td>2025-06-04 23:59:35</td>
+					<td><code>MN-APP01</code></td>
+					<td>Connection to <code>103.21.58.19:443</code>, followed by a later redirector connection to <code>185.220.101.44:443</code> on June 5.</td>
+			</tr>
+			<tr>
+					<td>2025-06-06 03:59:34</td>
+					<td><code>MN-APP01</code></td>
+					<td>DNS TXT query to <code>e5f2.c8ba19aa77d0.nullnationalbank.com</code>.</td>
+			</tr>
+			<tr>
+					<td>2025-06-06 08:00:20–08:00:21</td>
+					<td><code>MN-APP01</code></td>
+					<td>Injection appears in a summary, but the associated <code>Process_Access</code> event is skipped; direct access evidence is absent.</td>
+			</tr>
+			<tr>
+					<td>2025-06-06 11:59:42</td>
+					<td><code>MN-APP01</code></td>
+					<td>Installation of service <code>NVAppMonSvc</code>.</td>
+			</tr>
+			<tr>
+					<td>2025-06-06 15:59–16:00</td>
+					<td><code>MN-WS-102</code></td>
+					<td>Mock download and script indicators for <code>PowerUp.ps1</code>/<code>Meerkat.ps1</code>; synthetic fixture states none were run.</td>
+			</tr>
+			<tr>
+					<td>2025-06-07 00:00:22–00:00:23</td>
+					<td><code>MN-FS01</code> / <code>arjun.menon</code></td>
+					<td>Network logon and share-enumeration summary for Finance, BoardPapers, and IT.</td>
+			</tr>
+			<tr>
+					<td>2025-06-07 12:00:17–12:00:37</td>
+					<td><code>MN-DC01</code></td>
+					<td>Helpdesk impersonation and password/MFA reset reported for <code>vikram.patel</code>.</td>
+			</tr>
+			<tr>
+					<td>2025-06-07 20:43:49</td>
+					<td><code>MN-DC01</code></td>
+					<td>MFA push-storm summary for <code>rajesh.kumar</code>; ground truth reports 31 denials followed by approval on attempt 32.</td>
+			</tr>
+			<tr>
+					<td>2025-06-07 22:00:22</td>
+					<td><code>MN-WS-101</code></td>
+					<td><code>winsdkdiag.exe -ma</code> process associated with credential-dump activity.</td>
+			</tr>
+			<tr>
+					<td>2025-06-08 01:59–05:59</td>
+					<td><code>MN-WS-102</code> / <code>MN-DC01</code></td>
+					<td>RC4 service-ticket requests and directory-replication-rights activity reported; no ticket or replicated secret contents are provided.</td>
+			</tr>
+			<tr>
+					<td>2025-06-08 10:00–13:59</td>
+					<td><code>MN-DC01</code> / <code>VPN01</code></td>
+					<td>Rogue OAuth app and anomalous token activity reported; slow VPN spray culminates in one stated success, <code>kavitha.reddy</code>, on attempt 42.</td>
+			</tr>
+			<tr>
+					<td>2025-06-09 20:00</td>
+					<td><code>MN-APP01</code></td>
+					<td>WMI/WinRM remote-execution chain associated with <code>arjun.menon</code>; do not infer execution on every peer without host evidence.</td>
+			</tr>
+			<tr>
+					<td>2025-06-10 02:00–06:00</td>
+					<td><code>MN-PAM01</code> / <code>MN-FS01</code></td>
+					<td>Failed PAM-vault probe, then reported alternate checked-out credential access and <code>ADMIN$</code> tooling stage.</td>
+			</tr>
+			<tr>
+					<td>2025-06-10 09:59–10:08</td>
+					<td><code>MN-FS01</code> / <code>MN-SIEM01</code></td>
+					<td>Synthetic Kerberos fixtures correlate <code>sqlsvc</code> across the eight-minute ticket-hop sequence.</td>
+			</tr>
+			<tr>
+					<td>2025-06-11 03:59:44</td>
+					<td><code>MN-FS01</code></td>
+					<td>PowerShell-associated split, password-protected archive preparation using <code>q3close.7z</code>.</td>
+			</tr>
+			<tr>
+					<td>2025-06-11 08:00</td>
+					<td><code>MN-WEB01</code></td>
+					<td>Ground truth reports an independent web-upload foothold; the supplied evidence does not establish its exact URI.</td>
+			</tr>
+			<tr>
+					<td>2025-06-11 18:00–2025-06-12 06:00 (approx.)</td>
+					<td><code>MN-WS-102</code></td>
+					<td>Ground truth describes low-and-slow archive egress over roughly 12 hours. The supplied records do not establish exact transferred contents or total bytes.</td>
+			</tr>
+			<tr>
+					<td>2025-06-12 00:00</td>
+					<td><code>MN-WEB01</code></td>
+					<td>Payment-page script change recorded in STAGING only.</td>
+			</tr>
+			<tr>
+					<td>2025-06-12 07:55–12:00</td>
+					<td><code>MN-APP01</code> / <code>MN-DB01</code></td>
+					<td>Synthetic process-tampering indicators did not launch a child; schema-only DB indicator ended in zero-byte output and blocked zero-byte transfer.</td>
+			</tr>
+			<tr>
+					<td>2025-06-12 23:59–2025-06-13 00:00</td>
+					<td><code>MN-DB01</code> / <code>MN-FS01</code></td>
+					<td>Late <code>sqlsvc</code> logon and residual/cosmetic-cleanup summaries; persistence eradication is not established.</td>
+			</tr>
+	</tbody>
+</table>
+<h3>5.2 Impact and Confidence<span class="hx:absolute hx:-mt-20" id="52-impact-and-confidence"></span>
+    <a href="#52-impact-and-confidence" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><strong>Systems:</strong> The scenario names the vendor build host, <code>MN-APP01</code>, workstations including <code>MN-WS-101</code>, <code>MN-WS-102</code>, and <code>MN-WS-109</code>, <code>MN-DC01</code>, <code>MN-FS01</code>, <code>MN-PAM01</code>, <code>MN-SIEM01</code>, <code>MN-WEB01</code>, <code>MN-DB01</code>, <code>VPN01</code>, and <code>CI-RUNNER</code>. Scope beyond explicitly named systems requires validation.</li>
+<li><strong>Accounts:</strong> The scenario associates activity with <code>arjun.menon</code>, <code>vikram.patel</code>, <code>rajesh.kumar</code>, <code>kavitha.reddy</code>, <code>sqlsvc</code>, and the placeholder labels <code>external-threat-actor</code> and <code>unknown-internet-actor</code>. A password-spray target is not necessarily a compromised account; the ground truth identifies one successful spray account.</li>
+<li><strong>Data:</strong> Finance and BoardPapers archives are described as prepared and transferred. The amount and exact contents are not established in the supplied report sources. No database contents were dumped or downloaded; the associated synthetic transfer records show zero bytes.</li>
+<li><strong>Persistence:</strong> Service, scheduled-task, plug-in configuration, and web-upload persistence are reported. The ground truth states that multiple channels remain after a single remediation wave, but it does not fully enumerate all four channels.</li>
+<li><strong>Confidence:</strong> High that these are the scenario’s stated events; moderate for conclusions inferred from summaries or incomplete source visibility; none for attribution to a real threat group. The indicators must not be treated as independently validated live infrastructure.</li>
+</ul>
+<h2>6. Conclusion<span class="hx:absolute hx:-mt-20" id="6-conclusion"></span>
+    <a href="#6-conclusion" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p>The exercise presents a multi-stage intrusion path from a trojanized software update to credential abuse, lateral movement, archive staging, and a separate web foothold. The strongest response priorities are supply-chain validation, identity containment, complete persistence scoping, protection of monitoring systems, and evidence-based determination of what data left the environment.</p>
+<p>Impact statements should preserve the distinction between the ground truth’s archive-egress narrative and the separate synthetic database fixture that sent zero bytes. Similarly, memory-injection claims, authentication-material exposure, production payment-page impact, and specific web-shell execution remain unproven by the supplied evidence. No real-world actor attribution or live IOC blocking recommendation is made in this report.</p>
+<h2>7. Appendix<span class="hx:absolute hx:-mt-20" id="7-appendix"></span>
+    <a href="#7-appendix" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><h3>7.1 Network Indicators<span class="hx:absolute hx:-mt-20" id="71-network-indicators"></span>
+    <a href="#71-network-indicators" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Indicator</th>
+					<th>Reported context</th>
+					<th>Handling</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>103.21.58.19:443</code></td>
+					<td>First-tier C2 connection in phases 1–2.</td>
+					<td>Synthetic scenario value; validate before any block.</td>
+			</tr>
+			<tr>
+					<td><code>185.220.101.44:443</code></td>
+					<td>Later redirector connection; ground truth notes a TLS-baseline mismatch.</td>
+					<td>Synthetic scenario value; validate before any block.</td>
+			</tr>
+			<tr>
+					<td><code>198.51.100.140:443</code></td>
+					<td>Connection and egress destination in phase records.</td>
+					<td><code>198.51.100.0/24</code> is TEST-NET-2 documentation space; not a live block target.</td>
+			</tr>
+			<tr>
+					<td><code>4b6e582e7a.update.nullnationalbank.com</code></td>
+					<td>Lookalike DNS query in phase 1.</td>
+					<td>Exercise indicator; validate before use.</td>
+			</tr>
+			<tr>
+					<td><code>c81af931.cdn.nullnationalbank.com</code></td>
+					<td>Lookalike DNS query in phase 1.</td>
+					<td>Exercise indicator; validate before use.</td>
+			</tr>
+			<tr>
+					<td><code>e5f2.c8ba19aa77d0.nullnationalbank.com</code></td>
+					<td>DNS TXT fallback query in phase 2.</td>
+					<td>Exercise indicator; validate before use.</td>
+			</tr>
+			<tr>
+					<td><code>cdn.nullnationalbank.com</code></td>
+					<td>Scenario narrative associates the domain with archive egress.</td>
+					<td>No exact transfer volume or content is provided.</td>
+			</tr>
+			<tr>
+					<td><code>86.54.12.9</code></td>
+					<td>Source of an anomalous <code>vikram.patel</code> network logon in phase 3.</td>
+					<td>Source indicator, not independently attributed C2.</td>
+			</tr>
+			<tr>
+					<td><code>139.162.174.124</code></td>
+					<td>Source of a late <code>sqlsvc</code> network logon to <code>MN-DB01</code>.</td>
+					<td>Source indicator, not independently attributed C2.</td>
+			</tr>
+			<tr>
+					<td><code>10.10.10.102</code></td>
+					<td>Internal source workstation associated with <code>arjun.menon</code> and remote execution.</td>
+					<td>Internal pivot (<code>MN-WS-102</code>); do not treat as an external block target.</td>
+			</tr>
+	</tbody>
+</table>
+<p>The reserved <code>lab-repo.nbk.example</code> endpoint appears only in a mock download fixture that was not run and is <strong>not</strong> included as a malicious IOC. Zeek UIDs are event-correlation values, not standalone network IOCs.</p>
+<h3>7.2 Host and System Artifacts<span class="hx:absolute hx:-mt-20" id="72-host-and-system-artifacts"></span>
+    <a href="#72-host-and-system-artifacts" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Artifact</th>
+					<th>Reported context</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>NorthvaleERPSync-4.7.2.msi</code></td>
+					<td>Signed ERP installer described as trojanized; no hash is supplied.</td>
+			</tr>
+			<tr>
+					<td><code>telemetry.toml</code></td>
+					<td>File named in the vendor build’s injected update-hook command.</td>
+			</tr>
+			<tr>
+					<td><code>C:\Program Files\Northvale\Common\NVUtils.dll</code></td>
+					<td>Unsigned DLL reported in a side-loading event on <code>MN-WS-102</code>.</td>
+			</tr>
+			<tr>
+					<td><code>C:\ProgramData\Northvale\NVAppMonSvc.exe</code></td>
+					<td>Binary path associated with service <code>NVAppMonSvc</code> on <code>MN-APP01</code>.</td>
+			</tr>
+			<tr>
+					<td><code>C:\Users\rajesh.kumar\AppData\Local\Temp\winsdkdiag.exe</code></td>
+					<td>Renamed dual-use tool associated with credential-dump activity on <code>MN-WS-101</code>.</td>
+			</tr>
+			<tr>
+					<td><code>\\MN-FS01\share\nvdial.dll</code></td>
+					<td>DLL path referenced in the WMI process-creation indicator; confirm destination-side execution before scoping impact.</td>
+			</tr>
+			<tr>
+					<td><code>\\MN-APP01\ADMIN$\Temp\nvdutil.exe</code></td>
+					<td>Tool staged through <code>ADMIN$</code> and run with stealth/persistence arguments in the scenario.</td>
+			</tr>
+			<tr>
+					<td><code>NV-HealthCheck</code></td>
+					<td>Scheduled task name reported on app/file servers; inspect task action and execution history.</td>
+			</tr>
+			<tr>
+					<td><code>C:\Windows\Temp\q3close.7z</code></td>
+					<td>Split, password-protected archive path reported for Finance and BoardPapers data.</td>
+			</tr>
+	</tbody>
+</table>
+<p>No file hashes, CVEs, malware samples, or executable detection signatures were supplied. The separate <code>xmr-stak</code> activity is categorized by the ground truth as unrelated concurrent noise, not a primary-campaign artifact.</p>
+<h3>7.3 MITRE ATT&amp;CK Mapping<span class="hx:absolute hx:-mt-20" id="73-mitre-attck-mapping"></span>
+    <a href="#73-mitre-attck-mapping" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><table>
+	<thead>
+			<tr>
+					<th>Tactic</th>
+					<th>Technique</th>
+					<th>Evidence and qualification</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Initial Access</td>
+					<td>T1195.002 — Compromise Software Supply Chain</td>
+					<td>Trojanized ERP plug-in build and signed update are described in the phase 1 ground truth.</td>
+			</tr>
+			<tr>
+					<td>Command and Control</td>
+					<td>T1071.001 — Web Protocols; T1071.004 — DNS</td>
+					<td>HTTPS beaconing and DNS TXT fallback are described; these are exercise indicators.</td>
+			</tr>
+			<tr>
+					<td>Execution</td>
+					<td>T1059.001 — PowerShell</td>
+					<td>PowerShell process activity appears in the phase 1 timeline.</td>
+			</tr>
+			<tr>
+					<td>Defense Evasion</td>
+					<td>T1574.002 — DLL Side-Loading</td>
+					<td>Unsigned <code>NVUtils.dll</code> is reported alongside a signed vendor binary.</td>
+			</tr>
+			<tr>
+					<td>Persistence</td>
+					<td>T1543.003 — Windows Service; T1053.005 — Scheduled Task</td>
+					<td><code>NVAppMonSvc</code> and <code>NV-HealthCheck</code> are named in the ground truth.</td>
+			</tr>
+			<tr>
+					<td>Discovery</td>
+					<td>T1087.002 — Domain Account; T1135 — Network Share Discovery</td>
+					<td>Domain, LDAP/SPN, subnet, and share enumeration are described.</td>
+			</tr>
+			<tr>
+					<td>Credential Access</td>
+					<td>T1110.003 — Password Spraying; T1621 — MFA Request Generation; T1003.001 — LSASS Memory; T1558.003 — Kerberoasting; T1003.006 — DCSync</td>
+					<td>These are scenario behaviors. Ticket and replication contents are absent; no secret extraction is asserted here.</td>
+			</tr>
+			<tr>
+					<td>Lateral Movement</td>
+					<td>T1047 — Windows Management Instrumentation; T1021.002 — SMB/Windows Admin Shares; T1550.003 — Pass the Ticket</td>
+					<td>WMI/WinRM and <code>ADMIN$</code> appear in the primary narrative; the ticket chain is additionally correlated by synthetic fixtures.</td>
+			</tr>
+			<tr>
+					<td>Collection</td>
+					<td>T1560.001 — Archive via Utility</td>
+					<td>Ground truth reports split archive preparation on <code>MN-FS01</code>.</td>
+			</tr>
+			<tr>
+					<td>Exfiltration</td>
+					<td>T1041 — Exfiltration Over C2 Channel</td>
+					<td>The ground truth describes low-and-slow archive egress; exact content and volume remain unknown.</td>
+			</tr>
+			<tr>
+					<td>Persistence</td>
+					<td>T1505.003 — Web Shell</td>
+					<td>A separate web-upload foothold is reported on <code>MN-WEB01</code>; URI and execution details are not supplied.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Mappings describe the scenario’s reported behavior, not a real-world attribution or an independent validation of each technique. In particular, the <code>svchost.exe</code> injection claim lacks emitted <code>Process_Access</code> evidence, and the phase 5 process-tampering fixtures did not launch a simulated child.</p>
+<h3>7.4 Attack Tree<span class="hx:absolute hx:-mt-20" id="74-attack-tree"></span>
+    <a href="#74-attack-tree" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The tree below visualizes the primary path and separately reported web foothold represented by the Campaign Report JSON. Technique identifiers correspond to its ATT&amp;CK mapping; solid arrows show the reported primary sequence, while the dashed branch marks a separate foothold.</p>
+<p><img src="/labs/null-national-bank/cinderlink-attack-tree.svg" alt="CinderLink attack tree showing the reported supply-chain foothold, identity abuse, lateral movement, archive staging, egress, and separate web foothold"  loading="lazy" /></p>
+<p>The diagram summarizes exercise ground truth, not a verified real-world intrusion. Synthetic Windows fixtures are training indicators, ticket contents and exact archive-transfer volume are unknown, and the database fixture records zero bytes sent.</p>
+<h3>7.5 Source References<span class="hx:absolute hx:-mt-20" id="75-source-references"></span>
+    <a href="#75-source-references" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><ul>
+<li><a
+    href="https://center-for-threat-informed-defense.github.io/cti-blueprints/"target="_blank" rel="noopener">MITRE CTI Blueprints — Campaign Report</a> — report structure and JSON format.</li>
+<li><a
+    href="https://attack.mitre.org/"target="_blank" rel="noopener">MITRE ATT&amp;CK</a> — technique names and identifiers.</li>
+</ul>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200" viewBox="0 0 1000 1200" role="img" aria-labelledby="title desc">
+  <title id="title">CinderLink campaign attack tree</title>
+  <desc id="desc">The reported primary sequence moves from a supply-chain foothold through identity abuse and lateral movement to archive staging and reported egress. A dashed branch shows a separately reported web-upload foothold. Evidence limitations are called out.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526578"/>
+    </marker>
+    <marker id="arrow-secondary" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a96c27"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #183044; }
+      .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; fill: #476174; }
+      .title { font-size: 25px; font-weight: 750; fill: #152a3a; }
+      .subtitle { font-size: 14px; fill: #496174; }
+      .root { fill: #17364b; stroke: #17364b; }
+      .root-label { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #b9dbe5; }
+      .root-title { font-size: 21px; font-weight: 700; fill: #fff; }
+      .root-subtitle { font-size: 13px; fill: #d7e5eb; }
+      .card { fill: #fff; stroke: #c8d4dc; stroke-width: 1.5; }
+      .header { fill: #1d6572; }
+      .header-secondary { fill: #96601f; }
+      .header-cover { fill: #1d6572; }
+      .header-cover-secondary { fill: #96601f; }
+      .stage-number { fill: #fff; font-size: 13px; font-weight: 700; }
+      .stage-title { fill: #fff; font-size: 17px; font-weight: 700; }
+      .line { font-size: 14px; }
+      .line-muted { font-size: 13px; fill: #4d6272; }
+      .technique { font-weight: 700; fill: #15566b; }
+      .secondary-technique { font-weight: 700; fill: #875316; }
+      .connector { fill: none; stroke: #526578; stroke-width: 2.5; marker-end: url(#arrow); }
+      .secondary-connector { fill: none; stroke: #a96c27; stroke-width: 2.5; stroke-dasharray: 8 7; marker-end: url(#arrow-secondary); }
+      .note { fill: #f3f6f7; stroke: #c8d4dc; stroke-width: 1.5; }
+      .note-title { font-size: 13px; font-weight: 700; letter-spacing: 1px; fill: #344f63; }
+      .note-copy { font-size: 14px; fill: #344f63; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="1200" fill="#f7f9fa"/>
+  <text class="eyebrow" x="500" y="34" text-anchor="middle">NULL NATIONAL BANK · CAMPAIGN REPORT</text>
+  <text class="title" x="500" y="66" text-anchor="middle">CinderLink Attack Tree</text>
+  <text class="subtitle" x="500" y="89" text-anchor="middle">Solid arrows: reported primary sequence · Dashed arrow: separately reported foothold</text>
+
+  <rect class="root" x="80" y="108" width="840" height="92" rx="14"/>
+  <text class="root-label" x="500" y="133" text-anchor="middle">LIKELY CAMPAIGN OBJECTIVE</text>
+  <text class="root-title" x="500" y="160" text-anchor="middle">Access bank systems, stage sensitive documents, and retain access</text>
+  <text class="root-subtitle" x="500" y="183" text-anchor="middle">Scenario assessment; no real-world actor attribution is established</text>
+
+  <path class="connector" d="M365 200 V230"/>
+  <path class="secondary-connector" d="M920 154 H970 V342 H845 V375"/>
+
+  <g aria-label="Primary attack sequence">
+    <rect class="card" x="40" y="235" width="650" height="176" rx="13"/>
+    <rect class="header" x="40" y="235" width="650" height="43" rx="13"/>
+    <rect class="header-cover" x="40" y="260" width="650" height="18"/>
+    <circle cx="66" cy="256" r="13" fill="#fff" opacity=".18"/>
+    <text class="stage-number" x="66" y="261" text-anchor="middle">1</text>
+    <text class="stage-title" x="90" y="262">Initial access, execution, and C2</text>
+    <text class="line" x="60" y="303"><tspan class="technique">T1195.002</tspan><tspan>  Vendor build compromise → trojanized ERP update</tspan></text>
+    <text class="line" x="60" y="331"><tspan class="technique">T1071.001 / T1071.004</tspan><tspan>  HTTPS C2 and DNS TXT fallback</tspan></text>
+    <text class="line" x="60" y="359"><tspan class="technique">T1059.001 / T1574.002</tspan><tspan>  PowerShell and DLL side-loading</tspan></text>
+    <text class="line" x="60" y="387"><tspan class="technique">T1543.003</tspan><tspan>  NVAppMonSvc service persistence</tspan></text>
+
+    <path class="connector" d="M365 411 V435"/>
+    <rect class="card" x="40" y="440" width="650" height="192" rx="13"/>
+    <rect class="header" x="40" y="440" width="650" height="43" rx="13"/>
+    <rect class="header-cover" x="40" y="465" width="650" height="18"/>
+    <circle cx="66" cy="461" r="13" fill="#fff" opacity=".18"/>
+    <text class="stage-number" x="66" y="466" text-anchor="middle">2</text>
+    <text class="stage-title" x="90" y="467">Reconnaissance and identity abuse</text>
+    <text class="line" x="60" y="508"><tspan class="technique">T1087.002 / T1135</tspan><tspan>  Domain-account and network-share discovery</tspan></text>
+    <text class="line" x="60" y="536"><tspan class="technique">T1098 / T1621</tspan><tspan>  Helpdesk reset and MFA push activity</tspan></text>
+    <text class="line" x="60" y="564"><tspan class="technique">T1110.003</tspan><tspan>  Spray: 42 attempts across 9 accounts; one stated success</tspan></text>
+    <text class="line" x="60" y="592"><tspan class="technique">T1003.001 / T1558.003</tspan><tspan>  Credential-dump and service-ticket activity</tspan></text>
+    <text class="line" x="60" y="616"><tspan class="technique">T1003.006</tspan><tspan>  Replication-rights activity; secret contents not supplied</tspan></text>
+
+    <path class="connector" d="M365 632 V655"/>
+    <rect class="card" x="40" y="660" width="650" height="165" rx="13"/>
+    <rect class="header" x="40" y="660" width="650" height="43" rx="13"/>
+    <rect class="header-cover" x="40" y="685" width="650" height="18"/>
+    <circle cx="66" cy="681" r="13" fill="#fff" opacity=".18"/>
+    <text class="stage-number" x="66" y="686" text-anchor="middle">3</text>
+    <text class="stage-title" x="90" y="687">Lateral movement and persistence</text>
+    <text class="line" x="60" y="728"><tspan class="technique">T1047 / T1021.002</tspan><tspan>  WMI/WinRM and ADMIN$ staging</tspan></text>
+    <text class="line" x="60" y="756"><tspan class="technique">T1550.003</tspan><tspan>  Synthetic eight-minute ticket-reuse chain to MN-SIEM01</tspan></text>
+    <text class="line" x="60" y="784"><tspan class="technique">T1053.005</tspan><tspan>  NV-HealthCheck scheduled-task persistence</tspan></text>
+    <text class="line-muted" x="60" y="808">Ticket contents are omitted; task action and execution history require validation.</text>
+
+    <path class="connector" d="M365 825 V865"/>
+    <rect class="card" x="40" y="870" width="650" height="155" rx="13"/>
+    <rect class="header" x="40" y="870" width="650" height="43" rx="13"/>
+    <rect class="header-cover" x="40" y="895" width="650" height="18"/>
+    <circle cx="66" cy="891" r="13" fill="#fff" opacity=".18"/>
+    <text class="stage-number" x="66" y="896" text-anchor="middle">4</text>
+    <text class="stage-title" x="90" y="897">Collection and reported exfiltration</text>
+    <text class="line" x="60" y="938"><tspan class="technique">T1560.001</tspan><tspan>  Split, password-protected Finance/BoardPapers archives</tspan></text>
+    <text class="line" x="60" y="966"><tspan class="technique">T1041</tspan><tspan>  Low-and-slow archive transfer described over ~12 hours</tspan></text>
+    <text class="line-muted" x="60" y="995">Exact transferred bytes and file contents are unknown.</text>
+  </g>
+
+  <g aria-label="Separate web-upload foothold">
+    <rect class="card" x="730" y="375" width="230" height="315" rx="13" stroke="#d7bd99"/>
+    <rect class="header-secondary" x="730" y="375" width="230" height="43" rx="13"/>
+    <rect class="header-cover-secondary" x="730" y="400" width="230" height="18"/>
+    <text class="stage-title" x="845" y="403" text-anchor="middle" font-size="15">Separate foothold</text>
+    <text class="secondary-technique" x="750" y="454">T1505.003</text>
+    <text class="line" x="750" y="482">Web shell reported at</text>
+    <text class="line" x="750" y="504">MN-WEB01 via upload;</text>
+    <text class="line" x="750" y="526">URI and execution</text>
+    <text class="line" x="750" y="548">details are not supplied.</text>
+    <line x1="750" y1="568" x2="940" y2="568" stroke="#eadcc8"/>
+    <text class="line" x="750" y="596">Payment-page change</text>
+    <text class="line" x="750" y="618">was in STAGING only;</text>
+    <text class="line" x="750" y="640">production impact is</text>
+    <text class="line" x="750" y="662">not established.</text>
+  </g>
+
+  <rect class="note" x="40" y="1060" width="920" height="104" rx="12"/>
+  <text class="note-title" x="62" y="1088">EVIDENCE GUARDRAILS</text>
+  <text class="note-copy" x="62" y="1116">Synthetic Windows records are training fixtures, not newly collected logs. The database fixture records zero bytes sent;</text>
+  <text class="note-copy" x="62" y="1140">the CI-runner cryptominer is unrelated noise and excluded from the primary campaign path.</text>
+</svg>

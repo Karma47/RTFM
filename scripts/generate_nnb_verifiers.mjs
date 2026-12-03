@@ -63,27 +63,45 @@ config.challenges.forEach((challenge, challengeIndex) => {
         throw new Error(`Challenge ${challengeIndex + 1} must define exactly ten flags.`);
     }
 
-    const flags = challenge.flags.map((flag, flagIndex) =>
-        requireText(flag, `Challenge ${challengeIndex + 1}, task ${flagIndex + 1} flag`)
-    );
-    if (new Set(flags).size !== flags.length) {
+    const flags = challenge.flags.map((flag, flagIndex) => {
+        const answers = Array.isArray(flag) ? flag : [flag];
+        if (answers.length === 0) {
+            throw new Error(
+                `Challenge ${challengeIndex + 1}, task ${flagIndex + 1} must define at least one flag.`
+            );
+        }
+
+        return answers.map((answer) =>
+            requireText(answer, `Challenge ${challengeIndex + 1}, task ${flagIndex + 1} flag`)
+        );
+    });
+    const allFlags = flags.flat();
+    if (new Set(allFlags).size !== allFlags.length) {
         throw new Error(`Challenge ${challengeIndex + 1} contains duplicate flags.`);
     }
 
     const [passwordHashA, passwordHashB] = splitAlternating([...hash(password)]);
     const hiddenPassword = Array.from(Buffer.from(password, "utf8"), (byte) => byte ^ xorMask);
     const [passwordDisplayA, passwordDisplayB] = splitAlternating(hiddenPassword);
-    const flagHashes = flags.map((flag) => splitAlternating([...hash(flag)]));
+    const flagHashes = flags.map((answers) =>
+        answers.map((answer) => splitAlternating([...hash(answer)]))
+    );
 
     shards[0].entries.push({
         p: passwordHashA.join(""),
         r: passwordDisplayA,
-        f: flagHashes.map(([first]) => first.join(""))
+        f: flagHashes.map((hashes) => {
+            const fragments = hashes.map(([first]) => first.join(""));
+            return fragments.length === 1 ? fragments[0] : fragments;
+        })
     });
     shards[1].entries.push({
         p: passwordHashB.join(""),
         r: passwordDisplayB,
-        f: flagHashes.map(([, second]) => second.join(""))
+        f: flagHashes.map((hashes) => {
+            const fragments = hashes.map(([, second]) => second.join(""));
+            return fragments.length === 1 ? fragments[0] : fragments;
+        })
     });
 });
 

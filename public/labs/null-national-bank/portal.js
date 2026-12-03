@@ -55,6 +55,25 @@ function joinHash(first, second) {
     return weave([...first], [...second]).join("");
 }
 
+function joinHashes(first, second) {
+    const firstHashes = Array.isArray(first) ? first : [first];
+    const secondHashes = Array.isArray(second) ? second : [second];
+    if (
+        firstHashes.length === 0 ||
+        firstHashes.length !== secondHashes.length ||
+        !firstHashes.every(
+            (value) => typeof value === "string" && /^[0-9a-f]{32}$/.test(value)
+        ) ||
+        !secondHashes.every(
+            (value) => typeof value === "string" && /^[0-9a-f]{32}$/.test(value)
+        )
+    ) {
+        throw new Error("Challenge verifier data has invalid answer hashes.");
+    }
+
+    return firstHashes.map((value, index) => joinHash(value, secondHashes[index]));
+}
+
 function validateVerifierParts(first, second) {
     if (
         first?.version !== 1 ||
@@ -87,11 +106,9 @@ function validateVerifierParts(first, second) {
             throw new Error(`Challenge verifier data is invalid for challenge ${challengeIndex + 1}.`);
         }
 
-        firstEntry.f.forEach((fragment, taskIndex) => {
-            if (
-                !/^[0-9a-f]{32}$/.test(fragment) ||
-                !/^[0-9a-f]{32}$/.test(secondEntry.f[taskIndex])
-            ) {
+        firstEntry.f.forEach((fragments, taskIndex) => {
+            const hashes = joinHashes(fragments, secondEntry.f[taskIndex]);
+            if (!hashes.every((hash) => /^[0-9a-f]{64}$/.test(hash))) {
                 throw new Error(
                     `Challenge verifier data is invalid for challenge ${challengeIndex + 1}, task ${taskIndex + 1}.`
                 );
@@ -178,21 +195,21 @@ const challenges = [
         situation:
             "The SOC has found a suspicious Northvale ERP plug-in release and is tracing it from the vendor build pipeline to bank endpoints.",
         objective:
-            "Correlate the build, installer, endpoint execution, DNS, and network evidence to establish how the CinderLink intrusion began.",
+            "Correlate the vendor build, installer, endpoint execution, reconnaissance, DNS, and network evidence to establish how the CinderLink intrusion began.",
         evidence:
-            "In Splunk, search index=\"*\" dataset_phase=01_CinderLink and pivot across build history, process events, DNS, and Zeek connections.",
+            "In Splunk, search index=\"*\" dataset_phase=01_CinderLink and pivot across build history, process events, DNS, directory-query, and Zeek connection records.",
         walkthrough: "/labs/null-national-bank/content/walkthroughs/phase-01.html",
         tasks: [
-            { prompt: "Which vendor-side host ran the compromised ERP plug-in build pipeline?" },
+            { prompt: "Which suspicious DNS hostname was queried before the implant's HTTPS activity?" },
+            { prompt: "What exact command line installed the Northvale ERP plug-in for all users?" },
+            { prompt: "What archive filename was specified for the BloodHound Active Directory collection?" },
+            { prompt: "Which PowerShell cmdlet appears in the decoded, inert payload?" },
+            { prompt: "Which JavaScript function is revealed by decoding the obfuscated script?" },
+            { prompt: "Which program on the vendor infrastructure is associated with the compromised build pipeline?" },
+            { prompt: "Which DLL was observed in the suspected side-loading event on MN-WS-102?" },
+            { prompt: "Which IP address is identified as a C2 server? Submit either valid Phase 1 address." },
             { prompt: "Which file is named in the build command's injected update hook?" },
-            { prompt: "What exact msiexec command installed NorthvaleERPSync on MN-APP01?" },
-            { prompt: "What is the first lookalike DNS domain queried by the implant?" },
-            { prompt: "Which destination IP received the first HTTPS connection on June 4?" },
-            { prompt: "Which off-target workstation recorded the MSI self-uninstall?" },
-            { prompt: "Which script-host executable starts the suspicious execution chain on MN-APP01?" },
-            { prompt: "Which unsigned DLL was side-loaded on MN-WS-102?" },
-            { prompt: "Which cmdlet appears in the statically decoded inert PowerShell training payload?" },
-            { prompt: "What IP address is used by the later, second-tier redirector connection?" }
+            { prompt: "Which workstation recorded the MSI self-uninstall?" }
         ],
     },
     {
@@ -206,8 +223,8 @@ const challenges = [
         image: "/labs/null-national-bank/images/01_phase.svg",
         walkthrough: "/labs/null-national-bank/content/walkthroughs/phase-02.html",
         tasks: [
-            { prompt: "Which IP address receives the June 5 first-tier C2 connection?" },
-            { prompt: "Which IP address is used for the later second-tier redirector connection?" },
+            { prompt: "Which reserved domain is named as the source of the mock PowerUp.ps1 download?" },
+            { prompt: "What is the second share directory listed in the MN-FS01 enumeration event?" },
             { prompt: "What full domain is queried for the DNS TXT fallback?" },
             { prompt: "Which Windows process is named as the claimed injection target, despite the skipped Process_Access event?" },
             { prompt: "What vendor-like service name is installed on MN-APP01?" },
@@ -229,8 +246,8 @@ const challenges = [
         walkthrough: "/labs/null-national-bank/content/walkthroughs/phase-03.html",
         image: "/labs/null-national-bank/images/02_phase.svg",
         tasks: [
-            { prompt: "Which account is associated with the MN-FS01 share-enumeration logon?" },
-            { prompt: "Which employee's password and MFA are reset through helpdesk impersonation?" },
+            { prompt: "What temporary file path is recorded for the suspicious DLL process event?" },
+            { prompt: "How many user accounts were targeted by the credential spray?" },
             { prompt: "Which account is targeted by the MFA push storm?" },
             { prompt: "How many MFA pushes are denied before the approval?" },
             { prompt: "What executable is used for the dump-style process on MN-WS-101?" },
@@ -257,9 +274,9 @@ const challenges = [
             { prompt: "Instead of gaining access through the PAM vault, what type of credential does the actor harvest?" },
             { prompt: "Which Windows administrative share is used to stage nvdutil.exe?" },
             { prompt: "What executable is run with the --mode stealth --persist arguments?" },
-            { prompt: "Which service account appears in the pass-the-ticket hop chain?" },
-            { prompt: "Which server is the destination of the later pass-the-ticket hop?" },
-            { prompt: "What scheduled-task name is used for persistence?" },
+            { prompt: "Which service account is correlated across the synthetic TGT, CIFS ticket, logon, share-access, and renewal events?" },
+            { prompt: "Which server records the final correlated Kerberos network logon?" },
+            { prompt: "How long is the pass-the-ticket hop sequence described by the correlated synthetic events?" },
             { prompt: "What executable is run as the cryptominer on CI-RUNNER?" },
             { prompt: "What is the filename of the split archive prepared from Finance and BoardPapers?" }
         ],
@@ -275,15 +292,15 @@ const challenges = [
         walkthrough: "/labs/null-national-bank/content/walkthroughs/phase-05.html",
         image: "/labs/null-national-bank/images/04_phase.svg",
         tasks: [
-            { prompt: "Which actor account is associated with the cryptominer on CI-RUNNER?" },
-            { prompt: "What is the reported outcome of the Sysmon configuration change attempt?" },
-            { prompt: "What archive filename is used for the Finance and BoardPapers data?" },
-            { prompt: "Which host is reported to have the portal upload web-shell foothold?" },
+            { prompt: "What full path is named for the synthetic timestamp-test file?" },
+            { prompt: "Which IIS application pool is preserved in the synthetic w3wp.exe command line?" },
+            { prompt: "What full path is listed as the output for the non-operational decryption stage?" },
+            { prompt: "What was the execution status of the simulated child process in the synthetic process-tampering scenario?" },
             { prompt: "Which workstation makes the connection associated with the archive egress?" },
             { prompt: "What Zeek UID identifies that outbound connection?" },
             { prompt: "For approximately how long does the ground-truth scenario describe the low-and-slow transfer?" },
             { prompt: "In which environment is the payment-page script change recorded?" },
-            { prompt: "What scheduled-task name appears in the persistence events?" },
+            { prompt: "How many bytes were sent in the blocked SMB transfer following the schema-only database command?" },
             { prompt: "Which source IP is associated with the late sqlsvc network logon to MN-DB01?" }
         ],
     }
@@ -322,16 +339,29 @@ async function initializePortal(root, challengeNumber) {
         localStorage.removeItem(legacyProgressKey);
     }
 
-    const previousProgressKey = "nn_task_completion_v3";
-    if (localStorage.getItem(previousProgressKey) !== null) {
-        localStorage.removeItem(previousProgressKey);
+    const obsoleteProgressKey = "nn_task_completion_v3";
+    if (localStorage.getItem(obsoleteProgressKey) !== null) {
+        localStorage.removeItem(obsoleteProgressKey);
     }
 
-    const progressKey = "nn_task_completion_v4";
-    const progress = JSON.parse(localStorage.getItem(progressKey) || "{}");
+    const previousProgressKey = "nn_task_completion_v4";
+    const progressKey = "nn_task_completion_v5";
+    const hasPreviousProgress =
+        localStorage.getItem(progressKey) === null &&
+        localStorage.getItem(previousProgressKey) !== null;
+    const progress = JSON.parse(
+        localStorage.getItem(progressKey) ??
+            localStorage.getItem(previousProgressKey) ??
+            "{}"
+    );
 
     if (!progress || typeof progress !== "object" || Array.isArray(progress)) {
         throw new Error("Null National Bank portal has invalid saved progress.");
+    }
+    if (hasPreviousProgress) {
+        delete progress["1"];
+        localStorage.setItem(progressKey, JSON.stringify(progress));
+        localStorage.removeItem(previousProgressKey);
     }
 
     function completedTasksFor(number) {
@@ -645,11 +675,11 @@ async function initializePortal(root, challengeNumber) {
                     return;
                 }
 
-                const expectedHash = joinHash(
+                const expectedHashes = joinHashes(
                     verifierA.entries[challengeNumber - 1].f[taskIndex],
                     verifierB.entries[challengeNumber - 1].f[taskIndex]
                 );
-                if (submittedHash === expectedHash) {
+                if (expectedHashes.includes(submittedHash)) {
                     const savedTasks = new Set(progress[String(challengeNumber)] || []);
                     savedTasks.add(taskIndex);
                     progress[String(challengeNumber)] = Array.from(savedTasks);

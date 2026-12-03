@@ -1,0 +1,573 @@
+{
+  "report_title": "Operation CinderLink Campaign Threat Report",
+  "report_number": "TIR-2026-1203-CL",
+  "sensitivity": "Public - Synthetic training scenario",
+  "traffic_light_protocol": "clear",
+  "criticality": "high",
+  "executive_summary": "The five-phase Null National Bank training scenario describes a supply-chain compromise of a third-party ERP plug-in, followed by C2, reconnaissance, credential and identity abuse, lateral movement, archive staging, and a separate web foothold. The ground truth states that Finance and BoardPapers archives were transferred over roughly 12 hours, but the supplied evidence does not establish exact contents or volume. No real-world actor attribution is established. Additional Windows fixtures are explicitly synthetic and non-operational; they do not show payload execution, process injection, security-control changes, a database dump, or a successful database transfer.",
+  "key_points": "1. Initial access is attributed in the scenario to trojanized ERP plug-in build logic; the signed installer is not independently validated by its signature alone.\n2. The scenario reports C2, unsigned DLL side-loading, persistence, host/domain discovery, share enumeration, helpdesk impersonation, MFA abuse, credential access, and remote execution.\n3. The VPN spray targeted nine accounts and records one stated success: kavitha.reddy on attempt 42. The other targets are not thereby confirmed compromised.\n4. Synthetic Kerberos fixtures correlate sqlsvc across an eight-minute hop sequence including MN-SIEM01; ticket contents are omitted.\n5. The ground truth describes archive egress over roughly 12 hours, but exact transferred bytes and file contents are unknown. A distinct synthetic database fixture records zero bytes sent and no database download.\n6. The payment-page modification is in STAGING only. The reported web foothold has no exact URI in the supplied ground truth.\n7. The actor is represented by the placeholder external-threat-actor. Indicators are exercise values and must not be used as live blocklists without independent validation.",
+  "assessment": "Overall assessment: high confidence in the supplied exercise chronology as scenario ground truth; moderate confidence in conclusions derived from summaries where underlying sensor records are filtered, skipped, or unavailable; no confidence in attribution to a real-world group. The scenario indicates a likely data-theft objective based on archive preparation and reported egress. The amount and exact contents of any transferred data remain undetermined. Directory-replication rights activity does not establish that secret material was extracted. The svchost.exe injection narrative lacks emitted Process_Access evidence. The 198.51.100.140 address is in RFC 5737 TEST-NET-2 documentation space. Synthetic Windows fixtures are not newly collected host logs and explicitly represent non-operational indicators.",
+  "intelligence_gaps": "• Real-world actor identity, sponsorship, and infrastructure ownership are unknown.\n• The initial access path and exact affected endpoint count require validation; approximately 40 workstations is a scenario estimate.\n• The svchost.exe injection claim has no emitted Process_Access record in the supplied source status.\n• No ticket contents, password hashes, replicated secrets, malware samples, or file hashes are supplied.\n• The exact volume and contents of the stated archive egress are unknown.\n• The web-shell URI, execution evidence, and persistence-channel inventory are incomplete.\n• Production deployment of the payment-page change is not established; the source says STAGING only.\n• Sensor filtering and phase-boundary overlap limit some network and VPN conclusions.",
+  "mitre_attack_table": [
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0001",
+      "technique": "T1195",
+      "sub_technique": "T1195.002",
+      "procedure": "Phase 1 ground truth describes trojanized update logic inserted into a third-party ERP plug-in build pipeline and a signed installer distributed to bank systems.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0011",
+      "technique": "T1071",
+      "sub_technique": "T1071.001",
+      "procedure": "The ground truth describes HTTPS beaconing that spoofed vendor-updater traffic.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0011",
+      "technique": "T1071",
+      "sub_technique": "T1071.004",
+      "procedure": "A DNS TXT fallback query is described in phase 2.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0002",
+      "technique": "T1059",
+      "sub_technique": "T1059.001",
+      "procedure": "PowerShell process activity is present in the phase 1 execution chain and phase 4 archive-preparation event.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0005",
+      "technique": "T1574",
+      "sub_technique": "T1574.002",
+      "procedure": "The phase 1 ground truth reports unsigned NVUtils.dll side-loaded alongside a signed vendor binary.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0003",
+      "technique": "T1543",
+      "sub_technique": "T1543.003",
+      "procedure": "Service NVAppMonSvc and its binary path are reported on MN-APP01.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0007",
+      "technique": "T1087",
+      "sub_technique": "T1087.002",
+      "procedure": "Domain group, LDAP, and service-account enumeration are described in the phase 2 ground truth.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0007",
+      "technique": "T1135",
+      "procedure": "SMB share enumeration is reported against MN-FS01.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0006",
+      "technique": "T1110",
+      "sub_technique": "T1110.003",
+      "procedure": "A low-rate VPN password spray is reported across nine accounts, with one stated success on attempt 42.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0006",
+      "technique": "T1621",
+      "procedure": "The phase 3 ground truth reports an MFA push storm against rajesh.kumar, followed by one approval.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0006",
+      "technique": "T1003",
+      "sub_technique": "T1003.001",
+      "procedure": "Credential-dump activity is associated with winsdkdiag.exe on MN-WS-101; no credential contents are included.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0006",
+      "technique": "T1558",
+      "sub_technique": "T1558.003",
+      "procedure": "RC4 service-ticket requests for service accounts are described; the synthetic ticket fixture contains no ticket material and no cracking is reported.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0006",
+      "technique": "T1003",
+      "sub_technique": "T1003.006",
+      "procedure": "Directory-replication rights activity is described. The supplied evidence does not include replicated secret contents.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0003",
+      "technique": "T1098",
+      "procedure": "A caller impersonating vikram.patel is reported to have obtained a password and MFA reset through the helpdesk.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "arjun.menon (account named in the exercise)",
+      "tactic": "TA0002",
+      "technique": "T1047",
+      "procedure": "The phase 3 ground truth describes a WMI/WinRM remote process-creation chain from the workstation to MN-APP01 and peers.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0008",
+      "technique": "T1021",
+      "sub_technique": "T1021.002",
+      "procedure": "Tooling is reported staged through the Windows ADMIN$ share.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "sqlsvc (account named in synthetic exercise fixtures)",
+      "tactic": "TA0008",
+      "technique": "T1550",
+      "sub_technique": "T1550.003",
+      "procedure": "Synthetic Security fixtures correlate an eight-minute pass-the-ticket sequence that includes MN-SIEM01; ticket contents are omitted.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0003",
+      "technique": "T1053",
+      "sub_technique": "T1053.005",
+      "procedure": "Scheduled task NV-HealthCheck is reported on app/file servers; the task action and execution history require validation.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0009",
+      "technique": "T1560",
+      "sub_technique": "T1560.001",
+      "procedure": "Ground truth describes split, password-protected archive preparation from Finance and BoardPapers.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0010",
+      "technique": "T1041",
+      "procedure": "Ground truth describes low-and-slow archive egress over roughly 12 hours; exact bytes and contents are not established.",
+      "control": "",
+      "D3FEND": ""
+    },
+    {
+      "attribution": "external-threat-actor (exercise label; no real-world attribution)",
+      "tactic": "TA0003",
+      "technique": "T1505",
+      "sub_technique": "T1505.003",
+      "procedure": "A separate web-upload foothold is reported on MN-WEB01; the supplied ground truth does not give its URI.",
+      "control": "",
+      "D3FEND": ""
+    }
+  ],
+  "timeline": [
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-03T00:59:55.000Z",
+      "end_date": "2025-06-03T01:00:24.000Z",
+      "sector": "NAICS 52",
+      "activity": "Build-runner activity and injected update logic are reported in the third-party ERP plug-in release pipeline."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-03T08:00:05.000Z",
+      "end_date": "2025-06-03T08:00:52.000Z",
+      "sector": "NAICS 52",
+      "activity": "Signed NorthvaleERPSync-4.7.2 installer reported on MN-APP01 and an estimated 40 workstations."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-04T06:00:04.000Z",
+      "end_date": "2025-06-04T11:59:45.000Z",
+      "sector": "NAICS 52",
+      "activity": "Lookalike DNS queries precede an HTTPS connection to the documentation-range address 198.51.100.140:443."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-04T19:59:32.000Z",
+      "end_date": "2025-06-04T22:00:37.000Z",
+      "sector": "NAICS 52",
+      "activity": "The ground truth reports an mshta/PowerShell chain and unsigned NVUtils.dll side-loading."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-04T23:59:35.000Z",
+      "end_date": "2025-06-05T21:59:55.000Z",
+      "sector": "NAICS 52",
+      "activity": "C2 connections to 103.21.58.19:443 and 185.220.101.44:443 mark the reported redirector transition."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-06T03:59:34.000Z",
+      "end_date": "2025-06-06T16:00:30.000Z",
+      "sector": "NAICS 52",
+      "activity": "DNS TXT fallback, NVAppMonSvc persistence, and discovery are reported. Mock PowerUp.ps1/Meerkat.ps1 download and execution indicators were not run."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-07T00:00:22.000Z",
+      "end_date": "2025-06-07T12:00:37.000Z",
+      "sector": "NAICS 52",
+      "activity": "arjun.menon share enumeration and helpdesk impersonation for vikram.patel are reported."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-07T20:43:49.000Z",
+      "end_date": "2025-06-07T22:00:43.000Z",
+      "sector": "NAICS 52",
+      "activity": "MFA push activity and credential-dump activity using winsdkdiag.exe are reported."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-08T01:59:40.000Z",
+      "end_date": "2025-06-08T05:59:48.000Z",
+      "sector": "NAICS 52",
+      "activity": "RC4 service-ticket requests and directory-replication rights activity are reported; secret contents are not supplied."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-08T10:00:27.000Z",
+      "end_date": "2025-06-08T13:59:31.000Z",
+      "sector": "NAICS 52",
+      "activity": "Rogue OAuth consent, anomalous token activity, and a VPN spray with one stated success on attempt 42 are reported."
+    },
+    {
+      "attribution": "arjun.menon (account named in the exercise)",
+      "start_date": "2025-06-09T20:00:21.000Z",
+      "end_date": "2025-06-09T20:00:53.000Z",
+      "sector": "NAICS 52",
+      "activity": "WMI/WinRM remote execution chain reported from the workstation to MN-APP01 and peers."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-10T02:00:16.000Z",
+      "end_date": "2025-06-10T06:00:12.000Z",
+      "sector": "NAICS 52",
+      "activity": "Failed PAM-vault probe, alternate checked-out credential access, and ADMIN$ tooling stage are reported."
+    },
+    {
+      "attribution": "sqlsvc (synthetic exercise fixture)",
+      "start_date": "2025-06-10T09:59:44.000Z",
+      "end_date": "2025-06-10T10:08:28.000Z",
+      "sector": "NAICS 52",
+      "activity": "Synthetic Kerberos events correlate sqlsvc across an eight-minute pass-the-ticket sequence including MN-SIEM01; ticket contents are omitted."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-11T03:59:44.000Z",
+      "end_date": "2025-06-11T04:00:40.000Z",
+      "sector": "NAICS 52",
+      "activity": "Split, password-protected Finance and BoardPapers archive preparation is reported on MN-FS01."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-11T08:00:00.000Z",
+      "end_date": "2025-06-11T08:00:01.000Z",
+      "sector": "NAICS 52",
+      "activity": "A separate web-upload foothold is reported on MN-WEB01; exact URI and execution evidence are not supplied."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-11T18:00:02.000Z",
+      "end_date": "2025-06-12T06:00:02.000Z",
+      "sector": "NAICS 52",
+      "activity": "Ground truth describes roughly 12 hours of low-and-slow archive egress associated with MN-WS-102; exact volume and contents are unknown."
+    },
+    {
+      "attribution": "external-threat-actor (exercise label)",
+      "start_date": "2025-06-12T00:00:01.000Z",
+      "end_date": "2025-06-12T00:00:01.000Z",
+      "sector": "NAICS 52",
+      "activity": "Payment-page script change recorded in STAGING only; production impact is not established."
+    },
+    {
+      "attribution": "Synthetic lab fixtures",
+      "start_date": "2025-06-12T07:55:00.000Z",
+      "end_date": "2025-06-12T12:00:03.000Z",
+      "sector": "NAICS 52",
+      "activity": "Process-tampering indicators did not launch a simulated child. Schema-only database indicator was followed by zero-byte output and blocked zero-byte transfer."
+    },
+    {
+      "attribution": "sqlsvc / external-threat-actor (exercise labels)",
+      "start_date": "2025-06-12T23:59:42.000Z",
+      "end_date": "2025-06-13T00:00:17.000Z",
+      "sector": "NAICS 52",
+      "activity": "Late sqlsvc logon and residual/cosmetic-cleanup summaries are reported; complete persistence eradication is not established."
+    }
+  ],
+  "iocs": {
+    "malware": [],
+    "network": [
+      {
+        "attribution": "CinderLink exercise; no real-world attribution",
+        "network_intrusion_phase": "TA0011",
+        "artifact": "103.21.58.19:443",
+        "details": "Reported first-tier C2 connection. Synthetic scenario indicator; validate independently before use.",
+        "first_reported": "2025-06-04T23:59:35.000Z",
+        "last_reported": "2025-06-05T00:00:24.000Z"
+      },
+      {
+        "attribution": "CinderLink exercise; no real-world attribution",
+        "network_intrusion_phase": "TA0011",
+        "artifact": "185.220.101.44:443",
+        "details": "Reported second-tier redirector connection with a TLS-baseline mismatch. Synthetic scenario indicator; validate independently before use.",
+        "first_reported": "2025-06-05T21:59:34.000Z",
+        "last_reported": "2025-06-05T21:59:34.000Z"
+      },
+      {
+        "attribution": "CinderLink exercise; no real-world attribution",
+        "artifact": "198.51.100.140:443",
+        "details": "Connection and egress destination in the exercise. This is in RFC 5737 TEST-NET-2 documentation space and is not a live block target.",
+        "first_reported": "2025-06-04T11:59:45.000Z",
+        "last_reported": "2025-06-11T18:00:02.000Z"
+      },
+      {
+        "attribution": "CinderLink exercise; no real-world attribution",
+        "network_intrusion_phase": "TA0011",
+        "artifact": "4b6e582e7a.update.nullnationalbank.com",
+        "details": "Lookalike DNS query reported in phase 1.",
+        "first_reported": "2025-06-04T06:00:04.000Z",
+        "last_reported": "2025-06-04T06:00:04.000Z"
+      },
+      {
+        "attribution": "CinderLink exercise; no real-world attribution",
+        "network_intrusion_phase": "TA0011",
+        "artifact": "c81af931.cdn.nullnationalbank.com",
+        "details": "Lookalike DNS query reported in phase 1.",
+        "first_reported": "2025-06-04T06:00:07.000Z",
+        "last_reported": "2025-06-04T06:00:07.000Z"
+      },
+      {
+        "attribution": "CinderLink exercise; no real-world attribution",
+        "network_intrusion_phase": "TA0011",
+        "artifact": "e5f2.c8ba19aa77d0.nullnationalbank.com",
+        "details": "DNS TXT fallback query reported in phase 2.",
+        "first_reported": "2025-06-06T03:59:34.000Z",
+        "last_reported": "2025-06-06T03:59:34.000Z"
+      },
+      {
+        "attribution": "CinderLink exercise; no real-world attribution",
+        "network_intrusion_phase": "TA0010",
+        "artifact": "cdn.nullnationalbank.com",
+        "details": "Scenario narrative associates this domain with low-and-slow archive egress; exact transfer volume and contents are not supplied.",
+        "first_reported": "2025-06-11T18:00:02.000Z",
+        "last_reported": "2025-06-12T06:00:02.000Z"
+      },
+      {
+        "attribution": "CinderLink exercise; no real-world attribution",
+        "artifact": "86.54.12.9",
+        "details": "Source of an anomalous vikram.patel network logon; this does not independently establish C2 infrastructure.",
+        "first_reported": "2025-06-08T10:39:40.000Z",
+        "last_reported": "2025-06-08T10:39:40.000Z"
+      },
+      {
+        "attribution": "CinderLink exercise; no real-world attribution",
+        "artifact": "139.162.174.124",
+        "details": "Source of a late sqlsvc network logon to MN-DB01; validate independently before use.",
+        "first_reported": "2025-06-12T23:59:56.000Z",
+        "last_reported": "2025-06-12T23:59:56.000Z"
+      }
+    ],
+    "system_artifacts": [
+      {
+        "attribution": "external-threat-actor (exercise label)",
+        "tactic": "TA0001",
+        "artifact": "NorthvaleERPSync-4.7.2.msi",
+        "type": "Installer",
+        "details": "Signed ERP installer described as trojanized. No file hash is supplied; independently verify its provenance and integrity.",
+        "first_reported": "2025-06-03T08:00:05.000Z",
+        "last_reported": "2025-06-03T08:00:52.000Z"
+      },
+      {
+        "attribution": "external-threat-actor (exercise label)",
+        "tactic": "TA0002",
+        "artifact": "telemetry.toml",
+        "type": "Build hook/configuration file",
+        "details": "File named in the vendor build command's injected update hook and later associated with an off-hours read.",
+        "first_reported": "2025-06-03T00:59:55.000Z",
+        "last_reported": "2025-06-03T23:59:52.000Z"
+      },
+      {
+        "attribution": "external-threat-actor (exercise label)",
+        "tactic": "TA0005",
+        "artifact": "C:\\Program Files\\Northvale\\Common\\NVUtils.dll",
+        "type": "DLL",
+        "details": "Unsigned DLL reported in a side-loading event on MN-WS-102.",
+        "first_reported": "2025-06-04T22:00:07.000Z",
+        "last_reported": "2025-06-04T22:00:37.000Z"
+      },
+      {
+        "attribution": "external-threat-actor (exercise label)",
+        "tactic": "TA0003",
+        "artifact": "C:\\ProgramData\\Northvale\\NVAppMonSvc.exe",
+        "type": "Windows service binary",
+        "details": "Binary path associated with service NVAppMonSvc on MN-APP01.",
+        "first_reported": "2025-06-06T11:59:42.000Z",
+        "last_reported": "2025-06-06T11:59:49.000Z"
+      },
+      {
+        "attribution": "external-threat-actor (exercise label)",
+        "tactic": "TA0006",
+        "artifact": "C:\\Users\\rajesh.kumar\\AppData\\Local\\Temp\\winsdkdiag.exe",
+        "type": "Process image",
+        "details": "Renamed dual-use tool associated with credential-dump activity on MN-WS-101; no credential contents are supplied.",
+        "first_reported": "2025-06-07T22:00:22.000Z",
+        "last_reported": "2025-06-07T22:01:30.000Z"
+      },
+      {
+        "attribution": "arjun.menon (account named in the exercise)",
+        "tactic": "TA0002",
+        "artifact": "\\\\MN-FS01\\share\\nvdial.dll",
+        "type": "Remote process-creation target",
+        "details": "DLL path referenced by the WMI process-creation indicator on MN-APP01. Confirm destination-side execution before expanding scope.",
+        "first_reported": "2025-06-09T20:00:18.000Z",
+        "last_reported": "2025-06-09T20:00:55.000Z"
+      },
+      {
+        "attribution": "external-threat-actor (exercise label)",
+        "tactic": "TA0008",
+        "artifact": "\\\\MN-APP01\\ADMIN$\\Temp\\nvdutil.exe",
+        "type": "Process image",
+        "details": "Tool reported staged through ADMIN$ and executed from a UNC path.",
+        "first_reported": "2025-06-10T06:00:01.000Z",
+        "last_reported": "2025-06-10T06:00:12.000Z"
+      },
+      {
+        "attribution": "external-threat-actor (exercise label)",
+        "tactic": "TA0003",
+        "artifact": "NV-HealthCheck",
+        "type": "Scheduled task",
+        "details": "Maintenance-named persistence task reported on app/file servers; inspect the action, trigger, and execution history.",
+        "first_reported": "2025-06-10T13:59:56.000Z",
+        "last_reported": "2025-06-13T00:00:17.000Z"
+      },
+      {
+        "attribution": "external-threat-actor (exercise label)",
+        "tactic": "TA0009",
+        "artifact": "C:\\Windows\\Temp\\q3close.7z",
+        "type": "Archive",
+        "details": "Split, password-protected archive path reported for Finance and BoardPapers data; exact contents and transfer volume are not established.",
+        "first_reported": "2025-06-11T03:59:44.000Z",
+        "last_reported": "2025-06-11T04:00:40.000Z"
+      }
+    ],
+    "cves": []
+  },
+  "signatures": [],
+  "intelligence_requirements": [
+    {
+      "intelligence_requirement": "TAC-1"
+    },
+    {
+      "intelligence_requirement": "TAC-3"
+    }
+  ],
+  "data_sources": {
+    "report_citations": [
+      {
+        "description": "GT-01 — datasets/01_CinderLink/GROUND_TRUTH.md; canonical exercise source, supplied separately.",
+        "hyperlink": ""
+      },
+      {
+        "description": "GT-02 — datasets/02_CinderLink/GROUND_TRUTH.md; canonical exercise source, supplied separately.",
+        "hyperlink": ""
+      },
+      {
+        "description": "GT-03 — datasets/03_CinderLink/GROUND_TRUTH.md; canonical exercise source, supplied separately.",
+        "hyperlink": ""
+      },
+      {
+        "description": "GT-04 — datasets/04_CinderLink/GROUND_TRUTH.md; canonical exercise source, supplied separately.",
+        "hyperlink": ""
+      },
+      {
+        "description": "GT-05 — datasets/05_CinderLink/GROUND_TRUTH.md; canonical exercise source, supplied separately.",
+        "hyperlink": ""
+      },
+      {
+        "description": "MITRE CTI Blueprints Campaign Report template and authoring tool.",
+        "hyperlink": "https://center-for-threat-informed-defense.github.io/cti-blueprints/"
+      },
+      {
+        "description": "MITRE ATT&CK knowledge base for technique names and identifiers.",
+        "hyperlink": "https://attack.mitre.org/"
+      }
+    ],
+    "internal_telemetry": [
+      {
+        "internal_telemetry": "Five phase-labelled synthetic datasets (01_CinderLink through 05_CinderLink), with UTC timelines and per-source visibility/status notes in the supplied GROUND_TRUTH.md files."
+      },
+      {
+        "internal_telemetry": "Additional Windows evidence is explicitly identified in the ground truth as synthetic training fixtures; those records are not newly collected host logs and do not represent executed payloads or transfers."
+      }
+    ]
+  },
+  "metadata": {
+    "threat_actors": [
+      {
+        "threat_actor_name": "external-threat-actor",
+        "threat_actor_aliases": "Scenario placeholder only; no real-world identity or group attribution is established."
+      }
+    ],
+    "victim_location": [],
+    "sectors": [
+      {
+        "sector": "NAICS 52"
+      }
+    ],
+    "infrastructure_used": [
+      {
+        "infrastructure": "Synthetic C2/redirector domains and addresses listed in iocs.network; not independently validated."
+      },
+      {
+        "infrastructure": "198.51.100.140:443 is a TEST-NET-2 documentation-range value, not live infrastructure."
+      }
+    ],
+    "threat_actor_motivation": [
+      {
+        "threat_actor_motivation": "Data Theft"
+      }
+    ]
+  },
+  "report_date": "2026-12-03T12:42:05.214Z",
+  "__document": {
+    "authoring_tool_version": "1.0.0",
+    "template_name": "Campaign Report",
+    "template_version": "0.1.0",
+    "template_identifier": "a2d30a3c-49b5-42e5-a4cb-649009fa4c9d"
+  }
+}

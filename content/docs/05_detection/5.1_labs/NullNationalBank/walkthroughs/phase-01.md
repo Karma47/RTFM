@@ -118,6 +118,8 @@ At **19:59:32 UTC on June 4**, `MN-APP01` runs the obfuscated `mshta.exe` comman
 index="*" dataset_phase=01_CinderLink "powershell.exe" "EncodedCommand"
 ```
 
+The `mshta.exe` command contains `javascript:eval(unescape('%61%74%6f%62'))`. Decode the URL-escaped string offline to identify the JavaScript function; do not execute the command.
+
 The PowerShell process is PID `14808`, with `-NoProfile -EncodedCommand`. Open the raw event and copy the encoded argument only. Decode it offline in CyberChef, in this order:
 
 1. Apply **From Base64** to the `-EncodedCommand` value.
@@ -125,6 +127,8 @@ The PowerShell process is PID `14808`, with `-NoProfile -EncodedCommand`. Open t
 3. In that text, extract the value assigned to `$r`. Reverse the characters in `$r`, then decode the resulting Base64 as **UTF-8**.
 
 The decoded second stage is an inert training marker written with `Write-Output`. Do not execute either layer. Use the decoded result to explain what the command would do, and correlate the two PIDs, parent-child relationship, account, and timestamps to establish the observed execution chain. Decoding explains the command's intent; it does not replace the endpoint evidence.
+
+At **20:10 UTC on June 4**, inspect the `SharpHound.exe` process event on `MN-WS-102`. Its `-zipfilename` argument identifies the BloodHound collection archive. Correlate it with the Sysmon 3 LDAP traffic to `MN-DC01`, directory-query records, and SMB/RPC session discovery before drawing conclusions about the collection activity.
 
 ## 9. Verify the DLL side-loading event
 

@@ -1,0 +1,793 @@
+{
+  "type": "bundle",
+  "id": "bundle--f799eca5-785d-4ad7-a1c6-d9d09e78acec",
+  "spec_version": "2.1",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--0a4a8c34-00e8-4592-a236-2ee37dedfe86",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Null National Bank (synthetic exercise entity)",
+      "identity_class": "organization",
+      "description": "Fictional victim organization in the Null National Bank training scenario; this identity does not represent a verified real-world entity."
+    },
+    {
+      "type": "campaign",
+      "spec_version": "2.1",
+      "id": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Operation CinderLink (synthetic training campaign)",
+      "description": "A fictional, synthetic five-phase exercise describing a supply-chain foothold, identity abuse, lateral movement, archive preparation, and a separate web-upload foothold. The placeholder actor label is not a real-world attribution. Reported archive egress does not establish exact transferred content or volume; additional Windows fixtures are non-operational training indicators.",
+      "first_seen": "2025-06-03T00:59:55.000Z",
+      "last_seen": "2025-06-13T00:00:17.000Z",
+      "objective": "Likely data theft based on reported archive preparation and egress, with residual access also described; exact impact remains undetermined."
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--20fb3854-0d37-4ff5-bded-61fc3677ae41",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Compromise Software Supply Chain",
+      "description": "Phase 1 ground truth describes trojanized update logic inserted into a third-party ERP plug-in build pipeline and a signed installer distributed to bank systems.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "initial-access"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1195.002",
+          "url": "https://attack.mitre.org/techniques/T1195/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--d04e7d94-8c28-4f31-91b9-913d0147235e",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Application Layer Protocol: Web Protocols",
+      "description": "The ground truth describes HTTPS beaconing that spoofed vendor-updater traffic.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.001",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--6d1abb7f-67da-4cee-b18f-62cefad9e1f0",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Application Layer Protocol: DNS",
+      "description": "A DNS TXT fallback query is described in phase 2.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.004",
+          "url": "https://attack.mitre.org/techniques/T1071/004/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--b3a54469-98dc-48f1-8958-fbc124178392",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "description": "PowerShell process activity is present in the phase 1 execution chain and phase 4 archive-preparation event.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.001",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8fdb1b8a-b05b-449b-963f-68d559613655",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Hijack Execution Flow: DLL Side-Loading",
+      "description": "The phase 1 ground truth reports unsigned NVUtils.dll side-loaded alongside a signed vendor binary.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1574.002",
+          "url": "https://attack.mitre.org/techniques/T1574/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--71403ba0-656b-4865-afa1-1212259f1a2b",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Create or Modify System Process: Windows Service",
+      "description": "Service NVAppMonSvc and its binary path are reported on MN-APP01.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1543.003",
+          "url": "https://attack.mitre.org/techniques/T1543/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--d9742fb4-3ac7-4083-932c-86db02014043",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Account Discovery: Domain Account",
+      "description": "Domain group, LDAP, and service-account enumeration are described in the phase 2 ground truth.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "discovery"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1087.002",
+          "url": "https://attack.mitre.org/techniques/T1087/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--c8f82899-ede0-4fca-a83d-4405b584c05d",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Network Share Discovery",
+      "description": "SMB share enumeration is reported against MN-FS01.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "discovery"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1135",
+          "url": "https://attack.mitre.org/techniques/T1135/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8204dcd2-4ded-447e-8afc-8bf89e2b860e",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Brute Force: Password Spraying",
+      "description": "A low-rate VPN password spray is reported across nine accounts, with one stated success on attempt 42.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1110.003",
+          "url": "https://attack.mitre.org/techniques/T1110/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--39bd4daf-c78c-42df-825f-3251dc437ac5",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Multi-Factor Authentication Request Generation",
+      "description": "The phase 3 ground truth reports an MFA push storm against rajesh.kumar, followed by one approval.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1621",
+          "url": "https://attack.mitre.org/techniques/T1621/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a8397943-125c-4810-8634-f41be1172c8f",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "OS Credential Dumping: LSASS Memory",
+      "description": "Credential-dump activity is associated with winsdkdiag.exe on MN-WS-101; no credential contents are included.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1003.001",
+          "url": "https://attack.mitre.org/techniques/T1003/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--663224c8-c00d-468d-b9b8-995ff241e2c6",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Steal or Forge Kerberos Tickets: Kerberoasting",
+      "description": "RC4 service-ticket requests for service accounts are described; the synthetic ticket fixture contains no ticket material and no cracking is reported.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1558.003",
+          "url": "https://attack.mitre.org/techniques/T1558/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--3dccf7e4-fa2f-4427-91a7-c110d214ab00",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "OS Credential Dumping: DCSync",
+      "description": "Directory-replication rights activity is described. The supplied evidence does not include replicated secret contents.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "credential-access"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1003.006",
+          "url": "https://attack.mitre.org/techniques/T1003/006/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--df3e3332-085a-49ad-a1a6-0607ca13ca71",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Account Manipulation",
+      "description": "A caller impersonating vikram.patel is reported to have obtained a password and MFA reset through the helpdesk.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1098",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--ac6280a0-02cf-4024-b214-a319064f7c55",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Windows Management Instrumentation",
+      "description": "The phase 3 ground truth describes a WMI/WinRM remote process-creation chain from the workstation to MN-APP01 and peers.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1047",
+          "url": "https://attack.mitre.org/techniques/T1047/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--68d609d4-088f-4702-b621-8bf827f61ec1",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Remote Services: SMB/Windows Admin Shares",
+      "description": "Tooling is reported staged through the Windows ADMIN$ share.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "lateral-movement"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1021.002",
+          "url": "https://attack.mitre.org/techniques/T1021/002/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--cc46207d-7371-48ab-ad91-91f051de47b4",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Use Alternate Authentication Material: Pass the Ticket",
+      "description": "Synthetic Security fixtures correlate an eight-minute pass-the-ticket sequence that includes MN-SIEM01; ticket contents are omitted.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "lateral-movement"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1550.003",
+          "url": "https://attack.mitre.org/techniques/T1550/003/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--83b72dcc-e26c-4299-a0cb-83eca30b636c",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "description": "Scheduled task NV-HealthCheck is reported on app/file servers; the task action and execution history require validation.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1053.005",
+          "url": "https://attack.mitre.org/techniques/T1053/005/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a565a22e-344f-4d30-b1ca-57dfc8577126",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Archive Collected Data: Archive via Utility",
+      "description": "Ground truth describes split, password-protected archive preparation from Finance and BoardPapers.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "collection"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1560.001",
+          "url": "https://attack.mitre.org/techniques/T1560/001/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--847550c7-17fe-4b3f-8c30-4a0042ddb754",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Exfiltration Over C2 Channel",
+      "description": "Ground truth describes low-and-slow archive egress over roughly 12 hours; exact bytes and contents are not established.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "exfiltration"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1041",
+          "url": "https://attack.mitre.org/techniques/T1041/"
+        }
+      ]
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--4bf2412e-dd0d-41a0-a433-d358811ca5ca",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Server Software Component: Web Shell",
+      "description": "A separate web-upload foothold is reported on MN-WEB01; the supplied ground truth does not give its URI.",
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        }
+      ],
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1505.003",
+          "url": "https://attack.mitre.org/techniques/T1505/003/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--98f46036-ad1b-4509-9f50-80deadf20d94",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--20fb3854-0d37-4ff5-bded-61fc3677ae41",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e8775b37-488c-4e07-be0e-67a2475c856f",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--d04e7d94-8c28-4f31-91b9-913d0147235e",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1941d0eb-037b-4dbc-ad97-e55e7d4327e1",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--6d1abb7f-67da-4cee-b18f-62cefad9e1f0",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0dc3102a-3aea-4531-8b43-aad24f4f4318",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--b3a54469-98dc-48f1-8958-fbc124178392",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--efa9eaa2-bc76-4a22-9a0c-aa5b5a468dd4",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--8fdb1b8a-b05b-449b-963f-68d559613655",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6bc65752-c938-446c-8911-227046b2480e",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--71403ba0-656b-4865-afa1-1212259f1a2b",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fe822af7-3572-49e1-8b95-e5bbffae13b7",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--d9742fb4-3ac7-4083-932c-86db02014043",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--802d0c57-b3f8-45f8-94a4-de3e8b1a35c2",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--c8f82899-ede0-4fca-a83d-4405b584c05d",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--137de262-868e-4487-a652-4d6d67935162",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--8204dcd2-4ded-447e-8afc-8bf89e2b860e",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cf49446e-c0a5-4625-a3b0-3464b3c097c9",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--39bd4daf-c78c-42df-825f-3251dc437ac5",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--970a5c94-be86-4531-a4c4-7105611b6a92",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--a8397943-125c-4810-8634-f41be1172c8f",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6a7f99ba-2f47-4bea-9527-b7de19811a2e",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--663224c8-c00d-468d-b9b8-995ff241e2c6",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d2b132cf-4fdb-4c45-a2bb-2463c415350b",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--3dccf7e4-fa2f-4427-91a7-c110d214ab00",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--395f94f0-f645-47fb-bbb7-c343ca325509",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--df3e3332-085a-49ad-a1a6-0607ca13ca71",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cb10b82a-8285-4c4c-b1f1-f1d23fa802ee",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--ac6280a0-02cf-4024-b214-a319064f7c55",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5b7f355f-7f9a-4f66-8fc9-3c91be049f49",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--68d609d4-088f-4702-b621-8bf827f61ec1",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d62b535a-c348-485e-aa8c-356b418e9edc",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--cc46207d-7371-48ab-ad91-91f051de47b4",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a7c09370-21b9-48a0-b58d-a4cebe05efb3",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--83b72dcc-e26c-4299-a0cb-83eca30b636c",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0f5a2fb0-b409-47cc-a053-e093801ead3a",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--a565a22e-344f-4d30-b1ca-57dfc8577126",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--da3606f7-6fee-4012-acfc-db328d33f2f5",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--847550c7-17fe-4b3f-8c30-4a0042ddb754",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f8812d81-454e-4460-98b2-ed6aa150682d",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "attack-pattern--4bf2412e-dd0d-41a0-a433-d358811ca5ca",
+      "description": "Technique is included in the synthetic campaign report; this relationship represents reported scenario behavior, not independent validation."
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5be8b261-c483-40b9-98fe-2f8de0709eb2",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "relationship_type": "targets",
+      "source_ref": "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+      "target_ref": "identity--0a4a8c34-00e8-4592-a236-2ee37dedfe86",
+      "description": "The synthetic campaign scenario targets the fictional Null National Bank exercise environment."
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--c976981f-a4f4-4d1c-8bf1-7889fbf074c5",
+      "created": "2026-12-03T13:26:32.229Z",
+      "modified": "2026-12-03T13:26:32.229Z",
+      "name": "Operation CinderLink Campaign Report (STIX 2.1)",
+      "description": "STIX 2.1 representation of the synthetic Null National Bank exercise. No real-world actor attribution is established. The 198.51.100.0/24 value is documentation space; synthetic Windows fixtures are not newly collected host logs. Ticket contents, exact archive-transfer bytes and production impact are not established.",
+      "published": "2026-12-03T13:26:32.229Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "identity--0a4a8c34-00e8-4592-a236-2ee37dedfe86",
+        "campaign--93d95b30-e354-46c0-9fba-5198c46755df",
+        "attack-pattern--20fb3854-0d37-4ff5-bded-61fc3677ae41",
+        "attack-pattern--d04e7d94-8c28-4f31-91b9-913d0147235e",
+        "attack-pattern--6d1abb7f-67da-4cee-b18f-62cefad9e1f0",
+        "attack-pattern--b3a54469-98dc-48f1-8958-fbc124178392",
+        "attack-pattern--8fdb1b8a-b05b-449b-963f-68d559613655",
+        "attack-pattern--71403ba0-656b-4865-afa1-1212259f1a2b",
+        "attack-pattern--d9742fb4-3ac7-4083-932c-86db02014043",
+        "attack-pattern--c8f82899-ede0-4fca-a83d-4405b584c05d",
+        "attack-pattern--8204dcd2-4ded-447e-8afc-8bf89e2b860e",
+        "attack-pattern--39bd4daf-c78c-42df-825f-3251dc437ac5",
+        "attack-pattern--a8397943-125c-4810-8634-f41be1172c8f",
+        "attack-pattern--663224c8-c00d-468d-b9b8-995ff241e2c6",
+        "attack-pattern--3dccf7e4-fa2f-4427-91a7-c110d214ab00",
+        "attack-pattern--df3e3332-085a-49ad-a1a6-0607ca13ca71",
+        "attack-pattern--ac6280a0-02cf-4024-b214-a319064f7c55",
+        "attack-pattern--68d609d4-088f-4702-b621-8bf827f61ec1",
+        "attack-pattern--cc46207d-7371-48ab-ad91-91f051de47b4",
+        "attack-pattern--83b72dcc-e26c-4299-a0cb-83eca30b636c",
+        "attack-pattern--a565a22e-344f-4d30-b1ca-57dfc8577126",
+        "attack-pattern--847550c7-17fe-4b3f-8c30-4a0042ddb754",
+        "attack-pattern--4bf2412e-dd0d-41a0-a433-d358811ca5ca",
+        "relationship--98f46036-ad1b-4509-9f50-80deadf20d94",
+        "relationship--e8775b37-488c-4e07-be0e-67a2475c856f",
+        "relationship--1941d0eb-037b-4dbc-ad97-e55e7d4327e1",
+        "relationship--0dc3102a-3aea-4531-8b43-aad24f4f4318",
+        "relationship--efa9eaa2-bc76-4a22-9a0c-aa5b5a468dd4",
+        "relationship--6bc65752-c938-446c-8911-227046b2480e",
+        "relationship--fe822af7-3572-49e1-8b95-e5bbffae13b7",
+        "relationship--802d0c57-b3f8-45f8-94a4-de3e8b1a35c2",
+        "relationship--137de262-868e-4487-a652-4d6d67935162",
+        "relationship--cf49446e-c0a5-4625-a3b0-3464b3c097c9",
+        "relationship--970a5c94-be86-4531-a4c4-7105611b6a92",
+        "relationship--6a7f99ba-2f47-4bea-9527-b7de19811a2e",
+        "relationship--d2b132cf-4fdb-4c45-a2bb-2463c415350b",
+        "relationship--395f94f0-f645-47fb-bbb7-c343ca325509",
+        "relationship--cb10b82a-8285-4c4c-b1f1-f1d23fa802ee",
+        "relationship--5b7f355f-7f9a-4f66-8fc9-3c91be049f49",
+        "relationship--d62b535a-c348-485e-aa8c-356b418e9edc",
+        "relationship--a7c09370-21b9-48a0-b58d-a4cebe05efb3",
+        "relationship--0f5a2fb0-b409-47cc-a053-e093801ead3a",
+        "relationship--da3606f7-6fee-4012-acfc-db328d33f2f5",
+        "relationship--f8812d81-454e-4460-98b2-ed6aa150682d",
+        "relationship--5be8b261-c483-40b9-98fe-2f8de0709eb2"
+      ]
+    }
+  ]
+}

@@ -563,8 +563,8 @@
     margin: 0.35em 0;
 }
 
-.nn-static-content a,
-.nn-walkthrough-content a {
+.nn-static-content a:not(.nn-button),
+.nn-walkthrough-content a:not(.nn-button) {
     color: var(--nn-accent);
     text-underline-offset: 3px;
 }
