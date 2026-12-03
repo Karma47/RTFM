@@ -29,7 +29,7 @@
 	<meta itemprop="description" content="Null Chennai, Splunk Threat Hunting Labs">
 	<meta itemprop="datePublished" content="2026-11-24T00:00:00+00:00">
 	<meta itemprop="dateModified" content="2026-11-24T00:00:00+00:00">
-	<meta itemprop="wordCount" content="805">
+	<meta itemprop="wordCount" content="857">
 	<meta itemprop="keywords" content="Prasanna V Balaji">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Threat Hunting Challenge">
@@ -2320,6 +2320,28 @@ browser.</p>
 <li>
 <p>Download the preconfigured Ubuntu Server VM: <a
     href="https://1drv.ms/f/c/ad49435dc320c95e/IgDcAcSWIGPuSqkwuxfQQlWTAUG_W3Wwnvf37-Qy8TvJ__Y?e=9lDNUh"target="_blank" rel="noopener">NullTH</a>.</p>
+</li>
+<li>
+<p>Before importing the VM, verify the SHA-256 hashes of both downloaded files. The calculated hashes must match these values:</p>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th>SHA-256</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>NullTH_VM.ovf</code></td>
+					<td><code>9b93dca657c6bc7fafdf9407928e451cce3059b8897ad8603f94f1e5220e73bc</code></td>
+			</tr>
+			<tr>
+					<td><code>NullTH_VM-disk1.vmdk</code></td>
+					<td><code>dac560e189dd7f576c0fd4d075e73b0debc14a251d3af1cec629a2b8fee6bbca</code></td>
+			</tr>
+	</tbody>
+</table>
+<p>Use <code>sha256sum</code> on Linux, <code>shasum -a 256</code> on macOS, or <code>Get-FileHash &lt;filename&gt; -Algorithm SHA256</code> in PowerShell. Do not import the VM if either hash does not match.</p>
 </li>
 <li>
 <p>Import the VM into VirtualBox or VMware and start it. Make sure its network adapter is enabled.</p>

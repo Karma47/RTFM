@@ -116,23 +116,31 @@ browser.
 ## Set up the lab VM
 
 1. Download the preconfigured Ubuntu Server VM: [NullTH](https://1drv.ms/f/c/ad49435dc320c95e/IgDcAcSWIGPuSqkwuxfQQlWTAUG_W3Wwnvf37-Qy8TvJ__Y?e=9lDNUh).
-2. Import the VM into VirtualBox or VMware and start it. Make sure its network adapter is enabled.
-3. Sign in at the VM console. The Ubuntu Server VM has no graphical desktop, so use the host machine to access Splunk in a browser. The password will be provided during the event.
+2. Before importing the VM, verify the SHA-256 hashes of both downloaded files. The calculated hashes must match these values:
+
+   | File | SHA-256 |
+   | --- | --- |
+   | `NullTH_VM.ovf` | `9b93dca657c6bc7fafdf9407928e451cce3059b8897ad8603f94f1e5220e73bc` |
+   | `NullTH_VM-disk1.vmdk` | `dac560e189dd7f576c0fd4d075e73b0debc14a251d3af1cec629a2b8fee6bbca` |
+
+   Use `sha256sum` on Linux, `shasum -a 256` on macOS, or `Get-FileHash <filename> -Algorithm SHA256` in PowerShell. Do not import the VM if either hash does not match.
+3. Import the VM into VirtualBox or VMware and start it. Make sure its network adapter is enabled.
+4. Sign in at the VM console. The Ubuntu Server VM has no graphical desktop, so use the host machine to access Splunk in a browser. The password will be provided during the event.
 
    | Username | Password |
    | --- | --- |
    | `hunter` | Provided during the event |
 
-4. Confirm the VM has started and note its IP address. Open a terminal in the VM and run:
+5. Confirm the VM has started and note its IP address. Open a terminal in the VM and run:
 
    ```bash
    hostname -I
    ```
 
-5. Verify Splunk is reachable:
+6. Verify Splunk is reachable:
    - Configure the VM network so the host machine can reach it.
    - On the host machine, open `http://<VM-IP>:8000` in a browser, replacing `<VM-IP>` with the address from the previous step.
-6. Sign in to Splunk:
+7. Sign in to Splunk:
 
    | Username | Password |
    | --- | --- |
