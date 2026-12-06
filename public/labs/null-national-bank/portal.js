@@ -346,6 +346,7 @@ async function initializePortal(root, challengeNumber) {
 
     const previousProgressKey = "nn_task_completion_v4";
     const progressKey = "nn_task_completion_v5";
+    const completionDismissedKey = "nn_cinderlink_completion_dismissed_v1";
     const hasPreviousProgress =
         localStorage.getItem(progressKey) === null &&
         localStorage.getItem(previousProgressKey) !== null;
@@ -393,7 +394,16 @@ async function initializePortal(root, challengeNumber) {
     let threatIntelLoading = false;
     let threatIntelMarkup = "";
     let threatIntelError = "";
-    let activeTab = "threat-intel";
+    let activeTab =
+        challengeNumber === challenges.length &&
+        challengeIsComplete(challengeNumber) &&
+        localStorage.getItem(completionDismissedKey) !== "true"
+            ? "challenge"
+            : "threat-intel";
+    const labUrl = "https://docs.blankdash.com/docs/05_detection/5.1_labs/nullnationalbank/";
+    const shareCaption =
+        "I just completed all five phases of the Null National Bank threat-hunting labs and decoded Operation CinderLink! I practiced detecting and analyzing complex cyber threats. Think you can do it? I dare you to take on the challenge.";
+    const shareMessage = `${shareCaption} ${labUrl}`;
 
     async function loadThreatIntel() {
         threatIntelLoading = true;
@@ -438,6 +448,10 @@ async function initializePortal(root, challengeNumber) {
         const completedTasks = completedTasksFor(challengeNumber);
         const completedTaskSet = new Set(completedTasks);
         const challengeComplete = completedTasks.length === challenge.tasks.length;
+        const showCompletionCelebration =
+            challengeNumber === challenges.length &&
+            challengeComplete &&
+            localStorage.getItem(completionDismissedKey) !== "true";
 
         const challengeContent = !previousChallengesComplete
             ? `
@@ -513,6 +527,39 @@ async function initializePortal(root, challengeNumber) {
                             : ""
                     }
                 `;
+        const completionCelebration = showCompletionCelebration
+            ? `
+                <dialog class="nn-celebration-dialog" id="nn-completion-dialog" aria-labelledby="nn-completion-title">
+                    <div class="nn-celebration-card">
+                        <button class="nn-celebration-close" type="button" data-dismiss-celebration aria-label="Close congratulations">×</button>
+                        <div class="nn-celebration-emblem" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" focusable="false">
+                                <path d="M16 8h16v9c0 8-3 13-8 15-5-2-8-7-8-15V8Zm0 4H8v5c0 5 3 8 9 9m15-14h8v5c0 5-3 8-9 9M24 32v7m-8 2h16m-14-2h12" />
+                            </svg>
+                        </div>
+                        <p class="nn-celebration-eyebrow">MISSION COMPLETE · ALL FIVE PHASES</p>
+                        <h2 id="nn-completion-title">Congratulations, threat hunter!</h2>
+                        <p class="nn-celebration-lead">You decoded Operation CinderLink.</p>
+                        <p>You’ve mastered techniques to detect and analyze complex cyber threats, showing a deep understanding of advanced threat hunting.</p>
+                        <div class="nn-celebration-share">
+                            <p>Share your success and dare your friends to take on the labs.</p>
+                            <div class="nn-share-actions">
+                                <a class="nn-share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(labUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                                <a class="nn-share-link" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareCaption)}&url=${encodeURIComponent(labUrl)}" target="_blank" rel="noopener noreferrer">X</a>
+                                <a class="nn-share-link" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(labUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>
+                                <a class="nn-share-link" href="https://wa.me/?text=${encodeURIComponent(shareMessage)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                                <a class="nn-share-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                            </div>
+                            <button class="nn-copy-caption" type="button" data-native-share>Share using your device</button>
+                            <button class="nn-copy-caption" type="button" data-copy-caption>Copy caption for Instagram or other socials</button>
+                            <p class="nn-share-preview" data-share-preview></p>
+                            <p class="nn-share-status" data-share-status aria-live="polite"></p>
+                        </div>
+                        <button class="nn-button nn-celebration-done" type="button" data-dismiss-celebration>Back to the lab</button>
+                    </div>
+                </dialog>
+            `
+            : "";
 
         const walkthroughContent = !walkthroughAccepted
             ? `
@@ -582,7 +629,61 @@ async function initializePortal(root, challengeNumber) {
                     }
                 </section>
             </div>
+            ${completionCelebration}
         `;
+
+        const celebrationDialog = root.querySelector("#nn-completion-dialog");
+        if (celebrationDialog) {
+            celebrationDialog.querySelector("[data-share-preview]").textContent = shareMessage;
+            celebrationDialog.addEventListener("close", () => {
+                localStorage.setItem(completionDismissedKey, "true");
+            });
+            celebrationDialog.querySelectorAll("[data-dismiss-celebration]").forEach((button) => {
+                button.addEventListener("click", () => celebrationDialog.close());
+            });
+            celebrationDialog.querySelector("[data-native-share]")?.addEventListener("click", async () => {
+                const status = celebrationDialog.querySelector("[data-share-status]");
+                if (typeof navigator.share !== "function") {
+                    status.textContent = "Device sharing isn't available here. Choose a social platform or copy the caption instead.";
+                    return;
+                }
+
+                try {
+                    await navigator.share({
+                        title: "I completed the Null National Bank labs!",
+                        text: shareCaption,
+                        url: labUrl
+                    });
+                    status.textContent = "Thanks for sharing your achievement!";
+                } catch (error) {
+                    if (error.name === "AbortError") {
+                        status.textContent = "Sharing cancelled.";
+                    } else {
+                        console.error("Could not share the completion achievement.", error);
+                        status.textContent = "Could not open device sharing. Choose a social platform or copy the caption instead.";
+                    }
+                }
+            });
+            celebrationDialog.querySelector("[data-copy-caption]")?.addEventListener("click", async () => {
+                const status = celebrationDialog.querySelector("[data-share-status]");
+                try {
+                    await navigator.clipboard.writeText(shareMessage);
+                    status.textContent = "Caption and lab link copied. Paste them into your post!";
+                } catch (error) {
+                    console.error("Could not copy the completion caption.", error);
+                    status.textContent = "Could not copy automatically. Select and copy the caption shown above.";
+                }
+            });
+            celebrationDialog.addEventListener("click", (event) => {
+                if (event.target === celebrationDialog) {
+                    celebrationDialog.close();
+                }
+            });
+            if (!celebrationDialog.open) {
+                celebrationDialog.showModal();
+                celebrationDialog.querySelector("[data-dismiss-celebration]").focus();
+            }
+        }
 
         root.querySelectorAll("[data-portal-tab]").forEach((tab) => {
             tab.addEventListener("click", () => {

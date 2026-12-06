@@ -105,7 +105,8 @@ The SOC is expected to begin proactive threat hunting without waiting for the in
 
 Each challenge contains 10 tasks. Submit all 10 flags to complete a challenge
 and reveal the next challenge password. Progress is stored in the participant's
-browser.
+browser. Complete all five challenges to unlock a completion celebration and
+share your Operation CinderLink achievement.
 
 [Start Challenge 01: Initial Access](/docs/05_detection/5.1_labs/nullnationalbank/challenge-01/)
 

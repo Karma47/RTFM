@@ -634,6 +634,190 @@
     box-shadow: 0 8px 20px rgb(15 23 42 / 8%);
 }
 
+.nn-celebration-dialog {
+    box-sizing: border-box;
+    width: min(620px, calc(100% - 28px));
+    max-width: 620px;
+    max-height: min(90vh, 780px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid #bfdbfe;
+    border-radius: 24px;
+    background: #ffffff;
+    color: #17233b;
+    box-shadow: 0 28px 90px rgb(15 23 42 / 35%);
+    animation: nn-celebrate 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.nn-celebration-dialog::backdrop {
+    background: rgb(7 15 30 / 76%);
+    backdrop-filter: blur(5px);
+}
+
+.nn-celebration-card {
+    position: relative;
+    padding: clamp(26px, 6vw, 48px);
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0, rgb(96 165 250 / 20%), transparent 48%),
+        linear-gradient(180deg, #f8fbff 0%, #ffffff 52%);
+}
+
+.nn-celebration-close {
+    position: absolute;
+    top: 14px;
+    right: 15px;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid #dbe5f1;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #475569;
+    cursor: pointer;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.nn-celebration-close:hover {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.nn-celebration-emblem {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    place-items: center;
+    border: 1px solid #bfdbfe;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #dbeafe, #eff6ff);
+    box-shadow: 0 10px 24px rgb(37 99 235 / 14%);
+}
+
+.nn-celebration-emblem svg {
+    width: 44px;
+    height: 44px;
+    fill: none;
+    stroke: #1d4ed8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.4;
+}
+
+.nn-celebration-eyebrow {
+    margin: 0 0 10px;
+    color: #1d4ed8;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.nn-celebration-card h2 {
+    margin: 0;
+    color: #17233b;
+    font-size: clamp(1.65rem, 5vw, 2.15rem);
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.nn-celebration-card > p:not(.nn-celebration-eyebrow) {
+    max-width: 470px;
+    margin: 13px auto;
+    color: #475569;
+    line-height: 1.65;
+}
+
+.nn-celebration-card .nn-celebration-lead {
+    color: #1d4ed8;
+    font-size: 1.13rem;
+    font-weight: 750;
+}
+
+.nn-celebration-share {
+    margin: 24px 0 20px;
+    padding: 20px;
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    background: rgb(239 246 255 / 75%);
+}
+
+.nn-celebration-share > p:first-child {
+    margin: 0 0 14px;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.nn-share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.nn-share-link,
+.nn-copy-caption {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1d4ed8;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease,
+        transform 150ms ease;
+}
+
+.nn-share-link:hover,
+.nn-copy-caption:hover {
+    transform: translateY(-1px);
+    border-color: #60a5fa;
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.nn-copy-caption {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.nn-share-preview {
+    max-height: 100px;
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    overflow-y: auto;
+    border: 1px solid #dbe5f1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.nn-share-status {
+    min-height: 1.4em;
+    margin: 8px 0 0;
+    color: #166534;
+    font-size: 0.84rem;
+}
+
+.nn-celebration-card .nn-celebration-done {
+    min-width: 170px;
+}
+
 .dark #nn-bank-portal,
 .dark #nn-bank-warmup {
     --nn-ink: #e5edf8;
@@ -651,6 +835,79 @@
 .dark .nn-panel {
     background: #0b1220;
     box-shadow: 0 14px 36px rgb(0 0 0 / 24%);
+}
+
+.dark .nn-celebration-dialog {
+    border-color: #314056;
+    background: #0b1220;
+    color: #e5edf8;
+}
+
+.dark .nn-celebration-card {
+    background:
+        radial-gradient(ellipse at 50% 0, rgb(37 99 235 / 22%), transparent 48%),
+        linear-gradient(180deg, #111c2f 0%, #0b1220 58%);
+}
+
+.dark .nn-celebration-close {
+    border-color: #475569;
+    background: #152238;
+    color: #cbd5e1;
+}
+
+.dark .nn-celebration-emblem {
+    border-color: #1e3a8a;
+    background: linear-gradient(145deg, #172e50, #152238);
+}
+
+.dark .nn-celebration-emblem svg {
+    stroke: #93c5fd;
+}
+
+.dark .nn-celebration-card h2 {
+    color: #e5edf8;
+}
+
+.dark .nn-celebration-card > p:not(.nn-celebration-eyebrow) {
+    color: #cbd5e1;
+}
+
+.dark .nn-celebration-card .nn-celebration-lead,
+.dark .nn-celebration-eyebrow {
+    color: #93c5fd;
+}
+
+.dark .nn-celebration-share {
+    border-color: #1e3a8a;
+    background: rgb(23 46 80 / 62%);
+}
+
+.dark .nn-celebration-share > p:first-child {
+    color: #e5edf8;
+}
+
+.dark .nn-share-link,
+.dark .nn-copy-caption {
+    border-color: #334e73;
+    background: #111c2f;
+    color: #bfdbfe;
+}
+
+.dark .nn-share-link:hover,
+.dark .nn-copy-caption:hover {
+    border-color: #60a5fa;
+    background: #172e50;
+    color: #ffffff;
+}
+
+.dark .nn-share-preview {
+    border-color: #334e73;
+    background: #0f172a;
+    color: #cbd5e1;
+}
+
+.dark .nn-share-status {
+    color: #86efac;
 }
 
 .dark .nn-brief,
@@ -734,6 +991,18 @@
     }
 }
 
+@keyframes nn-celebrate {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 @media (max-width: 700px) {
     .nn-task-list {
         grid-template-columns: minmax(0, 1fr);
@@ -754,6 +1023,15 @@
         word-break: keep-all;
         overflow-wrap: normal;
     }
+
+    .nn-celebration-dialog {
+        max-height: 92vh;
+        border-radius: 18px;
+    }
+
+    .nn-celebration-share {
+        padding: 15px;
+    }
 }
 
 @media (min-width: 1500px) {
@@ -770,7 +1048,13 @@
     .nn-task,
     .nn-panel .nn-tab,
     .nn-panel button,
-    .nn-button {
+    .nn-button,
+    .nn-share-link,
+    .nn-copy-caption {
         transition: none;
+    }
+
+    .nn-celebration-dialog {
+        animation: none;
     }
 }
