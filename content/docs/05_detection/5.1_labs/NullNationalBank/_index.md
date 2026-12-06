@@ -125,11 +125,11 @@ browser.
 
    Use `sha256sum` on Linux, `shasum -a 256` on macOS, or `Get-FileHash <filename> -Algorithm SHA256` in PowerShell. Do not import the VM if either hash does not match.
 3. Import the VM into VirtualBox or VMware and start it. Make sure its network adapter is enabled.
-4. Sign in at the VM console. The Ubuntu Server VM has no graphical desktop, so use the host machine to access Splunk in a browser. The password will be provided during the event.
+4. Sign in at the VM console. The Ubuntu Server VM has no graphical desktop, so use the host machine to access Splunk in a browser.
 
    | Username | Password |
    | --- | --- |
-   | `hunter` | Provided during the event |
+   | `hunter` | `hunter` |
 
 5. Confirm the VM has started and note its IP address. Open a terminal in the VM and run:
 
@@ -144,7 +144,7 @@ browser.
 
    | Username | Password |
    | --- | --- |
-   | `hunter` | Provided during the event |
+   | `hunter` | `hunter123` |
 
 If Splunk Web does not load, check that the VM is running and that its network adapter is connected and configured to allow host access.
 

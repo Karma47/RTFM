@@ -222,11 +222,11 @@ description: "Portfolio and personal site"
   </div>
 
   <!-- OSDA -->
-  <div class="cert-item cert-item--in-progress">
+  <a class="cert-item" href="https://credentials.offsec.com/f38e7568-776b-492d-a8d3-ffc7609b7166#acc.p2QF6bRw" target="_blank" rel="noopener noreferrer">
     <img src="/images/certs/OSDA.svg" alt="">
     <div class="cert-name">OSDA</div>
-    <span class="cert-status">In progress</span>
-  </div>
+    <span class="cert-status">Completed</span>
+  </a>
 
   <!-- CISSP -->
   <div class="cert-item cert-item--in-progress">
@@ -390,6 +390,12 @@ description: "Portfolio and personal site"
     Cybersecurity knowledge platform covering threat hunting, offensive security, and methodologies.<br/>
     <span class="highlight">Built with Hugo • Structured for real-world use</span>
   </div>
+
+  <a class="card" href="/docs/05_detection/5.1_labs/" style="display:block;text-decoration:none;">
+    <strong>Threat Hunting Labs</strong><br/>
+    Hands-on, scenario-based investigations using Splunk and simulated enterprise telemetry.<br/>
+    <span class="highlight">Explore the labs →</span>
+  </a>
 
   <div class="card">
     <strong>Project Mayai</strong><br/>

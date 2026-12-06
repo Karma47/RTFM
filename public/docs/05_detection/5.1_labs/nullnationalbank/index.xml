@@ -128,7 +128,7 @@
         
         &lt;div id=&#34;nn-bank-portal&#34; data-report-page=&#34;true&#34;&gt;&lt;/div&gt;
 &lt;noscript&gt;This threat report requires JavaScript to be enabled.&lt;/noscript&gt;
-&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/labs/null-national-bank/portal.css&#34;&gt;
+&lt;link rel=&#34;stylesheet&#34; href=&#34;http://localhost:1313/labs/null-national-bank/portal.css?v=20261203&#34;&gt;
 &lt;script src=&#34;http://localhost:1313/labs/null-national-bank/portal.js&#34; defer&gt;&lt;/script&gt;
 
       </description>
