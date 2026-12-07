@@ -1,13 +1,13 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>RTFM – Detection</title>
-    <link>http://localhost:1313/docs/05_detection/</link>
+    <link>http://localhost:44617/docs/05_detection/</link>
     <description>Recent content in Detection on RTFM</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
     <lastBuildDate>Tue, 24 Nov 2026 00:00:00 +0000</lastBuildDate>
     
-	  <atom:link href="http://localhost:1313/docs/05_detection/index.xml" rel="self" type="application/rss+xml" />
+	  <atom:link href="http://localhost:44617/docs/05_detection/index.xml" rel="self" type="application/rss+xml" />
     
     
       
@@ -17,10 +17,10 @@
     
     <item>
       <title>Detection Labs</title>
-      <link>http://localhost:1313/docs/05_detection/5.1_labs/</link>
+      <link>http://localhost:44617/docs/05_detection/5.1_labs/</link>
       <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:1313/docs/05_detection/5.1_labs/</guid>
+      <guid>http://localhost:44617/docs/05_detection/5.1_labs/</guid>
       <description>
         
         
@@ -102,7 +102,7 @@
 &lt;li&gt;Centralised Splunk SIEM&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;a
-    href=&#34;challenge-01/&#34;&gt;Start Exercise&lt;/a&gt;&lt;/p&gt;
+    href=&#34;nullnationalbank/&#34;&gt;Start Exercise&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;Each challenge contains 10 tasks. Share the initial password with participants
 when the exercise begins. The next challenge password appears after all 10
 flags are validated. Progress is stored in the participant&amp;rsquo;s browser.&lt;/p&gt;

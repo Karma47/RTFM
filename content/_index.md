@@ -73,7 +73,7 @@ description: "Portfolio and personal site"
   <!-- CTA Buttons INSIDE hero -->
   <div class="links">
     <a href="/docs/01_methodology/threat-hunting/01-threat-hunting-essentials/">📘 Notes</a>
-    <a href="/docs/02_platforms/lab_tracker.html">🧪 Labs</a>
+    <a href="/docs/05_detection/5.1_labs/nullnationalbank/">🧪 Labs</a>
     <a href="https://github.com/Karma47" target="_blank">💻 GitHub</a>
     <a href="/about/resume.html" target="_blank" rel="noopener">📄 Resume</a>
   </div>
@@ -144,6 +144,13 @@ description: "Portfolio and personal site"
 
 <div class="cert-grid">
   <!-- OffSec -->
+  <!-- OSDA -->
+  <a class="cert-item" href="https://credentials.offsec.com/f38e7568-776b-492d-a8d3-ffc7609b7166#acc.p2QF6bRw" target="_blank" rel="noopener noreferrer">
+    <img src="/images/certs/OSDA.svg" alt="">
+    <div class="cert-name">OSDA</div>
+    <span class="cert-status">Completed</span>
+  </a>
+
   <a class="cert-item" href="https://credentials.offsec.com/e59cdbab-42ee-4552-b394-2cbe95518344#acc.EQlex6Pt" target="_blank">
     <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/176645659" alt="">
     <div class="cert-name">OSIR</div>
@@ -220,13 +227,6 @@ description: "Portfolio and personal site"
     <div class="cert-name">OSCP+</div>
     <span class="cert-status">In progress</span>
   </div>
-
-  <!-- OSDA -->
-  <a class="cert-item" href="https://credentials.offsec.com/f38e7568-776b-492d-a8d3-ffc7609b7166#acc.p2QF6bRw" target="_blank" rel="noopener noreferrer">
-    <img src="/images/certs/OSDA.svg" alt="">
-    <div class="cert-name">OSDA</div>
-    <span class="cert-status">Completed</span>
-  </a>
 
   <!-- CISSP -->
   <div class="cert-item cert-item--in-progress">

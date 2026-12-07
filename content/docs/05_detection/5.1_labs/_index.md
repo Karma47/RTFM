@@ -58,7 +58,7 @@ The exercise simulates a hybrid enterprise environment containing:
 - DMZ-hosted web, database and mail servers
 - Centralised Splunk SIEM
 
-[Start Exercise](challenge-01/)
+[Start Exercise](nullnationalbank/)
 
 Each challenge contains 10 tasks. Share the initial password with participants
 when the exercise begins. The next challenge password appears after all 10
