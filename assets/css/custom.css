@@ -213,6 +213,8 @@ body {
 }
 
 .content table {
+  display: table;
+  width: 100%;
   border: 1px solid var(--rtfm-border);
   border-radius: 0.75rem;
   background: var(--rtfm-surface);
@@ -677,6 +679,11 @@ body {
 
   .content h2 {
     margin-top: 2.25rem;
+  }
+
+  .content table {
+    display: block;
+    overflow-x: auto;
   }
 
   .hextra-card:hover {

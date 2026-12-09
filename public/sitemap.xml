@@ -2,6 +2,39 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://localhost:13143/authors/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:13143/docs/01_methodology/bug-bounty/01-bug-bounty-program-types/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:13143/docs/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:13143/docs/01_methodology/bug-bounty/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:13143/tags/bug-bounty/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:13143/docs/01_methodology/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:13143/authors/prasanna-v-balaji/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:13143/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:13143/tags/security-research/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:13143/tags/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>http://localhost:13143/tags/vulnerability-disclosure/</loc>
+    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>http://localhost:13143/docs/06_tools/06.1_web/07-access-control/</loc>
     <lastmod>2026-11-26T00:00:00+00:00</lastmod>
   </url><url>
@@ -12,12 +45,6 @@
     <lastmod>2026-11-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:13143/tags/authentication/</loc>
-    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:13143/authors/</loc>
-    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:13143/docs/</loc>
     <lastmod>2026-11-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:13143/docs/06_tools/06.1_web/05-business-logic-issues/</loc>
@@ -86,16 +113,10 @@
     <loc>http://localhost:13143/tags/pentesting/</loc>
     <lastmod>2026-11-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>http://localhost:13143/authors/prasanna-v-balaji/</loc>
-    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>http://localhost:13143/docs/06_tools/06.1_web/19-request-smuggling/</loc>
     <lastmod>2026-11-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:13143/tags/request-smuggling/</loc>
-    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:13143/</loc>
     <lastmod>2026-11-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:13143/docs/06_tools/06.1_web/01-sql-injection/</loc>
@@ -114,9 +135,6 @@
     <lastmod>2026-11-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:13143/docs/06_tools/06.1_web/16-ssti/</loc>
-    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:13143/tags/</loc>
     <lastmod>2026-11-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:13143/docs/06_tools/</loc>
@@ -270,9 +288,6 @@
     <lastmod>2026-09-29T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:13143/docs/01_methodology/security-analysis/01-attack-mapping-methodology/</loc>
-    <lastmod>2026-03-23T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>http://localhost:13143/docs/01_methodology/</loc>
     <lastmod>2026-03-23T00:00:00+00:00</lastmod>
   </url><url>
     <loc>http://localhost:13143/docs/01_methodology/security-analysis/</loc>

@@ -1,0 +1,116 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>RTFM – Bug Bounty</title>
+    <link>http://localhost:13143/docs/01_methodology/bug-bounty/</link>
+    <description>Recent content in Bug Bounty on RTFM</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-US</language>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    
+	  <atom:link href="http://localhost:13143/docs/01_methodology/bug-bounty/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+      
+        
+      
+    
+    
+    <item>
+      <title>Before the Hunt: Bug Bounty Program Types</title>
+      <link>http://localhost:13143/docs/01_methodology/bug-bounty/01-bug-bounty-program-types/</link>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:13143/docs/01_methodology/bug-bounty/01-bug-bounty-program-types/</guid>
+      <description>
+        
+        
+        &lt;p&gt;My approach to bug bounty is phased, combining learning with experimentation. Before I begin testing, I first look at the platform and the program: what is authorized, which assets are in scope, what testing is allowed, and how reports are handled.&lt;/p&gt;
+&lt;p&gt;I think of the landscape as &lt;strong&gt;three common program types, plus one related path&lt;/strong&gt;. This is a practical way to organize my thinking, not a formal industry taxonomy. A company can run more than one type of program, and the rules always depend on the specific policy.&lt;/p&gt;
+&lt;h2&gt;Start with authorization and scope&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;start-with-authorization-and-scope&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#start-with-authorization-and-scope&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A public-facing asset is not automatically in scope. A program&amp;rsquo;s policy defines what you may test, which methods are allowed, how to report a finding, and when information may be disclosed. Read it before testing, and stop if the scope or authorization is unclear.&lt;/p&gt;
+&lt;p&gt;The &lt;a
+    href=&#34;https://www.cisa.gov/resources-tools/resources/vulnerability-disclosure-policy-template&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CISA Vulnerability Disclosure Policy Template&lt;/a&gt; is a useful reference for the kinds of details a clear policy should cover, including authorization, scope, reporting, and safe harbor. Safe-harbor language is not blanket permission: it applies only as described by the policy and to research conducted within its rules.&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Program type&lt;/th&gt;
+					&lt;th&gt;Access&lt;/th&gt;
+					&lt;th&gt;What to expect&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Vulnerability Disclosure Program (VDP)&lt;/td&gt;
+					&lt;td&gt;Usually open to eligible reporters&lt;/td&gt;
+					&lt;td&gt;A defined way to report vulnerabilities; recognition may be offered, but a bounty is not implied.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Public bug bounty&lt;/td&gt;
+					&lt;td&gt;Generally open to eligible researchers&lt;/td&gt;
+					&lt;td&gt;Public scope and reward criteria, with more visibility and often more competition.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Private bug bounty&lt;/td&gt;
+					&lt;td&gt;Invitation-based&lt;/td&gt;
+					&lt;td&gt;A limited researcher pool; some engagements are time-boxed, while others remain open.&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Private red-team platform&lt;/td&gt;
+					&lt;td&gt;Screened or vetted access&lt;/td&gt;
+					&lt;td&gt;Curated engagements with platform-specific admission and compensation models.&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2&gt;1. Vulnerability Disclosure Programs&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;1-vulnerability-disclosure-programs&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#1-vulnerability-disclosure-programs&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A VDP gives researchers a channel and rules for reporting security issues. It may be a good starting point because the emphasis is on responsible reporting and helping the organization fix a problem—not necessarily on earning a cash reward.&lt;/p&gt;
+&lt;p&gt;Some programs offer a Hall of Fame, public credit, a thank-you, or other recognition. Others may offer an incentive, but &lt;strong&gt;the name “VDP” alone does not tell you whether it is paid&lt;/strong&gt;. Check the policy for reward terms, scope, reporting instructions, and any response-time commitments.&lt;/p&gt;
+&lt;p&gt;For example, the &lt;a
+    href=&#34;https://www.aumovio.com/en/company/corporate-governance/product-vulnerability-disclosure-program.html&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;AUMOVIO Product Vulnerability Disclosure Program&lt;/a&gt; describes reporting product vulnerabilities and coordinating their assessment and disclosure. Its scope is product-focused; it directs reports about public-facing infrastructure elsewhere. That is a useful reminder to read the scope rather than infer it from the company name.&lt;/p&gt;
+&lt;p&gt;VDPs can be less crowded than high-profile bounty programs, depending on the organization and how visible the program is. I find them valuable for practicing careful, good-faith research and writing reports that are clear enough to triage.&lt;/p&gt;
+&lt;h2&gt;2. Public bug bounty programs&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;2-public-bug-bounty-programs&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#2-public-bug-bounty-programs&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Public bounty programs publish their scope and reward rules for a broad pool of eligible researchers. Rewards vary by program and finding; some also provide recognition or platform reputation.&lt;/p&gt;
+&lt;p&gt;The trade-off is competition. Well-known assets may already have been tested extensively, and valid findings can be marked as duplicates. Duplicate handling and reward eligibility are program-specific, so do not assume every decision is literally based on a fraction of a second—or that every duplicate earns reputation. Read the rules and focus on accurate, useful reports rather than racing other researchers.&lt;/p&gt;
+&lt;p&gt;The &lt;a
+    href=&#34;https://bugcrowd.com/engagements/tesla&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Tesla engagement on Bugcrowd&lt;/a&gt; is an example of a program page to review. Availability, scope, and rewards can change, so use the current program policy as the source of truth. For more background, see &lt;a
+    href=&#34;https://www.hackerone.com/bug-bounty-programs&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;HackerOne&amp;rsquo;s overview of bug bounty programs&lt;/a&gt; and Bugcrowd&amp;rsquo;s &lt;a
+    href=&#34;https://www.bugcrowd.com/products/bug-bounty/&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;bug bounty program overview&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;3. Private bug bounty programs&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;3-private-bug-bounty-programs&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#3-private-bug-bounty-programs&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Private bounty programs restrict access to invited researchers. Invitations may reflect a platform&amp;rsquo;s selection process, a program&amp;rsquo;s needs, or a researcher&amp;rsquo;s previous work; the criteria vary.&lt;/p&gt;
+&lt;p&gt;A smaller pool can mean access to programs that are not publicly listed and less direct competition. Some private engagements are time-limited, and some offer higher rewards than public programs—but neither is guaranteed. Reward criteria, scope, and timelines still come from the individual program.&lt;/p&gt;
+&lt;p&gt;Building a history of accurate, well-written reports can help demonstrate your work, but it does not guarantee an invitation. Keep improving the quality of your research and choose programs that match your skills.&lt;/p&gt;
+&lt;h2&gt;+1. Vetted private red-team platforms&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;1-vetted-private-red-team-platforms&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#1-vetted-private-red-team-platforms&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This is related to bug bounty, but it is not simply another name for an invite-only bounty. Some platforms curate researchers for private security engagements and use a separate application or vetting process. Depending on the platform, that may involve reviewing experience, research, certifications, or technical assessments.&lt;/p&gt;
+&lt;p&gt;The &lt;a
+    href=&#34;https://www.synack.com/red-team/&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Synack Red Team&lt;/a&gt; is one example of a platform in this space. Admission, engagement formats, and compensation are platform-specific. Some opportunities may have defined payout structures or additional formats such as on-site work, but those are not universal benefits.&lt;/p&gt;
+&lt;p&gt;Personally, challenge coins are one of my favorite forms of recognition. They are a memorable badge of participation—not a reason to skip the fundamentals or a benefit every platform offers.&lt;/p&gt;
+&lt;h2&gt;A learning-first progression&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;a-learning-first-progression&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#a-learning-first-progression&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;I treat these program types as options, not a guaranteed ladder:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Learn the rules and reporting basics.&lt;/strong&gt; Practice in purpose-built labs, and learn to write a concise report with clear impact and reproducible evidence.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Try a VDP.&lt;/strong&gt; Get familiar with a real reporting and triage process while staying strictly within the published scope.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Explore public bounties.&lt;/strong&gt; Build experience with program rules, reward criteria, and duplicate outcomes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Earn private invitations over time.&lt;/strong&gt; Use consistent, high-quality work to show what you can contribute; invitations are never guaranteed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Consider vetted platforms when ready.&lt;/strong&gt; Review the entry requirements and engagement model before applying.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;At every stage, check the current policy for &lt;strong&gt;scope, prohibited tests, safe harbor, report handling, duplicate rules, disclosure terms, and rewards&lt;/strong&gt;. The platform is only the starting point; the individual program&amp;rsquo;s rules govern the work.&lt;/p&gt;
+&lt;h2&gt;References&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;references&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#references&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a
+    href=&#34;https://www.cisa.gov/resources-tools/resources/vulnerability-disclosure-policy-template&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CISA Vulnerability Disclosure Policy Template&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a
+    href=&#34;https://www.aumovio.com/en/company/corporate-governance/product-vulnerability-disclosure-program.html&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;AUMOVIO Product Vulnerability Disclosure Program&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a
+    href=&#34;https://www.bugcrowd.com/products/vulnerability-disclosure/&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Bugcrowd Vulnerability Disclosure Programs&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a
+    href=&#34;https://bugcrowd.com/engagements/tesla&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Tesla engagement on Bugcrowd&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a
+    href=&#34;https://www.hackerone.com/bug-bounty-programs&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;HackerOne: Bug Bounty Programs&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a
+    href=&#34;https://www.synack.com/red-team/&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Synack Red Team&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+      </description>
+    </item>
+    
+  </channel>
+</rss>

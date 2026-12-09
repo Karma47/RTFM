@@ -6,7 +6,7 @@ description: "Explore cybersecurity methodology, platform notes, techniques, pla
 Explore the library by topic. Each section collects related notes, guides, and exercises.
 
 {{< cards cols="2" >}}
-  {{< card link="/docs/01_methodology/" title="Methodology" subtitle="Threat-hunting and security-analysis approaches, from shaping an investigation to organizing findings." >}}
+  {{< card link="/docs/01_methodology/" title="Methodology" subtitle="Threat hunting, security analysis, and bug-bounty field notes." >}}
   {{< card link="/docs/02_platforms/" title="Platforms" subtitle="Platform-focused notes for web applications and Wi-Fi, with practical security context." >}}
   {{< card link="/docs/03_techniques/" title="Techniques" subtitle="Reference notes on common Windows execution and scripting techniques, with context for analysis and defense." >}}
   {{< card link="/docs/04_playbooks/" title="Playbooks" subtitle="Structured CISSP study material and OSWA learning resources." >}}
