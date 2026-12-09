@@ -521,7 +521,7 @@ async function initializePortal(root, challengeNumber) {
                                 ${
                                     challengeNumber < challenges.length
                                         ? `<a class="nn-button" href="../challenge-${String(challengeNumber + 1).padStart(2, "0")}/">Continue to Challenge ${String(challengeNumber + 1).padStart(2, "0")}</a>`
-                                        : '<a class="nn-button" href="../report/">Open Threat Report</a>'
+                                        : '<a class="nn-button" href="../report/">Open Threat Report</a> <a class="nn-button" href="/docs/05_detection/5.1_labs/detection-engineering/">Continue to Detection Engineering</a>'
                                 }
                             `
                             : ""

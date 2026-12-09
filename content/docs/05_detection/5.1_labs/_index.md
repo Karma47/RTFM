@@ -1,7 +1,16 @@
 ---
 title: Detection Labs
-description: Splunk Threat Hunting Labs
+description: Splunk threat hunting and detection engineering labs
 ---
+## Detection Engineering Challenge
+
+The Detection Engineering Challenge is a separate, five-phase continuation of
+the [Null National Bank Threat Hunting Challenge](nullnationalbank/). After
+completing all five hunting phases, reuse the same Splunk environment, CinderLink
+datasets, and campaign storyline to build and validate detections.
+
+[Start the Detection Engineering Challenge](detection-engineering/)
+
 ##### Topic: Hypothesis Driven Threat Hunting
 **Duration: 4.5 Hours**
 

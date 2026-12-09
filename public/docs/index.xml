@@ -1,13 +1,13 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>RTFM – Docs</title>
-    <link>http://localhost:44617/docs/</link>
+    <link>http://localhost:1313/docs/</link>
     <description>Recent content in Docs on RTFM</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
     <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate>
     
-	  <atom:link href="http://localhost:44617/docs/index.xml" rel="self" type="application/rss+xml" />
+	  <atom:link href="http://localhost:1313/docs/index.xml" rel="self" type="application/rss+xml" />
     
     
       
@@ -17,10 +17,10 @@
     
     <item>
       <title>Access Control</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/07-access-control/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/07-access-control/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/07-access-control/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/07-access-control/</guid>
       <description>
         
         
@@ -218,10 +218,10 @@
     
     <item>
       <title>Authentication</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/02-authentication/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/02-authentication/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/02-authentication/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/02-authentication/</guid>
       <description>
         
         
@@ -465,10 +465,10 @@
     
     <item>
       <title>Business Logic Issues</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/05-business-logic-issues/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/05-business-logic-issues/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/05-business-logic-issues/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/05-business-logic-issues/</guid>
       <description>
         
         
@@ -658,10 +658,10 @@
     
     <item>
       <title>Clickjacking</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/14-clickjacking/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/14-clickjacking/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/14-clickjacking/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/14-clickjacking/</guid>
       <description>
         
         
@@ -769,10 +769,10 @@
     
     <item>
       <title>CORS</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/13-cors/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/13-cors/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/13-cors/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/13-cors/</guid>
       <description>
         
         
@@ -931,10 +931,10 @@
     
     <item>
       <title>CSRF</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/12-csrf/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/12-csrf/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/12-csrf/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/12-csrf/</guid>
       <description>
         
         
@@ -1128,10 +1128,10 @@
     
     <item>
       <title>Deserialization</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/15-deserialization/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/15-deserialization/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/15-deserialization/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/15-deserialization/</guid>
       <description>
         
         
@@ -1327,10 +1327,10 @@
     
     <item>
       <title>Directory Traversal</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/03-directory-traversal/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/03-directory-traversal/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/03-directory-traversal/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/03-directory-traversal/</guid>
       <description>
         
         
@@ -1450,10 +1450,10 @@
     
     <item>
       <title>File Upload Vulnerabilities</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/08-file-upload-vulnerabilities/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/08-file-upload-vulnerabilities/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/08-file-upload-vulnerabilities/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/08-file-upload-vulnerabilities/</guid>
       <description>
         
         
@@ -1603,10 +1603,10 @@
     
     <item>
       <title>Host Header Injection</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/18-host-header-injection/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/18-host-header-injection/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/18-host-header-injection/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/18-host-header-injection/</guid>
       <description>
         
         
@@ -1762,10 +1762,10 @@
     
     <item>
       <title>Information Disclosure</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/06-information-disclosure/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/06-information-disclosure/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/06-information-disclosure/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/06-information-disclosure/</guid>
       <description>
         
         
@@ -1925,10 +1925,10 @@
     
     <item>
       <title>OS Command Injection</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/04-os-command-injection/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/04-os-command-injection/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/04-os-command-injection/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/04-os-command-injection/</guid>
       <description>
         
         
@@ -2066,10 +2066,10 @@
     
     <item>
       <title>Request Smuggling</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/19-request-smuggling/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/19-request-smuggling/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/19-request-smuggling/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/19-request-smuggling/</guid>
       <description>
         
         
@@ -2295,10 +2295,10 @@
     
     <item>
       <title>SQL Injection</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/01-sql-injection/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/01-sql-injection/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/01-sql-injection/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/01-sql-injection/</guid>
       <description>
         
         
@@ -2618,10 +2618,10 @@
     
     <item>
       <title>SSRF</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/09-ssrf/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/09-ssrf/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/09-ssrf/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/09-ssrf/</guid>
       <description>
         
         
@@ -2845,10 +2845,10 @@
     
     <item>
       <title>SSTI</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/16-ssti/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/16-ssti/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/16-ssti/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/16-ssti/</guid>
       <description>
         
         
@@ -3013,10 +3013,10 @@
     
     <item>
       <title>Web Cache Poisoning</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/17-web-cache-poisoning/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/17-web-cache-poisoning/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/17-web-cache-poisoning/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/17-web-cache-poisoning/</guid>
       <description>
         
         
@@ -3223,10 +3223,10 @@
     
     <item>
       <title>XSS</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/11-xss/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/11-xss/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/11-xss/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/11-xss/</guid>
       <description>
         
         
@@ -3580,10 +3580,10 @@
     
     <item>
       <title>XXE</title>
-      <link>http://localhost:44617/docs/06_tools/06.1_web/10-xxe/</link>
+      <link>http://localhost:1313/docs/06_tools/06.1_web/10-xxe/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/06_tools/06.1_web/10-xxe/</guid>
+      <guid>http://localhost:1313/docs/06_tools/06.1_web/10-xxe/</guid>
       <description>
         
         
@@ -3782,10 +3782,10 @@
     
     <item>
       <title>CVE-2023-24390</title>
-      <link>http://localhost:44617/docs/07_research/10-cve-2023-24390/</link>
+      <link>http://localhost:1313/docs/07_research/10-cve-2023-24390/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/10-cve-2023-24390/</guid>
+      <guid>http://localhost:1313/docs/07_research/10-cve-2023-24390/</guid>
       <description>
         
         
@@ -3915,10 +3915,10 @@
     
     <item>
       <title>CVE-2023-25452</title>
-      <link>http://localhost:44617/docs/07_research/14-cve-2023-25452/</link>
+      <link>http://localhost:1313/docs/07_research/14-cve-2023-25452/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/14-cve-2023-25452/</guid>
+      <guid>http://localhost:1313/docs/07_research/14-cve-2023-25452/</guid>
       <description>
         
         
@@ -4048,10 +4048,10 @@
     
     <item>
       <title>CVE-2023-25476</title>
-      <link>http://localhost:44617/docs/07_research/04-cve-2023-25476/</link>
+      <link>http://localhost:1313/docs/07_research/04-cve-2023-25476/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/04-cve-2023-25476/</guid>
+      <guid>http://localhost:1313/docs/07_research/04-cve-2023-25476/</guid>
       <description>
         
         
@@ -4181,10 +4181,10 @@
     
     <item>
       <title>CVE-2023-25974</title>
-      <link>http://localhost:44617/docs/07_research/16-cve-2023-25974/</link>
+      <link>http://localhost:1313/docs/07_research/16-cve-2023-25974/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/16-cve-2023-25974/</guid>
+      <guid>http://localhost:1313/docs/07_research/16-cve-2023-25974/</guid>
       <description>
         
         
@@ -4314,10 +4314,10 @@
     
     <item>
       <title>CVE-2023-26516</title>
-      <link>http://localhost:44617/docs/07_research/12-cve-2023-26516/</link>
+      <link>http://localhost:1313/docs/07_research/12-cve-2023-26516/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/12-cve-2023-26516/</guid>
+      <guid>http://localhost:1313/docs/07_research/12-cve-2023-26516/</guid>
       <description>
         
         
@@ -4447,10 +4447,10 @@
     
     <item>
       <title>CVE-2023-26522</title>
-      <link>http://localhost:44617/docs/07_research/15-cve-2023-26522/</link>
+      <link>http://localhost:1313/docs/07_research/15-cve-2023-26522/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/15-cve-2023-26522/</guid>
+      <guid>http://localhost:1313/docs/07_research/15-cve-2023-26522/</guid>
       <description>
         
         
@@ -4578,10 +4578,10 @@
     
     <item>
       <title>CVE-2023-26527</title>
-      <link>http://localhost:44617/docs/07_research/17-cve-2023-26527/</link>
+      <link>http://localhost:1313/docs/07_research/17-cve-2023-26527/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/17-cve-2023-26527/</guid>
+      <guid>http://localhost:1313/docs/07_research/17-cve-2023-26527/</guid>
       <description>
         
         
@@ -4711,10 +4711,10 @@
     
     <item>
       <title>CVE-2023-26541</title>
-      <link>http://localhost:44617/docs/07_research/18-cve-2023-26541/</link>
+      <link>http://localhost:1313/docs/07_research/18-cve-2023-26541/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/18-cve-2023-26541/</guid>
+      <guid>http://localhost:1313/docs/07_research/18-cve-2023-26541/</guid>
       <description>
         
         
@@ -4844,10 +4844,10 @@
     
     <item>
       <title>CVE-2023-28168</title>
-      <link>http://localhost:44617/docs/07_research/13-cve-2023-28168/</link>
+      <link>http://localhost:1313/docs/07_research/13-cve-2023-28168/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/13-cve-2023-28168/</guid>
+      <guid>http://localhost:1313/docs/07_research/13-cve-2023-28168/</guid>
       <description>
         
         
@@ -4975,10 +4975,10 @@
     
     <item>
       <title>CVE-2023-30477</title>
-      <link>http://localhost:44617/docs/07_research/12-cve-2023-30477/</link>
+      <link>http://localhost:1313/docs/07_research/12-cve-2023-30477/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/12-cve-2023-30477/</guid>
+      <guid>http://localhost:1313/docs/07_research/12-cve-2023-30477/</guid>
       <description>
         
         
@@ -5108,10 +5108,10 @@
     
     <item>
       <title>CVE-2023-30754</title>
-      <link>http://localhost:44617/docs/07_research/11-cve-2023-30754/</link>
+      <link>http://localhost:1313/docs/07_research/11-cve-2023-30754/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/11-cve-2023-30754/</guid>
+      <guid>http://localhost:1313/docs/07_research/11-cve-2023-30754/</guid>
       <description>
         
         
@@ -5241,10 +5241,10 @@
     
     <item>
       <title>CVE-2023-33208</title>
-      <link>http://localhost:44617/docs/07_research/08-cve-2023-33208/</link>
+      <link>http://localhost:1313/docs/07_research/08-cve-2023-33208/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/08-cve-2023-33208/</guid>
+      <guid>http://localhost:1313/docs/07_research/08-cve-2023-33208/</guid>
       <description>
         
         
@@ -5374,10 +5374,10 @@
     
     <item>
       <title>CVE-2023-37992</title>
-      <link>http://localhost:44617/docs/07_research/07-cve-2023-37992/</link>
+      <link>http://localhost:1313/docs/07_research/07-cve-2023-37992/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/07-cve-2023-37992/</guid>
+      <guid>http://localhost:1313/docs/07_research/07-cve-2023-37992/</guid>
       <description>
         
         
@@ -5507,10 +5507,10 @@
     
     <item>
       <title>CVE-2023-40328</title>
-      <link>http://localhost:44617/docs/07_research/06-cve-2023-40328/</link>
+      <link>http://localhost:1313/docs/07_research/06-cve-2023-40328/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/06-cve-2023-40328/</guid>
+      <guid>http://localhost:1313/docs/07_research/06-cve-2023-40328/</guid>
       <description>
         
         
@@ -5640,10 +5640,10 @@
     
     <item>
       <title>CVE-2023-41661</title>
-      <link>http://localhost:44617/docs/07_research/05-cve-2023-41661/</link>
+      <link>http://localhost:1313/docs/07_research/05-cve-2023-41661/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/05-cve-2023-41661/</guid>
+      <guid>http://localhost:1313/docs/07_research/05-cve-2023-41661/</guid>
       <description>
         
         
@@ -5773,10 +5773,10 @@
     
     <item>
       <title>CVE-2023-45276</title>
-      <link>http://localhost:44617/docs/07_research/03-cve-2023-45276/</link>
+      <link>http://localhost:1313/docs/07_research/03-cve-2023-45276/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/03-cve-2023-45276/</guid>
+      <guid>http://localhost:1313/docs/07_research/03-cve-2023-45276/</guid>
       <description>
         
         
@@ -5906,10 +5906,10 @@
     
     <item>
       <title>CVE-2023-45641</title>
-      <link>http://localhost:44617/docs/07_research/02-cve-2023-45641/</link>
+      <link>http://localhost:1313/docs/07_research/02-cve-2023-45641/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/02-cve-2023-45641/</guid>
+      <guid>http://localhost:1313/docs/07_research/02-cve-2023-45641/</guid>
       <description>
         
         
@@ -6039,10 +6039,10 @@
     
     <item>
       <title>CVE-2023-45642</title>
-      <link>http://localhost:44617/docs/07_research/01-cve-2023-45642/</link>
+      <link>http://localhost:1313/docs/07_research/01-cve-2023-45642/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/07_research/01-cve-2023-45642/</guid>
+      <guid>http://localhost:1313/docs/07_research/01-cve-2023-45642/</guid>
       <description>
         
         
@@ -6172,10 +6172,10 @@
     
     <item>
       <title>Lab Development</title>
-      <link>http://localhost:44617/docs/05_detection/5.1_labs/labdev/01-lab-development/</link>
+      <link>http://localhost:1313/docs/05_detection/5.1_labs/labdev/01-lab-development/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/05_detection/5.1_labs/labdev/01-lab-development/</guid>
+      <guid>http://localhost:1313/docs/05_detection/5.1_labs/labdev/01-lab-development/</guid>
       <description>
         
         
@@ -6236,32 +6236,32 @@
 &lt;ul&gt;
 &lt;li&gt;&lt;a
     href=&#34;https://ubuntu.com/download&#34;target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;https://ubuntu.com/download&lt;/a&gt;
-&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102130536.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
+&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102130536.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Create a new VM in VMWare
-&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102134231.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102134231.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Choose the Ubuntu Server ISO file and proceed to next.
-&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102134335.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102134335.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Once setup, install the Ubuntu Server from the Live ISO file.
-&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102134539.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102134539.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;SInce it&amp;rsquo;s a VM for a Lab environment, the server settings are pretty much straight forward.
-&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102134705.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102134705.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Set up the &lt;code&gt;username&lt;/code&gt; credentials and it starts installing.
-&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102134839.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102134839.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Once the installation is completed. login to the Ubuntu Server
-&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102141258.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102141258.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Next we will set up the Ubuntu server with the nexessary tools.&lt;/p&gt;
@@ -6320,7 +6320,7 @@
 &lt;/div&gt;
 &lt;ul&gt;
 &lt;li&gt;Once done, our directory structure should look the below;
-&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102145540.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
+&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102145540.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h4&gt;02 Setting up SIEM&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;02-setting-up-siem&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#02-setting-up-siem&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;ul&gt;
@@ -6564,21 +6564,21 @@ free -h&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-
 &lt;/div&gt;
 &lt;ul&gt;
 &lt;li&gt;Next login to the Splunk instance using the credentials &lt;code&gt;hunter:hunter123&lt;/code&gt;
-&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102152122.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
+&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102152122.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102152140.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102152140.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;h4&gt;02 Target Architecture&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;02-target-architecture&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#02-target-architecture&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;&lt;img src=&#34;http://localhost:44617/docs/05_detection/5.1_labs/assets/Pasted_image_20261102130458.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+    &lt;a href=&#34;#02-target-architecture&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;&lt;img src=&#34;http://localhost:1313/docs/05_detection/5.1_labs/assets/Pasted_image_20261102130458.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 
       </description>
     </item>
     
     <item>
       <title>Lab Development</title>
-      <link>http://localhost:44617/docs/05_detection/5.1_labs/labdev/02-lab-development/</link>
+      <link>http://localhost:1313/docs/05_detection/5.1_labs/labdev/02-lab-development/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/05_detection/5.1_labs/labdev/02-lab-development/</guid>
+      <guid>http://localhost:1313/docs/05_detection/5.1_labs/labdev/02-lab-development/</guid>
       <description>
         
         
@@ -7016,10 +7016,10 @@ ls -la ~/NullNationalBank/&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#3
     
     <item>
       <title>Lab Development</title>
-      <link>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/03-scenario/</link>
+      <link>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/03-scenario/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/03-scenario/</guid>
+      <guid>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/03-scenario/</guid>
       <description>
         
         
@@ -7667,10 +7667,10 @@ ls -la ~/NullNationalBank/&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#3
     
     <item>
       <title>Lab Development - Phase 1</title>
-      <link>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-1-of-5/</link>
+      <link>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-1-of-5/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-1-of-5/</guid>
+      <guid>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-1-of-5/</guid>
       <description>
         
         
@@ -7814,10 +7814,10 @@ ls -la ~/NullNationalBank/&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#3
     
     <item>
       <title>Lab Development - Phase 2</title>
-      <link>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-2-of-5/</link>
+      <link>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-2-of-5/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-2-of-5/</guid>
+      <guid>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-2-of-5/</guid>
       <description>
         
         
@@ -7938,10 +7938,10 @@ ls -la ~/NullNationalBank/&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#3
     
     <item>
       <title>Lab Development - Phase 3</title>
-      <link>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-3-of-5/</link>
+      <link>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-3-of-5/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-3-of-5/</guid>
+      <guid>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-3-of-5/</guid>
       <description>
         
         
@@ -8062,10 +8062,10 @@ ls -la ~/NullNationalBank/&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#3
     
     <item>
       <title>Lab Development - Phase 4</title>
-      <link>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-4-of-5/</link>
+      <link>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-4-of-5/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-4-of-5/</guid>
+      <guid>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-4-of-5/</guid>
       <description>
         
         
@@ -8187,10 +8187,10 @@ ls -la ~/NullNationalBank/&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#3
     
     <item>
       <title>Lab Development - Phase 5</title>
-      <link>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-5-of-5/</link>
+      <link>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-5-of-5/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-5-of-5/</guid>
+      <guid>http://localhost:1313/docs/05_detection/5.1_labs/labdev/scenarios/operation-cinderlink--part-5-of-5/</guid>
       <description>
         
         
@@ -8311,10 +8311,10 @@ ls -la ~/NullNationalBank/&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#3
     
     <item>
       <title>[02] VBS Macro Payload Execution</title>
-      <link>http://localhost:44617/docs/03_techniques/02-vbs-macro-payload-execution/</link>
+      <link>http://localhost:1313/docs/03_techniques/02-vbs-macro-payload-execution/</link>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/03_techniques/02-vbs-macro-payload-execution/</guid>
+      <guid>http://localhost:1313/docs/03_techniques/02-vbs-macro-payload-execution/</guid>
       <description>
         
         
@@ -8395,11 +8395,11 @@ ls -la ~/NullNationalBank/&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#3
 &lt;h4&gt;STEP 2: Malicious VBS Script&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step-2-malicious-vbs-script&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#step-2-malicious-vbs-script&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h4&gt;&lt;ul&gt;
 &lt;li&gt;In MS Word, embed the malicious VBS script by choosing &lt;code&gt;View&lt;/code&gt; and click on &lt;code&gt;Macros&lt;/code&gt;
-&lt;img src=&#34;http://localhost:44617/docs/03_techniques/assets/Pasted_image_20261026152438.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
+&lt;img src=&#34;http://localhost:1313/docs/03_techniques/assets/Pasted_image_20261026152438.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
 &lt;li&gt;Next Create a macro called &lt;code&gt;MyMacro&lt;/code&gt;
-&lt;img src=&#34;http://localhost:44617/docs/03_techniques/assets/Pasted_image_20261026152554.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
+&lt;img src=&#34;http://localhost:1313/docs/03_techniques/assets/Pasted_image_20261026152554.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
 &lt;li&gt;Edit the macro and input the below mentioned VBA Code to that downloads and executes the payload.
-&lt;img src=&#34;http://localhost:44617/docs/03_techniques/assets/Pasted_image_20261026152635.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
+&lt;img src=&#34;http://localhost:1313/docs/03_techniques/assets/Pasted_image_20261026152635.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
 
@@ -8442,7 +8442,7 @@ End Sub&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-
 &lt;/div&gt;
 &lt;ul&gt;
 &lt;li&gt;Save the document as &lt;code&gt;Macro Enabled&lt;/code&gt; and open the document to see the execution.
-&lt;img src=&#34;http://localhost:44617/docs/03_techniques/assets/Pasted_image_20261026152824.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
+&lt;img src=&#34;http://localhost:1313/docs/03_techniques/assets/Pasted_image_20261026152824.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/li&gt;
 &lt;/ul&gt;
 
       </description>
@@ -8450,10 +8450,10 @@ End Sub&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-
     
     <item>
       <title>[03] WMIC</title>
-      <link>http://localhost:44617/docs/03_techniques/03-wmic/</link>
+      <link>http://localhost:1313/docs/03_techniques/03-wmic/</link>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/03_techniques/03-wmic/</guid>
+      <guid>http://localhost:1313/docs/03_techniques/03-wmic/</guid>
       <description>
         
         
@@ -8571,17 +8571,17 @@ End Sub&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-
   &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;http://localhost:44617/docs/03_techniques/assets/Pasted_image_20261122001534.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;http://localhost:1313/docs/03_techniques/assets/Pasted_image_20261122001534.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 
       </description>
     </item>
     
     <item>
       <title>[04] DLL</title>
-      <link>http://localhost:44617/docs/03_techniques/04-dll/</link>
+      <link>http://localhost:1313/docs/03_techniques/04-dll/</link>
       <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/03_techniques/04-dll/</guid>
+      <guid>http://localhost:1313/docs/03_techniques/04-dll/</guid>
       <description>
         
         
@@ -8675,7 +8675,7 @@ End Sub&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-
   &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;http://localhost:44617/docs/03_techniques/assets/Pasted_image_20261122002301.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;http://localhost:1313/docs/03_techniques/assets/Pasted_image_20261122002301.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;h5&gt;STEP 4: Interact with the infected host from the console&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step-4-interact-with-the-infected-host-from-the-console&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#step-4-interact-with-the-infected-host-from-the-console&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h5&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
 
@@ -8711,7 +8711,7 @@ End Sub&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-
   &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;http://localhost:44617/docs/03_techniques/assets/Pasted_image_20261122002233.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;http://localhost:1313/docs/03_techniques/assets/Pasted_image_20261122002233.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;h5&gt;STEP 2: Copy the command produced by metasploit and run it in the victims device.&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;step-2-copy-the-command-produced-by-metasploit-and-run-it-in-the-victims-device&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#step-2-copy-the-command-produced-by-metasploit-and-run-it-in-the-victims-device&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h5&gt;&lt;div class=&#34;hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code&#34;&gt;
 
@@ -8743,17 +8743,17 @@ End Sub&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-
   &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;img src=&#34;http://localhost:44617/docs/03_techniques/assets/Pasted_image_20261122002211.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;http://localhost:1313/docs/03_techniques/assets/Pasted_image_20261122002211.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 
       </description>
     </item>
     
     <item>
       <title>D0 CISSP Prep</title>
-      <link>http://localhost:44617/docs/04_playbooks/cissp/d0-cissp-prep/</link>
+      <link>http://localhost:1313/docs/04_playbooks/cissp/d0-cissp-prep/</link>
       <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/04_playbooks/cissp/d0-cissp-prep/</guid>
+      <guid>http://localhost:1313/docs/04_playbooks/cissp/d0-cissp-prep/</guid>
       <description>
         
         
@@ -8790,7 +8790,7 @@ End Sub&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-
 &lt;/div&gt;
 &lt;hr&gt;
 &lt;h3&gt;CISSP Cheat Sheet&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;cissp-cheat-sheet&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#cissp-cheat-sheet&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;http://localhost:44617/docs/04_playbooks/cissp/assets/Pasted_image_20260930004910.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+    &lt;a href=&#34;#cissp-cheat-sheet&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;http://localhost:1313/docs/04_playbooks/cissp/assets/Pasted_image_20260930004910.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;hr&gt;
 
       </description>
@@ -8798,10 +8798,10 @@ End Sub&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-
     
     <item>
       <title>D1 Security and Risk Management</title>
-      <link>http://localhost:44617/docs/04_playbooks/cissp/d1-security-and-risk-management/</link>
+      <link>http://localhost:1313/docs/04_playbooks/cissp/d1-security-and-risk-management/</link>
       <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/04_playbooks/cissp/d1-security-and-risk-management/</guid>
+      <guid>http://localhost:1313/docs/04_playbooks/cissp/d1-security-and-risk-management/</guid>
       <description>
         
         
@@ -8838,7 +8838,7 @@ End Sub&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class=&#34;hextra-code-copy-
 &lt;/div&gt;
 &lt;hr&gt;
 &lt;h3&gt;Domain 1 Cheat Sheet&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;domain-1-cheat-sheet&#34;&gt;&lt;/span&gt;
-    &lt;a href=&#34;#domain-1-cheat-sheet&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;http://localhost:44617/docs/04_playbooks/cissp/assets/Pasted_image_20260930001202.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
+    &lt;a href=&#34;#domain-1-cheat-sheet&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;img src=&#34;http://localhost:1313/docs/04_playbooks/cissp/assets/Pasted_image_20260930001202.png&#34; alt=&#34;&#34;  loading=&#34;lazy&#34; /&gt;&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2&gt;Due Care &amp;amp; Due Diligence&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;due-care--due-diligence&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#due-care--due-diligence&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;table&gt;

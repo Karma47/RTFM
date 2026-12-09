@@ -1,13 +1,13 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>RTFM – Detection</title>
-    <link>http://localhost:44617/docs/05_detection/</link>
+    <link>http://localhost:1313/docs/05_detection/</link>
     <description>Recent content in Detection on RTFM</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
     <lastBuildDate>Tue, 24 Nov 2026 00:00:00 +0000</lastBuildDate>
     
-	  <atom:link href="http://localhost:44617/docs/05_detection/index.xml" rel="self" type="application/rss+xml" />
+	  <atom:link href="http://localhost:1313/docs/05_detection/index.xml" rel="self" type="application/rss+xml" />
     
     
       
@@ -17,14 +17,22 @@
     
     <item>
       <title>Detection Labs</title>
-      <link>http://localhost:44617/docs/05_detection/5.1_labs/</link>
+      <link>http://localhost:1313/docs/05_detection/5.1_labs/</link>
       <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
       
-      <guid>http://localhost:44617/docs/05_detection/5.1_labs/</guid>
+      <guid>http://localhost:1313/docs/05_detection/5.1_labs/</guid>
       <description>
         
         
-        &lt;h5&gt;Topic: Hypothesis Driven Threat Hunting&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;topic-hypothesis-driven-threat-hunting&#34;&gt;&lt;/span&gt;
+        &lt;h2&gt;Detection Engineering Challenge&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;detection-engineering-challenge&#34;&gt;&lt;/span&gt;
+    &lt;a href=&#34;#detection-engineering-challenge&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The Detection Engineering Challenge is a separate, five-phase continuation of
+the &lt;a
+    href=&#34;nullnationalbank/&#34;&gt;Null National Bank Threat Hunting Challenge&lt;/a&gt;. After
+completing all five hunting phases, reuse the same Splunk environment, CinderLink
+datasets, and campaign storyline to build and validate detections.&lt;/p&gt;
+&lt;p&gt;&lt;a
+    href=&#34;detection-engineering/&#34;&gt;Start the Detection Engineering Challenge&lt;/a&gt;&lt;/p&gt;
+&lt;h5&gt;Topic: Hypothesis Driven Threat Hunting&lt;span class=&#34;hx:absolute hx:-mt-20&#34; id=&#34;topic-hypothesis-driven-threat-hunting&#34;&gt;&lt;/span&gt;
     &lt;a href=&#34;#topic-hypothesis-driven-threat-hunting&#34; class=&#34;subheading-anchor&#34; aria-label=&#34;Permalink for this section&#34;&gt;&lt;/a&gt;&lt;/h5&gt;&lt;p&gt;&lt;strong&gt;Duration: 4.5 Hours&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; This Threat Hunting workshop is designed to provide participants with practical experience in identifying, investigating and analysing suspicious activities using a SIEM platform.&lt;/p&gt;
 &lt;p&gt;Participants will work within a preconfigured environment containing artificially generated security logs that simulate realistic cyber incidents.&lt;/p&gt;

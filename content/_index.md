@@ -154,72 +154,85 @@ description: "Portfolio and personal site"
   <a class="cert-item" href="https://credentials.offsec.com/e59cdbab-42ee-4552-b394-2cbe95518344#acc.EQlex6Pt" target="_blank">
     <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/176645659" alt="">
     <div class="cert-name">OSIR</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <a class="cert-item" href="https://credentials.offsec.com/36e130be-97b7-4dd9-a641-683ad574b6db##acc.y3kD7YIK" target="_blank">
     <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/173436472" alt="">
     <div class="cert-name">OSTH</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <a class="cert-item" href="https://credentials.offsec.com/ccc72839-54a1-4fa8-bdd2-b6171e476587##acc.MOWm1ABU" target="_blank">
     <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/174459860" alt="">
     <div class="cert-name">OSWP</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <a class="cert-item" href="https://credentials.offsec.com/b9496311-bf16-4e87-83d3-c9b7ff5e64fc##acc.HWjwJpSY" target="_blank">
     <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/172036315" alt="">
     <div class="cert-name">OSCC</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <a class="cert-item" href="https://credentials.offsec.com/6d20cb22-6d28-4132-94c9-2911c4ce5337##acc.hCprIHQ8" target="_blank">
     <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/171995347" alt="">
     <div class="cert-name">KLCP</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <!-- EC-Council -->
   <a class="cert-item" href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=QOb+PZyIHUmG5cBymy1E01njoEu0iD2Ov6brRKi1N1I=" target="_blank">
     <img src="/images/certs/CISO.webp" alt="">
     <div class="cert-name">C|CISO</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <a class="cert-item" href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=H+uvGg3f1u+SxDBpucsWAvK0wMK/QARWNuCC6BjJ/Gw=" target="_blank">
     <img src="/images/certs/ceh.webp" alt="">
     <div class="cert-name">CEH Master</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <a class="cert-item" href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=HUIuz777Vo7bn+YectPcwfSuGjJv5l9Byz8vzOWTzj0=" target="_blank">
     <img src="/images/certs/chfi.webp" alt="">
     <div class="cert-name">CHFI</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <!-- INE -->
   <a class="cert-item" href="https://certs.ine.com/85dbbb0a-6d1f-47b1-bde7-b79345cf4067##acc.Rk7VOUMx" target="_blank">
     <img src="/images/certs/ecppt.svg" alt="">
     <div class="cert-name">eCPPT</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <a class="cert-item" href="https://certs.ine.com/f374ec64-9aca-440a-8b15-dab5a7ef257d#acc.HGbxEweK" target="_blank">
     <img src="/images/certs/ewptx.svg" alt="">
     <div class="cert-name">eWPTX</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <!-- CCSK -->
   <a class="cert-item" href="https://www.credly.com/badges/e319a7c6-2cfa-40cc-a30a-e65de87543b9/linked_in_profile" target="_blank">
     <img src="/images/certs/ccsk.png" alt="">
     <div class="cert-name">CCSK</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <!-- CEI -->
   <a class="cert-item" href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=ZaHqVPs7HNncXxwRS25I1r998S1Vyc5Qcrw4dYPWzRU=" target="_blank">
     <img src="/images/certs/CEI.webp" alt="">
     <div class="cert-name">CEI</div>
+    <span class="cert-status">Completed</span>
   </a>
 
   <!-- HTB Xen -->
-  <div class="cert-item">
+  <a class="cert-item" href="https://onedrive.live.com/?id=%2Fpersonal%2Fad49435dc320c95e%2FDocuments%2FDocuments%2FOMEN%20PC%2FCareer%2FDocuments%2FProfessional%20Certifications%2FHackthebox%5FXen%2Epdf&listurl=%2Fpersonal%2Fad49435dc320c95e%2FDocuments&ithint=file%2Cpdf&e=0jW1YD&migratedtospo=true&parent=%2Fpersonal%2Fad49435dc320c95e%2FDocuments%2FDocuments%2FOMEN%20PC%2FCareer%2FDocuments%2FProfessional%20Certifications&redeem=aHR0cHM6Ly8xZHJ2Lm1zL2IvcyFBbDdKSU1OZFEwbXRnczlnb29BOElneVZueXJISXc%5FZT0walcxWUQ&ga=1" target="_blank" rel="noopener noreferrer">
     <img src="/images/certs/xen.webp" alt="">
     <div class="cert-name">XEN Pro Labs</div>
-  </div>
+    <span class="cert-status">Completed</span>
+  </a>
 
   <!-- OSCP+ -->
   <div class="cert-item cert-item--in-progress">

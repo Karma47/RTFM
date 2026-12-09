@@ -1,4 +1,5 @@
-#nn-bank-portal {
+#nn-bank-portal,
+#nn-de-portal {
     max-width: 850px;
     margin: 30px auto;
 }
@@ -199,6 +200,7 @@
 }
 
 #nn-bank-portal,
+#nn-de-portal,
 #nn-bank-warmup {
     --nn-ink: #17233b;
     --nn-muted: #64748b;
