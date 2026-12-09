@@ -1,26 +1,26 @@
 ---
 title: Security Research
-description: All documentation notes
+description: Vulnerability research notes and CVE write-ups from my security work.
 ---
-Here's the full list of unique CVEs covered so far — 18 in total, in the order they came in:
+This collection contains 18 vulnerability write-ups. Select a CVE to open its individual research note.
 
-| CVE ID         | Plugin                                      | Type                  | CVSS | Priority  | Patched |
-| -------------- | ------------------------------------------- | --------------------- | ---- | --------- | ------- |
-| CVE-2023-45642 | Snap Pixel (<= 1.5.8)                       | CSRF                  | 5.4  | 🟢 Low    | 1.6.0   |
-| CVE-2023-45641 | Caret Country Access Limit (<= 1.0.2)       | CSRF                  | 5.4  | 🟢 Low    | 1.0.3   |
-| CVE-2023-45276 | Automated Editor (<= 1.3)                   | XSS                   | 5.4  | 🟢 Low    | None    |
-| CVE-2023-25476 | AmpedSense – AdSense Split Tester (<= 4.68) | XSS                   | 7.1  | 🟠 Medium | None    |
-| CVE-2023-41661 | Smarty for WordPress (<= 3.1.35)            | XSS                   | 5.9  | 🟢 Low    | None    |
-| CVE-2023-40328 | Carrot (<= 1.1.0)                           | XSS                   | 5.9  | 🟢 Low    | None    |
-| CVE-2023-37992 | Smarty for WordPress (<= 3.1.35)            | CSRF                  | 5.4  | 🟢 Low    | None    |
-| CVE-2023-33208 | Cookie Monster (<= 1.51)                    | XSS                   | 5.9  | 🟢 Low    | None    |
-| CVE-2023-24390 | WeSecur Security (<= 1.2.1)                 | XSS                   | 5.9  | 🟢 Low    | None    |
-| CVE-2023-30754 | AdFoxly – Ad Manager (<= 1.8.5)             | XSS                   | 7.1  | 🔴 High   | None    |
-| CVE-2023-30477 | AFFILIATE Solution (<= 1.0)                 | XSS                   | 5.9  | 🟢 Low    | None    |
-| CVE-2023-28168 | WordPress Console (<= 0.3.9)                | Broken Access Control | 3.7  | 🟢 Low    | None    |
-| CVE-2023-25452 | CMS Press (<= 0.2.3)                        | XSS                   | 5.9  | 🟢 Low    | None    |
-| CVE-2023-26522 | WP Repost (<= 0.1)                          | Broken Access Control | 6.5  | 🔴 High   | None    |
-| CVE-2023-25974 | wp2syslog (<= 1.0.5)                        | XSS                   | 5.9  | 🟢 Low    | None    |
-| CVE-2023-26516 | Debug Assistant (<= 1.4)                    | CSRF                  | 8.8  | 🟢 Low    | 1.5     |
-| CVE-2023-26527 | Debug Assistant (<= 1.4)                    | XSS                   | 5.9  | 🟢 Low    | 1.5     |
-| CVE-2023-26541 | asMember (<= 1.5.4)                         | XSS                   | 5.9  | 🟢 Low    | None    |
+{{< cards cols="3" >}}
+{{< card link="/docs/07_research/01-cve-2023-45642/" title="CVE-2023-45642" icon="shield-check" subtitle="Snap Pixel · CSRF · CVSS 5.4" >}}
+{{< card link="/docs/07_research/02-cve-2023-45641/" title="CVE-2023-45641" icon="shield-check" subtitle="Caret Country Access Limit · CSRF · CVSS 5.4" >}}
+{{< card link="/docs/07_research/03-cve-2023-45276/" title="CVE-2023-45276" icon="shield-check" subtitle="Automated Editor · XSS · CVSS 5.4" >}}
+{{< card link="/docs/07_research/04-cve-2023-25476/" title="CVE-2023-25476" icon="shield-check" subtitle="AmpedSense · XSS · CVSS 7.1" >}}
+{{< card link="/docs/07_research/05-cve-2023-41661/" title="CVE-2023-41661" icon="shield-check" subtitle="Smarty for WordPress · XSS · CVSS 5.9" >}}
+{{< card link="/docs/07_research/06-cve-2023-40328/" title="CVE-2023-40328" icon="shield-check" subtitle="Carrot · XSS · CVSS 5.9" >}}
+{{< card link="/docs/07_research/07-cve-2023-37992/" title="CVE-2023-37992" icon="shield-check" subtitle="Smarty for WordPress · CSRF · CVSS 5.4" >}}
+{{< card link="/docs/07_research/08-cve-2023-33208/" title="CVE-2023-33208" icon="shield-check" subtitle="Cookie Monster · XSS · CVSS 5.9" >}}
+{{< card link="/docs/07_research/10-cve-2023-24390/" title="CVE-2023-24390" icon="shield-check" subtitle="WeSecur Security · XSS · CVSS 5.9" >}}
+{{< card link="/docs/07_research/11-cve-2023-30754/" title="CVE-2023-30754" icon="shield-check" subtitle="AdFoxly · XSS · CVSS 7.1" >}}
+{{< card link="/docs/07_research/12-cve-2023-30477/" title="CVE-2023-30477" icon="shield-check" subtitle="AFFILIATE Solution · XSS · CVSS 5.9" >}}
+{{< card link="/docs/07_research/13-cve-2023-28168/" title="CVE-2023-28168" icon="shield-check" subtitle="WordPress Console · Broken Access Control · CVSS 3.7" >}}
+{{< card link="/docs/07_research/14-cve-2023-25452/" title="CVE-2023-25452" icon="shield-check" subtitle="CMS Press · XSS · CVSS 5.9" >}}
+{{< card link="/docs/07_research/15-cve-2023-26522/" title="CVE-2023-26522" icon="shield-check" subtitle="WP Repost · Broken Access Control · CVSS 6.5" >}}
+{{< card link="/docs/07_research/16-cve-2023-25974/" title="CVE-2023-25974" icon="shield-check" subtitle="wp2syslog · XSS · CVSS 5.9" >}}
+{{< card link="/docs/07_research/12-cve-2023-26516/" title="CVE-2023-26516" icon="shield-check" subtitle="Debug Assistant · CSRF · CVSS 8.8" >}}
+{{< card link="/docs/07_research/17-cve-2023-26527/" title="CVE-2023-26527" icon="shield-check" subtitle="Debug Assistant · XSS · CVSS 5.9" >}}
+{{< card link="/docs/07_research/18-cve-2023-26541/" title="CVE-2023-26541" icon="shield-check" subtitle="asMember · XSS · CVSS 5.9" >}}
+{{< /cards >}}

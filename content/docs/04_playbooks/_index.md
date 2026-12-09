@@ -1,7 +1,10 @@
 ---
 title: Playbooks
-description: All my notes
+description: Structured study resources and playbook material for security practitioners.
 ---
-This contains the notes for attacking various platforms. 
+This collection brings together structured study notes and learning resources.
 
-Welcome to my notes section.
+{{< cards cols="2" >}}
+{{< card link="/docs/04_playbooks/cissp/" title="CISSP Preparation" icon="academic-cap" subtitle="A domain-by-domain study collection, from security fundamentals to software development security." >}}
+{{< card link="/docs/04_playbooks/oswa/" title="OSWA Study Notes" icon="book-open" subtitle="A place for OSWA preparation notes, with links to published web-security references while the section is being built." >}}
+{{< /cards >}}

@@ -1,7 +1,8 @@
 ---
-title: "[06] Threat Hunting in Cloud"
+title: "Wireless Reconnaissance"
 date: 2026-03-19
 authors: ["Prasanna"]
+description: "Draft notes on collecting and interpreting wireless network observations."
 draft: true
 ---
 

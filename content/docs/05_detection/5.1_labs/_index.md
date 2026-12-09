@@ -2,6 +2,15 @@
 title: Detection Labs
 description: Splunk threat hunting and detection engineering labs
 ---
+Start with the threat-hunting scenario, then continue into detection engineering using the same investigation context.
+
+{{< cards cols="2" >}}
+{{< card link="/docs/05_detection/5.1_labs/nullnationalbank/" title="Null National Bank Threat Hunt" icon="eye" subtitle="A guided, multi-phase investigation in a simulated banking environment." >}}
+{{< card link="/docs/05_detection/5.1_labs/detection-engineering/" title="Detection Engineering" icon="lightning-bolt" subtitle="Build and validate detections based on the threat-hunting findings." >}}
+{{< card link="/docs/05_detection/5.1_labs/nullnationalbank/warm-up/" title="Start with the Warm-up" icon="beaker" subtitle="Practice the challenge workflow before the full lab." >}}
+{{< card link="/docs/05_detection/5.1_labs/labdev/" title="Lab Development Notes" icon="server" subtitle="Review the environment setup and scenario-development notes." >}}
+{{< /cards >}}
+
 ## Detection Engineering Challenge
 
 The Detection Engineering Challenge is a separate, five-phase continuation of

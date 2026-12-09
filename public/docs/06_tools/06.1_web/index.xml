@@ -1,8 +1,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>RTFM – Web Resources</title>
+    <title>RTFM – Web Application Security</title>
     <link>http://localhost:1313/docs/06_tools/06.1_web/</link>
-    <description>Recent content in Web Resources on RTFM</description>
+    <description>Recent content in Web Application Security on RTFM</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
     <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate>

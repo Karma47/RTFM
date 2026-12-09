@@ -1,8 +1,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>RTFM – Docs</title>
+    <title>RTFM – Browse the notes</title>
     <link>http://localhost:1313/docs/</link>
-    <description>Recent content in Docs on RTFM</description>
+    <description>Recent content in Browse the notes on RTFM</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
     <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate>

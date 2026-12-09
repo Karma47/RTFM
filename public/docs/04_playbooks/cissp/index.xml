@@ -1,8 +1,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>RTFM – CISSP</title>
+    <title>RTFM – CISSP Preparation</title>
     <link>http://localhost:1313/docs/04_playbooks/cissp/</link>
-    <description>Recent content in CISSP on RTFM</description>
+    <description>Recent content in CISSP Preparation on RTFM</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
     <lastBuildDate>Tue, 29 Sep 2026 00:00:00 +0000</lastBuildDate>

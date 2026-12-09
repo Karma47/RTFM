@@ -24,5 +24,27 @@ uglyURLs = false              # creates foo/bar/index.html, not foo/bar.html
   author = "authors"
   tag = "tags"
 
+[menu]
+  [[menu.main]]
+    name = "Docs"
+    pageRef = "/docs"
+    weight = 1
+  [[menu.main]]
+    name = "Labs"
+    pageRef = "/docs/05_detection/5.1_labs"
+    weight = 2
+  [[menu.main]]
+    name = "Research"
+    pageRef = "/docs/07_research"
+    weight = 3
+  [[menu.main]]
+    name = "Authors"
+    url = "/authors/"
+    weight = 4
+  [[menu.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 5
+
 [params.page]
   width = "full"

@@ -31,11 +31,13 @@ access control.
 
 ## Five-phase sequence
 
-1. [Phase 1: Supply-Chain Detection](challenge-01/)
-2. [Phase 2: Persistence and Reconnaissance Detection](challenge-02/)
-3. [Phase 3: Identity and Credential Detection](challenge-03/)
-4. [Phase 4: Lateral Movement and Staging Detection](challenge-04/)
-5. [Phase 5: Egress and Residual Access Detection](challenge-05/)
+{{< cards cols="2" >}}
+{{< card link="/docs/05_detection/5.1_labs/detection-engineering/challenge-01/" title="Phase 1 · Supply-Chain Detection" icon="beaker" subtitle="Establish the first detections from the initial campaign activity." >}}
+{{< card link="/docs/05_detection/5.1_labs/detection-engineering/challenge-02/" title="Phase 2 · Persistence and Reconnaissance" icon="eye" subtitle="Develop detections around persistence and discovery behavior." >}}
+{{< card link="/docs/05_detection/5.1_labs/detection-engineering/challenge-03/" title="Phase 3 · Identity and Credentials" icon="key" subtitle="Investigate identity-related activity and credential risks." >}}
+{{< card link="/docs/05_detection/5.1_labs/detection-engineering/challenge-04/" title="Phase 4 · Lateral Movement and Staging" icon="server" subtitle="Build detections for movement between systems and data staging." >}}
+{{< card link="/docs/05_detection/5.1_labs/detection-engineering/challenge-05/" title="Phase 5 · Egress and Residual Access" icon="globe" subtitle="Look for outbound activity and evidence of remaining access." >}}
+{{< /cards >}}
 
 Set Splunk's time picker to **All time**. Search the phase dataset and inspect
 raw events before relying on extracted fields; field availability varies by

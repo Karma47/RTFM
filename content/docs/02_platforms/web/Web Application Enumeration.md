@@ -1,7 +1,8 @@
 ---
-title: "[06] Threat Hunting in Cloud"
+title: "Web Application Enumeration"
 date: 2026-03-19
 authors: ["Prasanna"]
+description: "Draft notes on collecting public information about a web application."
 draft: true
 ---
 
